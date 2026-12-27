@@ -7750,6 +7750,7 @@ class Cell {
 
     draw(ctx) {
         if (!this._visible && !this._fadingOut) return;
+        if (this.isFood && this._foodHidden) return;
 
         const r = this.r * (this.drawScale || 1);
         if (r <= 0) return;
@@ -7763,6 +7764,7 @@ class Cell {
             const deathTheme = (this.isDeathFood && this.deathTheme) ? DEATH_TRAIL_THEMES[this.deathTheme | 0] : null;
             const colorKey = deathTheme ? deathTrailColor(this.deathTheme, this.id) : (this._colorNum >>> 0);
             const useDeathFx = !!deathTheme;
+            const noGlow = !!this._foodNoGlow;
             if (this._lookKey !== colorKey) {
                 this._lookKey = colorKey;
                 this._look = SlitherLook.nearest(colorKey);
@@ -7794,15 +7796,19 @@ class Cell {
             ctx.imageSmoothingEnabled = true;
             ctx.globalAlpha = alpha * 0.35;
             SlitherLook.blit(ctx, SlitherLook.shadow, x + coreR * 0.15, y + coreR * 0.28, coreR * 1.35);
-            // Тематическое свечение — обычный glow-спрайт с цветом темы (дёшево, без бюджета)
-            const glowA = Math.max(0.4, Math.min(0.85, 1.2 - coreR * 0.03));
-            ctx.globalAlpha = alpha * glowA * (0.05 + 0.95 * glowPulse);
-            SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * (coreR < 10 ? 24 : 18));
+            // Свечение у каждой видимой еды; у сильно перекрытой еды glow не тратим
+            if (!noGlow) {
+                const glowA = Math.max(0.4, Math.min(0.85, 1.2 - coreR * 0.03));
+                ctx.globalAlpha = alpha * glowA * (0.05 + 0.95 * glowPulse);
+                // Тематический glow делаем компактнее, чтобы сотни кусков не перегружали canvas/GPU
+                const glowK = deathTheme ? (coreR < 10 ? 10 : 8) : (coreR < 10 ? 24 : 18);
+                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * glowK);
+            }
             ctx.globalAlpha = alpha;
             ctx.imageSmoothingEnabled = true;
             SlitherLook.blit(ctx, this._look.edge, x, y, coreR);
-            // Искры/звёзды рисуем у каждого 3-го куска еды, без глобального лимита кадров
-            if (useDeathFx && (this.id % 3) === 0) drawDeathTrailParticles(ctx, x, y, coreR, deathTheme, alpha, this.id);
+            // Искры/звёзды только у видимых (не перекрытых) кусков
+            if (useDeathFx && !noGlow && (this.id % 3) === 0) drawDeathTrailParticles(ctx, x, y, coreR, deathTheme, alpha, this.id);
             ctx.restore();
             return;
         }
@@ -9044,6 +9050,48 @@ class Application {
         foodList.sort((a, b) => (a._segmentZ || 0) - (b._segmentZ || 0));
         snakeList.sort((a, b) => (a._segmentZ || 0) - (b._segmentZ || 0));
 
+        // Скрываем еду, которая полностью лежит внутри другой еды: её всё равно не видно,
+        // а glow и отрисовка зря тратят FPS.
+        const deathFoods = this._deathFoodCull || (this._deathFoodCull = []);
+        deathFoods.length = 0;
+        for (let i = 0; i < foodList.length; i++) {
+            const c = foodList[i];
+            if (c && c.isDeathFood) {
+                c._foodHidden = false;
+                c._foodNoGlow = false;
+                deathFoods.push(c);
+            }
+        }
+        if (deathFoods.length > 1) {
+            deathFoods.sort((a, b) => (b.r || 0) - (a.r || 0));
+            const accepted = this._deathFoodAccepted || (this._deathFoodAccepted = []);
+            accepted.length = 0;
+            for (let i = 0; i < deathFoods.length; i++) {
+                const c = deathFoods[i];
+                const cr = c.r || 0;
+                let hidden = false, covered = false;
+                for (let k = 0; k < accepted.length; k++) {
+                    const o = accepted[k];
+                    const or = o.r || 0;
+                    const dx = c.x - o.x, dy = c.y - o.y;
+                    const d2 = dx * dx + dy * dy;
+                    // Полностью внутри другой еды — не рисуем вообще
+                    const needHide = or - cr * 0.55;
+                    if (needHide > 0 && d2 <= needHide * needHide) { hidden = true; break; }
+                    // Сильно перекрыта другой едой — еду рисуем, но тяжёлое свечение/искры не тратим
+                    if (!covered) {
+                        const needCover = or - cr * 0.20;
+                        if (needCover > 0 && d2 <= needCover * needCover) covered = true;
+                    }
+                }
+                if (hidden) {
+                    c._foodHidden = true;
+                } else {
+                    if (covered) c._foodNoGlow = true;
+                    accepted.push(c);
+                }
+            }
+        }
         for (let i = 0; i < foodList.length; i++) {
             foodList[i].draw(ctx);
         }
@@ -9074,7 +9122,7 @@ class Application {
             }
         }
 
-        this.updateCamera();
+        try { this.updateCamera(); } catch (err) { console.error("[Game] updateCamera error:", err); }
 
         const cam = this.camera;
         const cssW = this._viewCssW || this.view.clientWidth || innerWidth;
@@ -9114,7 +9162,19 @@ class Application {
             }
         }
 
-        this.drawWorld();
+        try {
+            this.drawWorld();
+        } catch (err) {
+            console.error("[Game] drawWorld error:", err);
+            try {
+                const c2 = this.ctx;
+                if (c2) {
+                    c2.setTransform(1, 0, 0, 1, 0, 0);
+                    c2.globalAlpha = 1;
+                    c2.globalCompositeOperation = "source-over";
+                }
+            } catch (_) {}
+        }
 
         if ((++this._minimapFrame & 1) === 0) {
             this.updateMinimap();
@@ -9189,6 +9249,18 @@ class Application {
             this.viewZoom = (9 * this.viewZoom + targetZoom) / 10;
         }
 
+        // Защита от «пустого экрана» после смерти/наблюдения: камера не должна уйти в NaN или zoom=0.
+        if (!Number.isFinite(this.posSize) || this.posSize <= 0.0001) this.posSize = 1;
+        if (!Number.isFinite(this.posX)) this.posX = 0;
+        if (!Number.isFinite(this.posY)) this.posY = 0;
+        if (!Number.isFinite(this.camera.x) || !Number.isFinite(this.camera.y)) {
+            this.camera.x = this.posX;
+            this.camera.y = this.posY;
+        }
+        if (!Number.isFinite(this.viewZoom) || this.viewZoom <= 0.0001) {
+            this.viewZoom = this.posSize * this.viewRange();
+            if (!Number.isFinite(this.viewZoom) || this.viewZoom <= 0.0001) this.viewZoom = 1;
+        }
         this.camera.s = this.viewZoom;
         this.camera.mass = mass;
     }
