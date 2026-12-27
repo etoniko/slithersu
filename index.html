@@ -3235,6 +3235,21 @@ body.ad-free .site-footer { bottom: 14px; }
 .donate-item-card.type-skin.style-legend .donate-item-preview::after {
   box-shadow: 0 0 0 2px #0b0f13, 0 0 0 4px rgba(255,255,255,.85), 0 0 14px currentColor;
 }
+
+.revive-panel { display: flex; flex-direction: column; gap: 9px; }
+.revive-track { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+.revive-step {
+  height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: #1a2129; border-radius: 2px; border-top: 3px solid #2b3642;
+  color: rgba(255,255,255,0.42); font-size: 8px; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.revive-step b { font-size: 8px; font-weight: 800; }
+.revive-step.is-next { border-top-color: var(--dn-yellow); color: var(--dn-yellow); }
+.revive-step.is-filled { background: linear-gradient(180deg, #ffd54a 0%, #c48f11 100%); border-top-color: #fff3b0; color: #1a1407; }
+.revive-info { font-size: 12px; color: var(--dn-soft); }
+.revive-info b { color: var(--dn-yellow); }
+.revive-buy-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.revive-buy-row .coin-ico { font-size: 20px; }
 </style>
 </head>
 <body class="menu-open">
@@ -3276,18 +3291,9 @@ body.ad-free .site-footer { bottom: 14px; }
         <canvas id="death-mass-chart" width="420" height="120"></canvas>
       </div>
       <div class="death-stats-actions">
-        <button type="button" id="death-revive" class="button death-revive" disabled aria-label="Смотреть рекламу и восстановить 30%">
-          <span class="death-revive-ad-label">Смотреть рекламу</span>
-          <span class="death-revive-main">Восстановить 30%</span>
-        </button>
-        <button type="button" id="death-paid-revive" class="button death-revive death-paid-revive" hidden>
-          <span class="death-revive-ad-label">Возрождение за золото</span>
-          <span class="death-revive-main" id="death-paid-revive-main">+10 массы — 30 золота</span>
-        </button>
         <button type="button" id="death-play" class="button"><span class="material-symbols-outlined btn-ico" aria-hidden="true">sports_esports</span><span class="btn-label">Играть снова</span></button>
         <button type="button" id="death-spectate" class="button"><span class="material-symbols-outlined btn-ico" aria-hidden="true">visibility</span><span class="btn-label">Наблюдать</span></button>
       </div>
-      <div id="death-revive-hint" class="death-revive-hint">Награда за просмотр рекламы</div>
     </div>
   </div>
 
@@ -6038,6 +6044,56 @@ const DONOR_SKIN_COLORS = {
     9: "#4dd8ff",
     10: "#ffd54a"
 };
+
+/** Цельный цвет тела для донатного скина (без разноцветных пятен). */
+function donorSkinBodyColor(skin, j, n, now) {
+    const t = n > 1 ? j / (n - 1) : 0;
+    const wave = Math.sin(j * 0.42 + now * 0.005);
+    const wave2 = Math.sin(j * 0.9 - now * 0.004);
+    switch (skin | 0) {
+        case 1: {
+            const l = 54 + 12 * wave;
+            return "hsl(45, 94%, " + l.toFixed(1) + "%)";
+        }
+        case 2: {
+            const l = 56 + 10 * wave;
+            return "hsl(186, 100%, " + l.toFixed(1) + "%)";
+        }
+        case 3: {
+            const h = 18 + 18 * Math.sin(j * 0.5 + now * 0.012);
+            return "hsl(" + h.toFixed(1) + ", 100%, " + (53 + 10 * wave2).toFixed(1) + "%)";
+        }
+        case 4: {
+            const l = 78 + 8 * wave;
+            return "hsl(196, 95%, " + l.toFixed(1) + "%)";
+        }
+        case 5: {
+            const h = (j * 7 + now * 0.04) % 360;
+            return "hsl(" + h.toFixed(1) + ", 92%, 62%)";
+        }
+        case 6: {
+            const h = 338 + 14 * Math.sin(j * 0.3 + now * 0.004);
+            return "hsl(" + h.toFixed(1) + ", 82%, " + (76 + 8 * wave).toFixed(1) + "%)";
+        }
+        case 7: {
+            const h = 255 + 38 * Math.sin(j * 0.28 + now * 0.003);
+            return "hsl(" + h.toFixed(1) + ", 78%, " + (44 + 16 * t + 7 * wave).toFixed(1) + "%)";
+        }
+        case 8: {
+            const h = 104 + 18 * Math.sin(j * 0.55 + now * 0.004);
+            return "hsl(" + h.toFixed(1) + ", 66%, " + (38 + 16 * t + 8 * wave2).toFixed(1) + "%)";
+        }
+        case 9: {
+            const h = 215 + 26 * Math.sin(j * 0.35 + now * 0.006);
+            return "hsl(" + h.toFixed(1) + ", 94%, " + (54 + 14 * wave).toFixed(1) + "%)";
+        }
+        case 10: {
+            const h = 45 + 26 * Math.sin(j * 0.25 + now * 0.003);
+            return "hsl(" + h.toFixed(1) + ", 96%, " + (58 + 12 * wave).toFixed(1) + "%)";
+        }
+        default: return "#ffd54a";
+    }
+}
 try {
     const savedSkin = JSON.parse(localStorage.getItem("slitherCustom") || "null");
     if (Array.isArray(savedSkin) && savedSkin.length) window.__slitherCustom = savedSkin;
@@ -7554,7 +7610,6 @@ class Application {
             let donorSkin = (cosEntry && cosEntry.skin) ? (cosEntry.skin | 0) : (head.donorSkin | 0);
             if (!donorSkin && ownEffects && ownEffects.skin) donorSkin = ownEffects.skin | 0;
             const speedStyle = cosEntry ? (cosEntry.speed | 0) : (ownEffects ? (ownEffects.speed | 0) : 0);
-            const foodStyle = cosEntry ? (cosEntry.food | 0) : (ownEffects ? (ownEffects.food | 0) : 0);
             let rbcs = null;
             let cusk = false;
             if (donorSkin && DONOR_SKIN_PRESETS[donorSkin]) {
@@ -7646,32 +7701,6 @@ class Application {
                 }
                 ctx.restore();
             }
-            if (foodStyle) {
-                const foodColor = ({
-                    31: "#ffc500",
-                    32: "#33f2ff",
-                    33: "#ff6a1f",
-                    34: "#d86bff"
-                })[foodStyle];
-                if (foodColor) {
-                    ctx.save();
-                    ctx.globalCompositeOperation = "lighter";
-                    ctx.fillStyle = foodColor;
-                    for (let j = 3; j < n; j += 6) {
-                        const p = samples[j];
-                        if (!p || !(p.r > 0)) continue;
-                        const wob = Math.sin(j * 1.7 + now * 0.004);
-                        const px = p.x + wob * p.r * 0.55;
-                        const py = p.y + Math.cos(j * 1.3 + now * 0.003) * p.r * 0.55;
-                        ctx.globalAlpha = 0.55 * a;
-                        ctx.beginPath();
-                        ctx.arc(px, py, Math.max(1.5, p.r * 0.11), 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                    ctx.restore();
-                }
-            }
-
             if (boostM > 0) {
                 const speedColor = ({
                     11: "#33f2ff",
@@ -7700,7 +7729,14 @@ class Application {
                     if (!p || !(p.r > 0)) continue;
                     const half = 1.5 * p.r * (1 + (62 / 32 - 1) * mr);
                     ctx.globalAlpha = gap(j) * a * mr * 0.38 * (0.6 + 0.4 * Math.cos(j / 4 - 1.15 * (head._sfr || 0)));
-                    ctx.drawImage(colorAt(j).kfmc, p.x - half, p.y - half, half * 2, half * 2);
+                    if (donorSkin) {
+                        ctx.fillStyle = DONOR_SKIN_COLORS[donorSkin] || "#ffd54a";
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, half, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.drawImage(colorAt(j).kfmc, p.x - half, p.y - half, half * 2, half * 2);
+                    }
                 }
                 ctx.restore();
             }
@@ -7720,21 +7756,41 @@ class Application {
             const camS = (this.camera.s || 1) * dpr;
             const originX = cssW * 0.5 * dpr - this.camera.x * camS;
             const originY = cssH * 0.5 * dpr - this.camera.y * camS;
-            for (let j = n - 1; j >= 0; j--) {
-                const p = samples[j];
-                if (!p || !(p.r > 0)) continue;
-                const ang = angs[j] || 0;
-                const c = Math.cos(ang);
-                const si = Math.sin(ang);
-                const half = p.r;
-                ctx.globalAlpha = am * (p.alpha == null ? 1 : p.alpha);
-                ctx.setTransform(
-                    camS * c, camS * si,
-                    -camS * si, camS * c,
-                    camS * p.x + originX,
-                    camS * p.y + originY
-                );
-                ctx.drawImage(frameAt(j), -half, -half, half * 2, half * 2);
+            if (donorSkin) {
+                for (let j = n - 1; j >= 0; j--) {
+                    const p = samples[j];
+                    if (!p || !(p.r > 0)) continue;
+                    const half = p.r;
+                    ctx.globalAlpha = am * (p.alpha == null ? 1 : p.alpha);
+                    ctx.fillStyle = donorSkinBodyColor(donorSkin, j, n, now);
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, half, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (half > 4) {
+                        ctx.globalAlpha = am * 0.18;
+                        ctx.fillStyle = "#ffffff";
+                        ctx.beginPath();
+                        ctx.arc(p.x - half * 0.25, p.y - half * 0.25, half * 0.34, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            } else {
+                for (let j = n - 1; j >= 0; j--) {
+                    const p = samples[j];
+                    if (!p || !(p.r > 0)) continue;
+                    const ang = angs[j] || 0;
+                    const c = Math.cos(ang);
+                    const si = Math.sin(ang);
+                    const half = p.r;
+                    ctx.globalAlpha = am * (p.alpha == null ? 1 : p.alpha);
+                    ctx.setTransform(
+                        camS * c, camS * si,
+                        -camS * si, camS * c,
+                        camS * p.x + originX,
+                        camS * p.y + originY
+                    );
+                    ctx.drawImage(frameAt(j), -half, -half, half * 2, half * 2);
+                }
             }
             this._applyCameraTransform(ctx);
 
@@ -7746,7 +7802,14 @@ class Application {
                     if (!p || !(p.r > 0)) continue;
                     const half = p.r * 2;
                     ctx.globalAlpha = gap(j) * a * om * (0.5 + 0.5 * Math.cos(j / 4 - (head._sfr || 0)));
-                    ctx.drawImage(colorAt(j).kfmc, p.x - half, p.y - half, half * 2, half * 2);
+                    if (donorSkin) {
+                        ctx.fillStyle = DONOR_SKIN_COLORS[donorSkin] || "#ffd54a";
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, half, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.drawImage(colorAt(j).kfmc, p.x - half, p.y - half, half * 2, half * 2);
+                    }
                 }
                 ctx.restore();
             }
@@ -11284,8 +11347,8 @@ window.CORE = core;
         <button type="button" class="donate-tab" data-donate-tab="skin">Скины</button>
         <button type="button" class="donate-tab" data-donate-tab="speed">Скорость</button>
         <button type="button" class="donate-tab" data-donate-tab="death">После смерти</button>
-        <button type="button" class="donate-tab" data-donate-tab="food">Еда</button>
         <button type="button" class="donate-tab" data-donate-tab="noads">Без рекламы</button>
+        <button type="button" class="donate-tab" data-donate-tab="revive">Возрождение</button>
         <button type="button" class="donate-account-btn" id="donate-switch">Сменить аккаунт</button>
       </div>
 
@@ -11365,8 +11428,8 @@ window.CORE = core;
     skin: { title: "Скины", desc: "Видны всем игрокам на сервере." },
     speed: { title: "Скорость", desc: "Эффект при ускорении." },
     death: { title: "После смерти", desc: "Эффект при смерти змейки." },
-    food: { title: "Еда", desc: "Стиль еды для твоего аккаунта." },
-    noads: { title: "Без рекламы", desc: "Отключает всю рекламу и модуль Яндекса." }
+    noads: { title: "Без рекламы", desc: "Отключает всю рекламу и модуль Яндекса." },
+    revive: { title: "Возрождение", desc: "Уровни бонусной массы. Следующая смерть автоматически возродит змейку." }
   };
 
   const state = {
@@ -11375,8 +11438,8 @@ window.CORE = core;
       loggedIn: false,
       gold: 0,
       items: [],
-      owned: { skin: [], speed: [], death: [], food: [] },
-      equipped: { skin: 0, speed: 0, death: 0, food: 0 },
+      owned: { skin: [], speed: [], death: [] },
+      equipped: { skin: 0, speed: 0, death: 0 },
       ownedSkins: [],
       equippedSkin: 0,
       adFree: false,
@@ -11480,12 +11543,12 @@ window.CORE = core;
     const st = Object.assign({}, state.account, raw || {});
     if (!st.items && Array.isArray(raw && raw.skins)) st.items = raw.skins;
     if (!st.items) st.items = [];
-    if (!st.owned || typeof st.owned !== "object") st.owned = { skin: st.ownedSkins || [], speed: [], death: [], food: [] };
-    for (const k of ["skin", "speed", "death", "food"]) {
+    if (!st.owned || typeof st.owned !== "object") st.owned = { skin: st.ownedSkins || [], speed: [], death: [] };
+    for (const k of ["skin", "speed", "death"]) {
       if (!Array.isArray(st.owned[k])) st.owned[k] = [];
     }
-    if (!st.equipped || typeof st.equipped !== "object") st.equipped = { skin: st.equippedSkin || 0, speed: 0, death: 0, food: 0 };
-    for (const k of ["skin", "speed", "death", "food"]) st.equipped[k] = Number(st.equipped[k]) || 0;
+    if (!st.equipped || typeof st.equipped !== "object") st.equipped = { skin: st.equippedSkin || 0, speed: 0, death: 0 };
+    for (const k of ["skin", "speed", "death"]) st.equipped[k] = Number(st.equipped[k]) || 0;
     return st;
   }
 
@@ -11508,7 +11571,7 @@ window.CORE = core;
   }
 
   function setShopTab(tab) {
-    const allowed = ["gold", "skin", "speed", "death", "food", "noads"];
+    const allowed = ["gold", "skin", "speed", "death", "noads", "revive"];
     state.shopTab = allowed.includes(tab) ? tab : "gold";
     document.querySelectorAll("[data-donate-tab]").forEach((b) => {
       b.classList.toggle("is-active", b.getAttribute("data-donate-tab") === state.shopTab);
@@ -11538,6 +11601,26 @@ window.CORE = core;
     const meta = ITEM_META[type] || { title: "Товары", desc: "" };
     if (itemsTitle) itemsTitle.textContent = meta.title;
     if (itemsDesc) itemsDesc.textContent = meta.desc;
+    if (type === "revive") {
+      const count = Math.max(0, Math.min(10, state.account.reviveCount | 0));
+      const maxed = count >= 10;
+      const nextCost = maxed ? 0 : 30 * (count + 1);
+      let steps = "";
+      for (let i = 1; i <= 10; i++) {
+        const cls = i <= count ? " is-filled" : (i === count + 1 && !maxed ? " is-next" : "");
+        steps += '<div class="revive-step' + cls + '" title="+' + (i * 10) + ' массы · ' + (i * 30) + ' золота"><b>+' + (i * 10) + '</b><span>' + (i * 30) + '</span></div>';
+      }
+      const btn = maxed
+        ? '<button type="button" class="donate-item-btn is-equipped" disabled>Максимум +100 массы</button>'
+        : '<button type="button" class="donate-item-btn is-buy" data-revive-buy="1">Купить уровень — ' + nextCost + ' золота</button>';
+      itemsGrid.innerHTML = '<div class="revive-panel">' +
+        '<div class="revive-track">' + steps + '</div>' +
+        '<div class="revive-info">Куплено уровней: <b>' + count + ' / 10</b>' + (maxed ? '' : ' · следующий: <b>+' + ((count + 1) * 10) + ' массы</b>') + '</div>' +
+        '<div class="revive-buy-row">' + COIN + btn + '</div>' +
+        '<div class="donate-note">Уровни покупаются заранее. При смерти один уровень тратится, и змейка автоматически возрождается с бонусной массой.</div>' +
+      '</div>';
+      return;
+    }
     const all = Array.isArray(state.account.items) ? state.account.items : [];
     const list = all.filter((item) => item && item.type === type);
     const owned = (state.account.owned && state.account.owned[type]) || [];
@@ -11632,8 +11715,7 @@ window.CORE = core;
     window.__slitherOwnEffects = {
       skin: (state.account.equipped && state.account.equipped.skin) || 0,
       speed: (state.account.equipped && state.account.equipped.speed) || 0,
-      death: (state.account.equipped && state.account.equipped.death) || 0,
-      food: (state.account.equipped && state.account.equipped.food) || 0
+      death: (state.account.equipped && state.account.equipped.death) || 0
     };
     const adFree = !!(state.account && state.account.loggedIn && (state.account.adFree || state.account.adFreeForever || ((state.account.adFreeUntil | 0) > Date.now())));
     applyAdFree(adFree);
@@ -11675,10 +11757,27 @@ window.CORE = core;
 
 
 
-  function playDeathEffectAt(sx, sy, deathId) {
-    const colors = { 21: "#ffc500", 22: "#33f2ff", 23: "#ff6a1f", 24: "#d86bff" };
-    const color = colors[deathId | 0];
-    if (!color) return;
+  function playDeathEffectAt(sx, sy, deathId, skinId) {
+    const themes = {
+      21: { colors: ["#ffd54a", "#fff3b0", "#ff9d00"], ring: "#ffd54a", shape: "spark" },
+      22: { colors: ["#33f2ff", "#b8fbff", "#2f86e8"], ring: "#33f2ff", shape: "spark" },
+      23: { colors: ["#ff4d1a", "#ff9d00", "#ffe15a"], ring: "#ff6a1f", shape: "spark" },
+      24: { colors: ["#ff4d4d", "#ffb84d", "#ffe84d", "#5be36b", "#4dd8ff", "#8c6bff", "#ff5bc8"], ring: "#d86bff", shape: "spark" }
+    };
+    const dId = deathId | 0;
+    const sId = skinId | 0;
+    const base = themes[dId] || themes[23];
+    const premium = sId >= 6;
+    const legendary = sId === 10;
+    const premiumThemes = {
+      6: { colors: ["#ff8fc7", "#fff0f6", "#ff5b9f"], ring: "#ff8fc7", shape: "petal" },
+      7: { colors: ["#9d7bff", "#33f2ff", "#ffffff", "#5b3bff"], ring: "#9d7bff", shape: "star" },
+      8: { colors: ["#ff6a1f", "#ffe15a", "#ff2a1a", "#7ad64a"], ring: "#ff6a1f", shape: "spark" },
+      9: { colors: ["#4dd8ff", "#ffffff", "#2f5bff", "#8c6bff"], ring: "#4dd8ff", shape: "bolt" },
+      10: { colors: ["#ffd54a", "#fff3b0", "#ff5bc8", "#4dd8ff", "#5be36b", "#ffffff"], ring: "#ffd54a", shape: "star" }
+    };
+    const theme = (premium && premiumThemes[sId]) ? premiumThemes[sId] : base;
+    const colors = theme.colors;
     const canvas = document.createElement("canvas");
     canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99990";
     document.body.appendChild(canvas);
@@ -11687,34 +11786,172 @@ window.CORE = core;
     canvas.height = Math.floor(innerHeight * dpr);
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const scale = Math.max(0.75, Math.min(1.5, Math.min(innerWidth, innerHeight) / 700));
+    const count = legendary ? 110 : premium ? 72 : 42;
+    const duration = legendary ? 2400 : premium ? 1850 : 1350;
+    const rings = legendary ? 4 : premium ? 3 : 1;
     const parts = [];
-    for (let i = 0; i < 34; i++) {
-      const ang = (Math.PI * 2 * i) / 34 + Math.random() * 0.2;
-      const sp = 1.5 + Math.random() * 4.5;
-      parts.push({ x: sx, y: sy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 2 + Math.random() * 3.5, life: 1 });
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const speed = (1.4 + Math.random() * 7.5) * scale * (premium ? 1.25 : 1);
+      const color = colors[i % colors.length];
+      parts.push({
+        x: sx + Math.cos(ang) * 6 * scale,
+        y: sy + Math.sin(ang) * 6 * scale,
+        vx: Math.cos(ang) * speed,
+        vy: Math.sin(ang) * speed,
+        size: (1.4 + Math.random() * (premium ? 5.2 : 3.6)) * scale,
+        color,
+        life: 0.75 + Math.random() * 0.35,
+        decay: (0.008 + Math.random() * 0.012) * (1350 / duration),
+        spin: (Math.random() - 0.5) * 0.22,
+        rot: Math.random() * Math.PI * 2,
+        shape: theme.shape === "petal" ? "petal" : (theme.shape === "star" || (theme.shape === "spark" && Math.random() < 0.28) ? "star" : (theme.shape === "bolt" && Math.random() < 0.35 ? "bolt" : "spark"))
+      });
     }
     const start = performance.now();
+    let stopped = false;
     const tick = (now) => {
-      const dt = Math.min(40, now - start);
+      const t = now - start;
+      const dt = Math.min(42, Math.max(1, now - (tick._last || start)));
+      tick._last = now;
       ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+      // central flash
+      const flashT = Math.max(0, 1 - t / (premium ? 520 : 360));
+      if (flashT > 0) {
+        const fr = (legendary ? 260 : premium ? 190 : 130) * scale * (0.6 + (1 - flashT) * 1.4);
+        const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, fr);
+        grad.addColorStop(0, "rgba(255,255,255," + (0.95 * flashT).toFixed(3) + ")");
+        grad.addColorStop(0.25, colors[0]);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = flashT;
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(sx, sy, fr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // shockwave rings
+      for (let r = 0; r < rings; r++) {
+        const delay = r * (premium ? 110 : 160);
+        const rt = t - delay;
+        if (rt <= 0) continue;
+        const maxT = duration * (premium ? 0.72 : 0.62);
+        const k = Math.min(1, rt / maxT);
+        const radius = (18 + 240 * k * (1 - k * 0.28)) * scale * (1 + r * 0.32);
+        const alpha = (1 - k) * (1 - k) * (premium ? 0.9 : 0.7);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = theme.ring;
+        ctx.lineWidth = Math.max(1, (premium ? 5 : 3.5) * (1 - k) * scale);
+        ctx.shadowColor = theme.ring;
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // premium star rays
+      if (premium) {
+        const rayT = Math.min(1, t / (legendary ? 900 : 620));
+        const rayAlpha = (1 - rayT) * (legendary ? 0.85 : 0.55);
+        if (rayAlpha > 0) {
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(t * 0.0009);
+          ctx.globalCompositeOperation = "lighter";
+          ctx.globalAlpha = rayAlpha;
+          const rays = legendary ? 16 : 10;
+          for (let i = 0; i < rays; i++) {
+            const ang = (Math.PI * 2 * i) / rays;
+            const len = (legendary ? 260 : 170) * scale * (0.45 + 0.55 * rayT);
+            const grad = ctx.createLinearGradient(0, 0, Math.cos(ang) * len, Math.sin(ang) * len);
+            grad.addColorStop(0, colors[0]);
+            grad.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = (legendary ? 3 : 2) * scale;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(ang) * len, Math.sin(ang) * len);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      // particles
       let alive = false;
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 14;
-      for (const p of parts) {
-        p.x += p.vx; p.y += p.vy; p.vx *= 0.97; p.vy *= 0.97; p.life -= 0.022;
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
         if (p.life <= 0) continue;
         alive = true;
-        ctx.globalAlpha = Math.max(0, p.life);
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * (0.5 + p.life * 0.5), 0, Math.PI * 2);
-        ctx.fill();
+        p.x += p.vx * (dt / 16.67);
+        p.y += p.vy * (dt / 16.67);
+        p.vx *= 0.975;
+        p.vy *= 0.975;
+        p.vy += 0.035 * scale * (dt / 16.67);
+        p.rot += p.spin * (dt / 16.67);
+        p.life -= p.decay * (dt / 16.67);
+        if (p.life <= 0) continue;
+        const alpha = Math.max(0, Math.min(1, p.life));
+        const size = p.size * (0.45 + p.life * 0.75);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = legendary ? 20 : premium ? 15 : 10;
+        if (p.shape === "petal") {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, size * 1.55, size * 0.78, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.shape === "star") {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const ra = (Math.PI * 2 * k) / 8;
+            const rr = k % 2 ? size * 0.42 : size * 1.55;
+            if (k === 0) ctx.moveTo(Math.cos(ra) * rr, Math.sin(ra) * rr);
+            else ctx.lineTo(Math.cos(ra) * rr, Math.sin(ra) * rr);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else if (p.shape === "bolt") {
+          ctx.lineWidth = Math.max(1, size * 0.32);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.vx * 2.2 + (Math.random() - 0.5) * 5, p.y - p.vy * 2.2 + (Math.random() - 0.5) * 5);
+          ctx.lineTo(p.x - p.vx * 4.5, p.y - p.vy * 4.5);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = alpha * 0.55;
+          ctx.lineWidth = Math.max(1, size * 0.55);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.vx * 2.8, p.y - p.vy * 2.8);
+          ctx.stroke();
+        }
+        ctx.restore();
       }
-      ctx.restore();
-      if (alive && dt < 1500) requestAnimationFrame(tick);
-      else try { canvas.remove(); } catch (_) {}
+      if (!stopped && alive && t < duration) requestAnimationFrame(tick);
+      else {
+        stopped = true;
+        try { canvas.remove(); } catch (_) {}
+      }
     };
     requestAnimationFrame(tick);
   }
@@ -11807,11 +12044,12 @@ window.CORE = core;
               const death = dv.getUint8(5);
               const wx = dv.getInt32(6, true);
               const wy = dv.getInt32(10, true);
+              const skinId = data.byteLength >= 15 ? dv.getUint8(14) : 0;
               try {
                 const app = core.app, cam = app.camera;
                 const sx = (wx - cam.x) * cam.s + innerWidth / 2;
                 const sy = (wy - cam.y) * cam.s + innerHeight / 2;
-                playDeathEffectAt(sx, sy, death);
+                playDeathEffectAt(sx, sy, death, skinId);
               } catch (_) {}
             }
             return;
@@ -11916,13 +12154,16 @@ window.CORE = core;
     if (!btn) return;
     const buyId = btn.getAttribute("data-item-buy");
     const equipId = btn.getAttribute("data-item-equip");
-    if (buyId == null && equipId == null) return;
+    const reviveBuy = btn.getAttribute("data-revive-buy");
+    if (buyId == null && equipId == null && reviveBuy == null) return;
     const ready = await ensureNetReady();
     if (!ready) {
       showMsg("Нет соединения с сервером.", true);
       return;
     }
-    if (buyId != null) {
+    if (reviveBuy != null) {
+      if (!sendPacket(new Uint8Array([134]).buffer)) showMsg("Нет соединения с сервером.", true);
+    } else if (buyId != null) {
       if (!sendPacket(new Uint8Array([132, parseInt(buyId, 10) & 255]).buffer)) showMsg("Нет соединения с сервером.", true);
     } else if (equipId != null) {
       if (!sendPacket(new Uint8Array([133, parseInt(equipId, 10) & 255]).buffer)) showMsg("Нет соединения с сервером.", true);
