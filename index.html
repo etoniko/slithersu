@@ -8441,9 +8441,24 @@ class Application {
 
     initRenderer() {
         const view = this.view = document.getElementById("view");
-        const w = Math.max(1, Math.floor(window.visualViewport?.width || innerWidth));
-        const h = Math.max(1, Math.floor(window.visualViewport?.height || innerHeight));
+        const vv = window.visualViewport;
+        const w = Math.max(2, Math.floor((vv && vv.width >= 2) ? vv.width : (innerWidth || 2)));
+        const h = Math.max(2, Math.floor((vv && vv.height >= 2) ? vv.height : (innerHeight || 2)));
         this.ctx = view.getContext("2d", { alpha: false });
+        this._ctxLost = false;
+        view.addEventListener("contextlost", (e) => {
+            try { e.preventDefault(); } catch (_) {}
+            this._ctxLost = true;
+            console.warn("[Game] canvas context lost — waiting for restore");
+        });
+        view.addEventListener("contextrestored", () => {
+            this._ctxLost = false;
+            this.ctx = view.getContext("2d", { alpha: false });
+            console.warn("[Game] canvas context restored");
+            try { this.resizeCanvas(Math.max(2, this._viewCssW || innerWidth), Math.max(2, this._viewCssH || innerHeight)); } catch (_) {}
+            this._bgPattern = null;
+            try { this.initBackground && this.initBackground(); } catch (_) {}
+        });
         this.resizeCanvas(w, h);
     }
 
@@ -9107,6 +9122,19 @@ class Application {
         // Один clock с сетевым apply — иначе lerp дёргается из‑за рассинхрона Date/performance
         this.now = now;
 
+        // Самовосстановление canvas: если размер стал 1x1/0 или разошёлся с окном — вернуть нормальный.
+        if (this.view) {
+            const vv = window.visualViewport;
+            const cw = Math.floor((vv && vv.width >= 2) ? vv.width : (innerWidth || 0));
+            const ch = Math.floor((vv && vv.height >= 2) ? vv.height : (innerHeight || 0));
+            if (cw >= 2 && ch >= 2 && (
+                !(this._viewCssW >= 2) || !(this._viewCssH >= 2) ||
+                Math.abs(this._viewCssW - cw) > 2 || Math.abs(this._viewCssH - ch) > 2
+            )) {
+                this.resizeCanvas(cw, ch);
+            }
+        }
+
         const ownedSet = this._syncOwnedSet();
         if ((++this._layersFrame % 6) === 0) {
             this.applySegmentLayers();
@@ -9162,6 +9190,10 @@ class Application {
             }
         }
 
+        if (this._ctxLost) {
+            requestAnimationFrame(this.loop);
+            return;
+        }
         try {
             this.drawWorld();
         } catch (err) {
@@ -12349,8 +12381,10 @@ class UserInterface {
 
     onResize() {
         const vv = window.visualViewport;
-        const w = Math.max(1, Math.floor(vv?.width ?? innerWidth));
-        const h = Math.max(1, Math.floor(vv?.height ?? innerHeight));
+        let w = Math.floor((vv && vv.width >= 2) ? vv.width : (innerWidth || 0));
+        let h = Math.floor((vv && vv.height >= 2) ? vv.height : (innerHeight || 0));
+        // Не даём свернуть canvas в 1x1 при скрытой вкладке/рекламе/открытии DevTools
+        if (!(w >= 2) || !(h >= 2)) return;
         const app = this.core.app;
         if (!app?.view || !app.resizeCanvas) return;
         app.resizeCanvas(w, h);
