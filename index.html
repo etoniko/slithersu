@@ -18,22 +18,8 @@
   <link rel="apple-touch-icon" href="./icon.png" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,600,0,0&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Inter:wght@400;800&display=swap" />
-  <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111328093', 'ym');
-
-    ym(111328093, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-  <!-- Yandex.RTB -->
-<script>window.yaContextCb=window.yaContextCb||[]</script>
-<script src="https://yandex.ru/ads/system/context.js" async></script>
-<noscript><div><img src="https://mc.yandex.ru/watch/111328093" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+  <script>window.yaContextCb = window.yaContextCb || [];</script>
+  
   <style>
 :root {
   --sky-top: #161c22;
@@ -2737,6 +2723,475 @@ body.platform-tv .modal-settings-tile:focus-within {
 }
 
   </style>
+<style id="donate-ui-css">
+:root {
+  --dn-bg: #12161b;
+  --dn-bg-soft: #171c22;
+  --dn-line: rgba(255, 255, 255, 0.1);
+  --dn-line-strong: rgba(255, 255, 255, 0.18);
+  --dn-ink: #eceae6;
+  --dn-soft: rgba(255, 255, 255, 0.62);
+  --dn-muted: rgba(255, 255, 255, 0.4);
+  --dn-pink: #ff005b;
+  --dn-pink-dark: #b40040;
+  --dn-yellow: #ffc500;
+  --dn-yellow-dark: #c48f11;
+  --dn-green: #2ea876;
+  --dn-green-dark: #257f5a;
+  --dn-blue: #2f86e8;
+  --dn-blue-dark: #1f66bd;
+}
+
+.coin-ico {
+  width: 1.15em;
+  height: 1.15em;
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+
+.donate-modal[hidden] { display: none !important; }
+.donate-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  font-family: Nunito, sans-serif;
+}
+.donate-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 8, 10, 0.42);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+body.menu-open .donate-backdrop {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* На десктопе магазин живёт слева от центрального меню, без рамки и фона */
+.donate-window {
+  position: fixed;
+  left: max(16px, calc(50vw - 550px));
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(320px, calc(50vw - 230px));
+  max-height: min(78vh, 680px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 0 6px 0 0;
+  color: var(--dn-ink);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+.donate-window::-webkit-scrollbar { width: 4px; }
+.donate-window::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 4px; }
+
+@media (max-width: 1100px) {
+  .donate-window {
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(360px, calc(100vw - 32px));
+  }
+}
+@media (max-width: 760px) {
+  .donate-window {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(380px, calc(100vw - 24px));
+    max-height: 88vh;
+    padding: 18px 14px 16px;
+    background: var(--dn-bg);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  }
+  .donate-backdrop { background: rgba(6, 8, 10, 0.72); }
+}
+
+.donate-close {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dn-soft);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+.donate-close:hover { color: var(--dn-yellow); }
+
+.donate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 28px 9px 0;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--dn-line);
+}
+.donate-head h2 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.05;
+  font-weight: 900;
+  color: #f4f1ea;
+  letter-spacing: -0.01em;
+}
+.donate-wallet[hidden] { display: none !important; }
+.donate-wallet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 1px;
+}
+.donate-wallet .donate-wallet-coin {
+  font-size: 30px;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.4));
+}
+.donate-wallet-info { text-align: right; line-height: 1; }
+.donate-wallet-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--dn-yellow);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.donate-wallet-value small {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--dn-soft);
+  letter-spacing: 0.04em;
+}
+.donate-login { font-size: 10px; color: var(--dn-soft); margin-top: 5px; white-space: nowrap; }
+
+.donate-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 11px; align-items: center; }
+.donate-tab, .donate-account-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dn-muted);
+  padding: 6px 0;
+  font: 800 10px/1 Nunito, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.donate-tab:hover { color: #fff; }
+.donate-tab.is-active { color: var(--dn-yellow); border-bottom-color: var(--dn-yellow); }
+.donate-account-btn { margin-left: auto; color: var(--dn-muted); font-weight: 600; font-size: 10px; }
+.donate-account-btn:hover { color: #fff; }
+
+.donate-auth-tabs { display: flex; gap: 14px; margin-bottom: 12px; }
+.donate-form { display: grid; gap: 9px; max-width: 100%; }
+.donate-field {
+  display: grid;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--dn-soft);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.donate-field input, .donate-amount-wrap input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 2px;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0;
+  background: transparent;
+  color: #f4f1ea;
+  font: 600 14px Nunito, sans-serif;
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+.donate-field input::placeholder { color: rgba(255,255,255,0.28); }
+.donate-field input:focus, .donate-amount-wrap input:focus { border-bottom-color: var(--dn-yellow); }
+
+.donate-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid #1b5aa8;
+  border-radius: 2px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: var(--dn-blue);
+  color: #fff;
+  font: 800 12px/1 Nunito, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+.donate-primary:hover { background: var(--dn-blue-dark); transform: translateY(-2px); }
+.donate-primary:active { transform: translateY(1px); }
+.donate-primary:disabled { opacity: 0.5; cursor: default; transform: none; }
+.donate-primary--yellow {
+  background: var(--dn-yellow);
+  border-color: var(--dn-yellow-dark);
+  color: #161c22;
+}
+.donate-primary--yellow:hover { background: #e6b000; }
+
+.donate-note { margin-top: 9px; max-width: 100%; font-size: 10px; line-height: 1.4; color: var(--dn-muted); }
+.donate-msg { margin-top: 9px; min-height: 16px; font-size: 12px; font-weight: 700; color: var(--dn-yellow); }
+.donate-msg.is-error { color: #ff8f8f; }
+
+.donate-pane-title { font-size: 15px; font-weight: 800; color: #f4f1ea; margin-bottom: 3px; }
+.donate-pane-desc { font-size: 11px; line-height: 1.35; color: var(--dn-muted); margin-bottom: 9px; }
+
+.donate-quick { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.donate-quick button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: var(--dn-bg-soft);
+  color: var(--dn-ink);
+  border-radius: 2px;
+  padding: 7px 9px;
+  cursor: pointer;
+  font: 700 12px Nunito, sans-serif;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.donate-quick button:hover { background: #20262e; color: var(--dn-yellow); }
+.donate-quick .coin-ico { font-size: 16px; }
+
+.donate-buy-row { display: grid; gap: 10px; }
+.donate-amount-wrap { display: grid; gap: 4px; font-size: 10px; color: var(--dn-soft); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.donate-amount-field { position: relative; }
+.donate-amount-field .coin-ico { position: absolute; left: 2px; top: 50%; transform: translateY(-50%); font-size: 18px; pointer-events: none; }
+.donate-amount-field input { padding-left: 28px; }
+.donate-result { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--dn-soft); }
+.donate-result b { display: inline-flex; align-items: center; gap: 5px; color: var(--dn-yellow); font-size: 17px; }
+.donate-payment-url { margin-top: 10px; font-size: 11px; color: var(--dn-muted); word-break: break-word; }
+
+.donate-gold-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 0;
+}
+.donate-gold-banner .coin-stack { display: flex; align-items: center; }
+.donate-gold-banner .coin-stack .coin-ico { font-size: 22px; margin-left: -7px; }
+.donate-gold-banner .coin-stack .coin-ico:first-child { margin-left: 0; }
+.donate-gold-banner-text { font-size: 11px; color: var(--dn-soft); line-height: 1.35; }
+.donate-gold-banner-text b { color: var(--dn-yellow); }
+
+.donate-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+.donate-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+.donate-item-preview {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #0b0f13;
+  margin-bottom: 3px;
+}
+.donate-item-preview::before,
+.donate-item-preview::after { content: ""; position: absolute; }
+.donate-item-card.type-skin .donate-item-preview::before {
+  left: 12px; right: 12px; top: 16px; height: 20px; border-radius: 999px;
+  background: linear-gradient(90deg, #7a5a12, #ffd54a, #fff3b0, #ffd54a, #7a5a12);
+  box-shadow: 0 0 16px rgba(255, 213, 74, 0.5);
+}
+.donate-item-card.type-skin.style-neon .donate-item-preview::before { background: linear-gradient(90deg,#0b5c73,#33f2ff,#d5fbff,#33f2ff,#0b5c73); box-shadow: 0 0 16px rgba(51,242,255,.6); }
+.donate-item-card.type-skin.style-fire .donate-item-preview::before { background: linear-gradient(90deg,#5c1204,#ff6a1f,#ffe15a,#ff6a1f,#5c1204); box-shadow: 0 0 16px rgba(255,106,31,.6); }
+.donate-item-card.type-skin.style-ice .donate-item-preview::before { background: linear-gradient(90deg,#5d8da8,#bfefff,#fff,#bfefff,#5d8da8); box-shadow: 0 0 16px rgba(191,239,255,.6); }
+.donate-item-card.type-skin.style-rainbow .donate-item-preview::before { background: linear-gradient(90deg,#ff4d4d,#ffb84d,#ffe84d,#5be36b,#4dd8ff,#8c6bff,#ff5bc8); box-shadow: 0 0 16px rgba(216,107,255,.55); }
+.donate-item-card.type-skin .donate-item-preview::after {
+  content: ""; position: absolute; left: 28px; top: 20px; width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 2px #0b0f13, 0 0 0 4px rgba(255,255,255,.7);
+}
+.donate-item-card.type-speed .donate-item-preview::before {
+  left: 14px; right: 14px; top: 24px; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), #33f2ff, #fff);
+  box-shadow: 0 0 12px #33f2ff;
+}
+.donate-item-card.type-speed .donate-item-preview::after {
+  left: 12px; right: 22px; top: 15px; height: 3px; border-radius: 3px; opacity: 0.55;
+  background: linear-gradient(90deg, rgba(255,255,255,0), #33f2ff);
+  box-shadow: 0 13px 0 rgba(51,242,255,.55), 0 20px 0 rgba(51,242,255,.3);
+}
+.donate-item-card.type-speed.style-fire .donate-item-preview::before { background: linear-gradient(90deg, rgba(255,255,255,0), #ff6a1f, #ffe15a); box-shadow: 0 0 12px #ff6a1f; }
+.donate-item-card.type-speed.style-fire .donate-item-preview::after { background: linear-gradient(90deg, rgba(255,255,255,0), #ff6a1f); box-shadow: 0 13px 0 rgba(255,106,31,.55), 0 20px 0 rgba(255,106,31,.3); }
+.donate-item-card.type-speed.style-gold .donate-item-preview::before { background: linear-gradient(90deg, rgba(255,255,255,0), #ffc500, #fff3b0); box-shadow: 0 0 12px #ffc500; }
+.donate-item-card.type-speed.style-gold .donate-item-preview::after { background: linear-gradient(90deg, rgba(255,255,255,0), #ffc500); box-shadow: 0 13px 0 rgba(255,197,0,.55), 0 20px 0 rgba(255,197,0,.3); }
+.donate-item-card.type-speed.style-rainbow .donate-item-preview::before { background: linear-gradient(90deg, rgba(255,255,255,0), #ff4d4d, #ffb84d, #ffe84d, #5be36b, #4dd8ff, #ff5bc8); box-shadow: 0 0 12px #d86bff; }
+.donate-item-card.type-speed.style-rainbow .donate-item-preview::after { background: linear-gradient(90deg, rgba(255,255,255,0), #d86bff); box-shadow: 0 13px 0 rgba(216,107,255,.55), 0 20px 0 rgba(216,107,255,.3); }
+.donate-item-card.type-death .donate-item-preview::before {
+  left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%;
+  background: #ffc500; box-shadow: 0 0 0 7px rgba(255,197,0,.25), 0 0 0 15px rgba(255,197,0,.1), 0 0 20px #ffc500;
+}
+.donate-item-card.type-death .donate-item-preview::after {
+  left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px; border-radius: 50%;
+  border: 1px dashed rgba(255,197,0,.7);
+}
+.donate-item-card.type-death.style-neon .donate-item-preview::before { background: #33f2ff; box-shadow: 0 0 0 7px rgba(51,242,255,.25), 0 0 0 15px rgba(51,242,255,.1), 0 0 20px #33f2ff; }
+.donate-item-card.type-death.style-neon .donate-item-preview::after { border-color: rgba(51,242,255,.7); }
+.donate-item-card.type-death.style-fire .donate-item-preview::before { background: #ff6a1f; box-shadow: 0 0 0 7px rgba(255,106,31,.25), 0 0 0 15px rgba(255,106,31,.1), 0 0 20px #ff6a1f; }
+.donate-item-card.type-death.style-fire .donate-item-preview::after { border-color: rgba(255,106,31,.7); }
+.donate-item-card.type-death.style-rainbow .donate-item-preview::before { background: #ff5bc8; box-shadow: 0 0 0 7px rgba(255,91,200,.25), 0 0 0 15px rgba(91,227,107,.14), 0 0 20px #8c6bff; }
+.donate-item-card.type-death.style-rainbow .donate-item-preview::after { border-color: rgba(216,107,255,.7); }
+.donate-item-card.type-food .donate-item-preview::before {
+  left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%;
+  background: #ffc500;
+  box-shadow: -20px -8px 0 -2px #ffc500, 18px -10px 0 -1px #ffc500, -16px 10px 0 -1px #ffc500, 22px 8px 0 -2px #ffc500, 0 0 15px #ffc500;
+}
+.donate-item-card.type-food.style-neon .donate-item-preview::before { background: #33f2ff; box-shadow: -20px -8px 0 -2px #33f2ff, 18px -10px 0 -1px #33f2ff, -16px 10px 0 -1px #33f2ff, 22px 8px 0 -2px #33f2ff, 0 0 15px #33f2ff; }
+.donate-item-card.type-food.style-fire .donate-item-preview::before { background: #ff6a1f; box-shadow: -20px -8px 0 -2px #ff6a1f, 18px -10px 0 -1px #ffe15a, -16px 10px 0 -1px #ff6a1f, 22px 8px 0 -2px #ffe15a, 0 0 15px #ff6a1f; }
+.donate-item-card.type-food.style-rainbow .donate-item-preview::before { background: #ff5bc8; box-shadow: -20px -8px 0 -2px #ff4d4d, 18px -10px 0 -1px #ffe84d, -16px 10px 0 -1px #5be36b, 22px 8px 0 -2px #4dd8ff, 0 0 15px #d86bff; }
+
+.donate-item-name { font-size: 13px; font-weight: 800; color: #f4f1ea; line-height: 1.2; }
+.donate-item-desc { font-size: 10px; color: var(--dn-muted); line-height: 1.3; min-height: 26px; }
+.donate-item-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.donate-item-price { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; color: var(--dn-yellow); }
+.donate-item-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: var(--dn-soft);
+  border-radius: 2px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font: 800 9px/1 Nunito, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.donate-item-btn:hover { color: var(--dn-yellow); background: rgba(255,255,255,0.05); }
+.donate-item-btn.is-buy { background: var(--dn-green); color: #fff; }
+.donate-item-btn.is-buy:hover { background: var(--dn-green-dark); color: #fff; }
+.donate-item-btn.is-equipped { color: var(--dn-yellow); cursor: default; background: transparent; padding-right: 0; }
+
+.donate-toast {
+  position: fixed;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  z-index: 100001;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 2px;
+  background: #12161b;
+  color: #f4f1ea;
+  border: 1px solid var(--dn-yellow-dark);
+  font: 700 13px Nunito, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.donate-toast.is-error { border-color: #d64545; color: #ffb3b3; }
+
+#death-paid-revive[hidden] { display: none !important; }
+.death-stats-actions #death-paid-revive { border-color: var(--dn-yellow-dark); }
+.death-stats-actions #death-paid-revive .death-revive-ad-label { color: var(--dn-yellow); }
+
+.donate-item-card.type-noads .donate-item-preview::before {
+  content: "AD";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font: 900 18px/1 Nunito, sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--dn-yellow);
+}
+.donate-item-card.type-noads .donate-item-preview::after {
+  left: 16px;
+  right: 16px;
+  top: 50%;
+  height: 2px;
+  background: var(--dn-pink);
+  transform: rotate(-18deg);
+}
+.donate-item-card.type-noads.style-week .donate-item-preview::before { color: #33f2ff; }
+.donate-item-card.type-noads.style-forever .donate-item-preview::before { color: #5be36b; }
+.donate-item-card.type-noads.style-forever .donate-item-preview::after { background: #5be36b; }
+body.ad-free .menu-floor-ad,
+body.ad-free .death-side,
+body.ad-free [id^="yandex_rtb_"],
+body.ad-free #death-revive,
+body.ad-free #death-revive-hint,
+body.ad-free #yandex-auth {
+  display: none !important;
+}
+
+/* Desktop: магазин всегда слева в меню, без кнопки и без рамки */
+.donate-open-btn {
+  display: none;
+  margin-top: 10px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border: 2px solid #1b5aa8;
+  border-radius: 2px;
+  background: var(--dn-blue);
+  color: #fff;
+  font: 800 13px/1 Nunito, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.donate-open-btn:hover { background: var(--dn-blue-dark); }
+@media (max-width: 1100px) {
+  .donate-open-btn { display: inline-flex; }
+}
+@media (min-width: 1101px) {
+  .donate-modal[hidden] { display: block !important; }
+  .donate-modal { pointer-events: none; }
+  .donate-backdrop { display: none !important; }
+  .donate-window {
+    pointer-events: auto;
+    display: block !important;
+    opacity: 1;
+    visibility: visible;
+  }
+  body:not(.menu-open) .donate-window { display: none !important; }
+  .donate-close { display: none; }
+}
+</style>
 </head>
 <body class="menu-open">
   <!-- Статистика после смерти -->
@@ -2780,6 +3235,10 @@ body.platform-tv .modal-settings-tile:focus-within {
         <button type="button" id="death-revive" class="button death-revive" disabled aria-label="Смотреть рекламу и восстановить 30%">
           <span class="death-revive-ad-label">Смотреть рекламу</span>
           <span class="death-revive-main">Восстановить 30%</span>
+        </button>
+        <button type="button" id="death-paid-revive" class="button death-revive death-paid-revive" hidden>
+          <span class="death-revive-ad-label">Возрождение за золото</span>
+          <span class="death-revive-main" id="death-paid-revive-main">+10 массы — 30 золота</span>
         </button>
         <button type="button" id="death-play" class="button"><span class="material-symbols-outlined btn-ico" aria-hidden="true">sports_esports</span><span class="btn-label">Играть снова</span></button>
         <button type="button" id="death-spectate" class="button"><span class="material-symbols-outlined btn-ico" aria-hidden="true">visibility</span><span class="btn-label">Наблюдать</span></button>
@@ -2983,6 +3442,7 @@ body.platform-tv .modal-settings-tile:focus-within {
       <button type="button" id="play" class="button"><span class="material-symbols-outlined btn-ico" aria-hidden="true">sports_esports</span><span class="btn-label">Играть</span></button>
       <button type="button" id="spectate" class="button"><span class="material-symbols-outlined btn-ico" aria-hidden="true">visibility</span><span class="btn-label">Наблюдать</span></button>
     </div>
+    <button type="button" id="donate-open-btn" class="donate-open-btn" aria-label="Личный кабинет"><svg class="coin-ico" aria-hidden="true"><use href="#coin-svg"></use></svg><span>ЛК</span></button>
     <a class="menu-promo" href="https://agar.su" target="_blank" rel="noopener">
       <span class="menu-promo-link">Game Play - agar.su</span>
       <video class="menu-promo-video" src="./viedo.mp4" autoplay muted loop playsinline disablepictureinpicture></video>
@@ -3002,6 +3462,7 @@ body.platform-tv .modal-settings-tile:focus-within {
     <footer class="site-footer">
       <button type="button" data-legal="privacy">Политика конфиденциальности</button>
       <button type="button" data-legal="rules"> | Правила сайта | </button>
+      <button type="button" data-legal="offer"> Оферта | </button>
       <a href="mailto:ikometai@ya.ru">ikometai@ya.ru</a>
     </footer>
 
@@ -5507,6 +5968,22 @@ function slitherPreset(cv) {
     const row = SLITHER_PRESETS[cv | 0];
     return row && row.length ? row : null;
 }
+
+/* Donor skins: server sends mark 241..245 -> donorSkin 1..5, visible to all players. */
+const DONOR_SKIN_PRESETS = {
+    1: [33, 21, 33, 32, 33, 21],
+    2: [31, 28, 31, 2, 31, 9],
+    3: [7, 27, 34, 5, 32, 7],
+    4: [2, 31, 9, 28, 2, 31],
+    5: [7, 5, 32, 3, 31, 8, 6, 9]
+};
+const DONOR_SKIN_COLORS = {
+    1: "#ffd54a",
+    2: "#33f2ff",
+    3: "#ff6a1f",
+    4: "#bfefff",
+    5: "#d86bff"
+};
 try {
     const savedSkin = JSON.parse(localStorage.getItem("slitherCustom") || "null");
     if (Array.isArray(savedSkin) && savedSkin.length) window.__slitherCustom = savedSkin;
@@ -5699,6 +6176,7 @@ class Cell {
         this._contactDeadline = 0;
         this._skinId = null;
         this._skinNickKey = "";
+        this.donorSkin = 0;
         this._noColorFill = false;
         this._gwelRotate = false;
         this._rot = null;
@@ -7017,9 +7495,12 @@ class Application {
             if (n > 1) angs[0] = angs[1];
 
             let cv = head.cv | 0;
+            const donorSkin = head.donorSkin | 0;
             let rbcs = null;
             let cusk = false;
-            if (head.rbcs && head.rbcs.length) {
+            if (donorSkin && DONOR_SKIN_PRESETS[donorSkin]) {
+                rbcs = DONOR_SKIN_PRESETS[donorSkin];
+            } else if (head.rbcs && head.rbcs.length) {
                 rbcs = head.rbcs;
                 cusk = true;
             }
@@ -7076,6 +7557,21 @@ class Application {
                 let d2 = (Math.abs(p.x - prev.x) + Math.abs(p.y - prev.y)) / 6;
                 return d2 > 1 ? 1 : d2;
             };
+            if (donorSkin) {
+                const donorColor = DONOR_SKIN_COLORS[donorSkin] || "#ffd54a";
+                ctx.save();
+                ctx.globalCompositeOperation = "lighter";
+                for (let j = n - 1; j >= 0; j--) {
+                    const p = samples[j];
+                    if (!p || !(p.r > 0)) continue;
+                    ctx.globalAlpha = 0.16 * a * gap(j);
+                    ctx.fillStyle = donorColor;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r * 1.25, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
 
             if (boostM > 0) {
                 ctx.save();
@@ -8205,6 +8701,7 @@ class Network {
                 if (!reader.canRead) break;
                 const name = reader.utf8();
 
+                const donorSkin = type === 0 && skinMark >= 241 && skinMark <= 250 ? skinMark - 240 : 0;
                 const cv = type === 0 && skinMark >= 1 && skinMark <= 66 ? skinMark - 1 : -1;
                 let skinPattern = null;
                 if (skinMark === 254 && reader.canRead) {
@@ -8234,6 +8731,7 @@ class Network {
                         if (fresh) {
                             fresh.cv = cv;
                             fresh.rbcs = skinPattern;
+                            fresh.donorSkin = donorSkin;
                             fresh.bodyIndex = bodyIndex >= 0 ? bodyIndex : null;
                             fresh.serverHead = serverHead;
                             fresh.isHead = serverHead;
@@ -8246,6 +8744,7 @@ class Network {
                     if (type === 0) {
                         cell.cv = cv;
                         cell.rbcs = skinPattern;
+                        cell.donorSkin = donorSkin;
                         if (bodyIndex >= 0) cell.bodyIndex = bodyIndex;
                         if (cell.serverHead !== serverHead) {
                             cell.serverHead = serverHead;
@@ -8286,6 +8785,7 @@ class Network {
                     if (type === 0) {
                         cell.cv = cv;
                         cell.rbcs = skinPattern;
+                        cell.donorSkin = donorSkin;
                         cell.bodyIndex = bodyIndex >= 0 ? bodyIndex : null;
                         cell.serverHead = serverHead;
                         cell.isHead = serverHead;
@@ -9362,9 +9862,21 @@ class UserInterface {
             <p>Переписка в чате хранится. За нарушения доступ могут ограничить.</p>
             <p>Поддержка: ${mail}</p>
           </div>`;
+        const offer = `
+          <div class="legal-copy">
+            <h3>Публичная оферта</h3>
+            <p>Настоящая оферта описывает условия приобретения цифровых товаров на сайте slither.su: игрового золота, скинов, эффектов и отключения рекламы.</p>
+            <p>Оплата производится через платёжный сервис MONETA.RU (PayAnyWay). Цена товара указана в рублях и золоте на странице магазина. Минимальная сумма пополнения — 300 ₽, курс 1 ₽ = 1 золото.</p>
+            <p>Акцептом оферты является оплата заказа. После подтверждения платежа золото и купленные товары зачисляются на аккаунт автоматически.</p>
+            <p>Цифровые товары не имеют материального носителя. Возврат средств за уже зачисленные товары не производится, кроме случаев, предусмотренных законом.</p>
+            <p>Аккаунт создаётся по логину и паролю. Игрок сам отвечает за сохранность логина и пароля; восстановление по email не предусмотрено.</p>
+            <p>Запрещено использовать ботов, читы, скрипты и иные средства, дающие преимущество, оскорблять игроков и нарушать закон. За нарушения доступ может быть ограничен.</p>
+            <p>Поддержка: ${mail}</p>
+          </div>`;
         const isPrivacy = kind === "privacy";
-        this.modalSystem.addModal(420, null, isPrivacy ? privacy : rules, {
-            title: isPrivacy ? "Конфиденциальность" : "Правила"
+        const isOffer = kind === "offer";
+        this.modalSystem.addModal(420, null, isPrivacy ? privacy : (isOffer ? offer : rules), {
+            title: isPrivacy ? "Конфиденциальность" : (isOffer ? "Оферта" : "Правила")
         });
     }
 
@@ -10607,5 +11119,680 @@ const core = new Game();
 window.CORE = core;
 })();
   </script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="coin-svg" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" fill="#ffc500" stroke="#c48f11" stroke-width="1.7"/>
+    <circle cx="12" cy="12" r="7.1" fill="#ffe680" opacity="0.8"/>
+    <path d="M12 6.4l1.55 3.2 3.5.5-2.55 2.45.6 3.5L12 14.4l-3.1 1.65.6-3.5L6.95 10.1l3.5-.5L12 6.4z" fill="#b97e09" opacity="0.9"/>
+    <path d="M8.2 8.5c1-1.1 2.3-1.8 3.8-1.8" fill="none" stroke="#fff6c8" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+  </symbol>
+</svg>
+
+<div id="donate-modal" class="donate-modal" hidden>
+  <div class="donate-backdrop" data-donate-close></div>
+  <div class="donate-window" role="dialog" aria-modal="true" aria-labelledby="donate-title">
+    <button type="button" class="donate-close" data-donate-close aria-label="Закрыть">×</button>
+    <div class="donate-head">
+      <div>
+        <h2 id="donate-title">Магазин</h2>
+      </div>
+      <div class="donate-wallet" id="donate-wallet" hidden>
+        <svg class="coin-ico donate-wallet-coin" aria-hidden="true"><use href="#coin-svg"></use></svg>
+        <div class="donate-wallet-info">
+          <div class="donate-wallet-value"><span id="donate-gold">0</span><small>золота</small></div>
+          <div class="donate-login" id="donate-login-label"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="donate-auth" class="donate-auth">
+      <div class="donate-auth-tabs">
+        <button type="button" class="donate-tab is-active" data-auth-mode="login">Вход</button>
+        <button type="button" class="donate-tab" data-auth-mode="register">Регистрация</button>
+      </div>
+      <form id="donate-auth-form" class="donate-form" autocomplete="off">
+        <label class="donate-field"><span>Логин</span><input id="donate-login" type="text" maxlength="20" placeholder="3-20 символов: a-z, 0-9, _" required></label>
+        <label class="donate-field"><span>Пароль</span><input id="donate-password" type="password" maxlength="64" placeholder="от 4 символов" required></label>
+        <button type="submit" class="donate-primary" id="donate-auth-submit">Войти</button>
+      </form>
+      <div class="donate-note" id="donate-auth-note">Придумайте логин и пароль и запомните их.</div>
+    </div>
+
+    <div id="donate-content" hidden>
+      <div class="donate-tabs">
+        <button type="button" class="donate-tab is-active" data-donate-tab="gold">Золото</button>
+        <button type="button" class="donate-tab" data-donate-tab="skin">Скины</button>
+        <button type="button" class="donate-tab" data-donate-tab="speed">Скорость</button>
+        <button type="button" class="donate-tab" data-donate-tab="death">После смерти</button>
+        <button type="button" class="donate-tab" data-donate-tab="food">Еда</button>
+        <button type="button" class="donate-tab" data-donate-tab="noads">Без рекламы</button>
+        <button type="button" class="donate-account-btn" id="donate-switch">Сменить аккаунт</button>
+      </div>
+
+      <div id="donate-tab-gold" class="donate-pane">
+        <div class="donate-gold-banner">
+          <div class="coin-stack" aria-hidden="true">
+            <svg class="coin-ico"><use href="#coin-svg"></use></svg>
+            <svg class="coin-ico"><use href="#coin-svg"></use></svg>
+            <svg class="coin-ico"><use href="#coin-svg"></use></svg>
+          </div>
+          <div class="donate-gold-banner-text">Минимум <b>300 ₽</b> · <b>1 ₽ = 1 золото</b></div>
+        </div>
+        <div class="donate-pane-title">Пополнение золота</div>
+        <div class="donate-quick" id="donate-quick">
+          <button type="button" data-amount="300"><svg class="coin-ico"><use href="#coin-svg"></use></svg> 300 ₽</button>
+          <button type="button" data-amount="500"><svg class="coin-ico"><use href="#coin-svg"></use></svg> 500 ₽</button>
+          <button type="button" data-amount="1000"><svg class="coin-ico"><use href="#coin-svg"></use></svg> 1000 ₽</button>
+          <button type="button" data-amount="2000"><svg class="coin-ico"><use href="#coin-svg"></use></svg> 2000 ₽</button>
+        </div>
+        <div class="donate-buy-row">
+          <label class="donate-amount-wrap">
+            <span>Сумма, ₽</span>
+            <div class="donate-amount-field">
+              <svg class="coin-ico" aria-hidden="true"><use href="#coin-svg"></use></svg>
+              <input id="donate-amount" type="number" min="300" step="50" value="300">
+            </div>
+          </label>
+          <div class="donate-result">Получите: <b><svg class="coin-ico" aria-hidden="true"><use href="#coin-svg"></use></svg><span id="donate-gold-preview">300</span></b> золота</div>
+          <button type="button" class="donate-primary donate-primary--yellow" id="donate-pay"><svg class="coin-ico" aria-hidden="true"><use href="#coin-svg"></use></svg><span id="donate-pay-label">Пополнить на 300 ₽</span></button>
+        </div>
+        <div class="donate-payment-url" id="donate-payment-info"></div>
+      </div>
+
+      <div id="donate-tab-items" class="donate-pane" hidden>
+        <div class="donate-pane-title" id="donate-items-title">Товары</div>
+        <div class="donate-pane-desc" id="donate-items-desc">Донатные товары видны всем игрокам на сервере.</div>
+        <div class="donate-items-grid" id="donate-items-grid"></div>
+      </div>
+    </div>
+    <div id="donate-msg" class="donate-msg"></div>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  const core = window.CORE;
+  if (!core) return;
+  const API_BASE = location.hostname === "server.slither.su"
+    ? location.origin
+    : (location.protocol === "https:" ? "https://server.slither.su" : "http://localhost:3000");
+
+  const COIN = '<svg class="coin-ico" aria-hidden="true"><use href="#coin-svg"></use></svg>';
+  const $ = (id) => document.getElementById(id);
+  const modal = $("donate-modal");
+  const msgEl = $("donate-msg");
+  const authEl = $("donate-auth");
+  const contentEl = $("donate-content");
+  const goldEl = $("donate-gold");
+  const walletEl = $("donate-wallet");
+  const loginLabel = $("donate-login-label");
+  const authForm = $("donate-auth-form");
+  const loginInput = $("donate-login");
+  const passwordInput = $("donate-password");
+  const authSubmit = $("donate-auth-submit");
+  const authNote = $("donate-auth-note");
+  const amountInput = $("donate-amount");
+  const goldPreview = $("donate-gold-preview");
+  const payBtn = $("donate-pay");
+  const payLabel = $("donate-pay-label");
+  const paymentInfo = $("donate-payment-info");
+  const itemsGrid = $("donate-items-grid");
+  const itemsTitle = $("donate-items-title");
+  const itemsDesc = $("donate-items-desc");
+  const quickWrap = $("donate-quick");
+
+  const ITEM_META = {
+    skin: { title: "Скины", desc: "Видны всем игрокам на сервере." },
+    speed: { title: "Скорость", desc: "Эффект при ускорении." },
+    death: { title: "После смерти", desc: "Эффект при смерти змейки." },
+    food: { title: "Еда", desc: "Стиль еды для твоего аккаунта." },
+    noads: { title: "Без рекламы", desc: "Отключает всю рекламу и модуль Яндекса." }
+  };
+
+  const state = {
+    account: {
+      ok: true,
+      loggedIn: false,
+      gold: 0,
+      items: [],
+      owned: { skin: [], speed: [], death: [], food: [] },
+      equipped: { skin: 0, speed: 0, death: 0, food: 0 },
+      ownedSkins: [],
+      equippedSkin: 0,
+      adFree: false,
+      adFreeForever: false,
+      adFreeUntil: 0,
+      reviveMaxed: false,
+      nextReviveCost: null,
+      reviveStepMass: 10
+    },
+    token: localStorage.getItem("slitherAuthToken") || "",
+    authMode: "login",
+    shopTab: "gold",
+    busy: false,
+    pollTimer: null,
+    pollUntil: 0
+  };
+
+  function buildJsonPacket(opcode, obj) {
+    const json = JSON.stringify(obj || {});
+    const buf = new ArrayBuffer(1 + 2 * (json.length + 1));
+    const view = new DataView(buf);
+    view.setUint8(0, opcode);
+    let o = 1;
+    for (let i = 0; i < json.length; i++) {
+      view.setUint16(o, json.charCodeAt(i), true);
+      o += 2;
+    }
+    view.setUint16(o, 0, true);
+    return buf;
+  }
+
+  function sendPacket(buf) {
+    const net = core.net;
+    if (!net || !net.ws || net.ws.readyState !== 1) return false;
+    try { net.send(buf); return true; } catch (_) { return false; }
+  }
+
+  function parseAccountPacket(data) {
+    try {
+      const view = new DataView(data);
+      let o = 1;
+      let str = "";
+      while (o + 1 < view.byteLength) {
+        const ch = view.getUint16(o, true);
+        o += 2;
+        if (!ch) break;
+        str += String.fromCharCode(ch);
+      }
+      return JSON.parse(str);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(text, isError) {
+    let el = $("donate-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "donate-toast";
+      document.body.appendChild(el);
+    }
+    el.className = "donate-toast" + (isError ? " is-error" : "");
+    el.innerHTML = (isError ? "" : COIN) + "<span></span>";
+    const span = el.querySelector("span");
+    if (span) span.textContent = text;
+    else el.textContent = text;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { try { el.remove(); } catch (_) {} }, 4200);
+  }
+
+  function showMsg(text, isError) {
+    if (!msgEl) return;
+    msgEl.textContent = text || "";
+    msgEl.classList.toggle("is-error", !!isError);
+  }
+
+  function sendAuthToken() {
+    const token = localStorage.getItem("slitherAuthToken") || "";
+    if (!token) return;
+    sendPacket(buildJsonPacket(130, { action: "token", token }));
+  }
+
+  function requestAccountState() {
+    if (core.net && core.net.ws && core.net.ws.readyState === 1) {
+      sendPacket(buildJsonPacket(131, {}));
+    }
+  }
+
+  async function ensureNetReady() {
+    if (core.net && core.net.ws && core.net.ws.readyState === 1) return true;
+    try {
+      if (core.ui && typeof core.ui.ensureConnected === "function") await core.ui.ensureConnected();
+    } catch (_) {}
+    return !!(core.net && core.net.ws && core.net.ws.readyState === 1);
+  }
+
+  function isLoggedIn() { return !!(state.account && state.account.loggedIn); }
+
+  function normalizeAccountState(raw) {
+    const st = Object.assign({}, state.account, raw || {});
+    if (!st.items && Array.isArray(raw && raw.skins)) st.items = raw.skins;
+    if (!st.items) st.items = [];
+    if (!st.owned || typeof st.owned !== "object") st.owned = { skin: st.ownedSkins || [], speed: [], death: [], food: [] };
+    for (const k of ["skin", "speed", "death", "food"]) {
+      if (!Array.isArray(st.owned[k])) st.owned[k] = [];
+    }
+    if (!st.equipped || typeof st.equipped !== "object") st.equipped = { skin: st.equippedSkin || 0, speed: 0, death: 0, food: 0 };
+    for (const k of ["skin", "speed", "death", "food"]) st.equipped[k] = Number(st.equipped[k]) || 0;
+    return st;
+  }
+
+  function setAuthMode(mode) {
+    state.authMode = mode === "register" ? "register" : "login";
+    document.querySelectorAll("[data-auth-mode]").forEach((b) => {
+      b.classList.toggle("is-active", b.getAttribute("data-auth-mode") === state.authMode);
+    });
+    if (authSubmit) authSubmit.textContent = state.authMode === "register" ? "Зарегистрироваться" : "Войти";
+    const isReg = state.authMode === "register";
+    if (loginInput) loginInput.placeholder = isReg ? "3-20 символов: a-z, 0-9, _" : "Введите логин";
+    if (passwordInput) passwordInput.placeholder = isReg ? "от 4 символов" : "Введите пароль";
+    if (loginInput) loginInput.minLength = isReg ? 3 : 0;
+    if (passwordInput) passwordInput.minLength = isReg ? 4 : 0;
+    if (authNote) {
+      authNote.textContent = isReg
+        ? "Придумайте логин и пароль и запомните их."
+        : "Введите логин и пароль.";
+    }
+  }
+
+  function setShopTab(tab) {
+    const allowed = ["gold", "skin", "speed", "death", "food", "noads"];
+    state.shopTab = allowed.includes(tab) ? tab : "gold";
+    document.querySelectorAll("[data-donate-tab]").forEach((b) => {
+      b.classList.toggle("is-active", b.getAttribute("data-donate-tab") === state.shopTab);
+    });
+    const goldPane = $("donate-tab-gold");
+    const itemsPane = $("donate-tab-items");
+    const isGold = state.shopTab === "gold";
+    if (goldPane) goldPane.hidden = !isGold;
+    if (itemsPane) itemsPane.hidden = isGold;
+    if (!isGold) renderItems();
+  }
+
+  function updateGoldPreview() {
+    const amount = Math.max(300, parseInt(amountInput && amountInput.value, 10) || 300);
+    if (goldPreview) goldPreview.textContent = String(amount);
+    if (payLabel) payLabel.textContent = "Пополнить на " + amount + " ₽";
+  }
+
+  function escapeHtml(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  function renderItems() {
+    if (!itemsGrid) return;
+    const type = state.shopTab;
+    if (type === "gold") return;
+    const meta = ITEM_META[type] || { title: "Товары", desc: "" };
+    if (itemsTitle) itemsTitle.textContent = meta.title;
+    if (itemsDesc) itemsDesc.textContent = meta.desc;
+    const all = Array.isArray(state.account.items) ? state.account.items : [];
+    const list = all.filter((item) => item && item.type === type);
+    const owned = (state.account.owned && state.account.owned[type]) || [];
+    const equipped = (state.account.equipped && state.account.equipped[type]) | 0;
+    const adActive = !!(state.account.adFree || state.account.adFreeForever || ((state.account.adFreeUntil | 0) > Date.now()));
+    itemsGrid.innerHTML = list.map((item) => {
+      const id = item.id | 0;
+      const has = owned.includes(id);
+      const on = equipped === id;
+      let btn;
+      if (type === "noads") {
+        if (id === 43 && state.account.adFreeForever) {
+          btn = '<button type="button" class="donate-item-btn is-equipped" disabled>Подключено</button>';
+        } else {
+          btn = '<button type="button" class="donate-item-btn is-buy" data-item-buy="' + id + '">' + (adActive ? "Продлить" : "Купить") + '</button>';
+        }
+      } else {
+        btn = on
+          ? '<button type="button" class="donate-item-btn is-equipped" disabled>Надето</button>'
+          : has
+            ? '<button type="button" class="donate-item-btn" data-item-equip="' + id + '">Надеть</button>'
+            : '<button type="button" class="donate-item-btn is-buy" data-item-buy="' + id + '">Купить</button>';
+      }
+      return '<div class="donate-item-card type-' + type + ' style-' + escapeHtml(item.style || "gold") + (on ? " is-equipped" : "") + '">' +
+        '<div class="donate-item-preview" aria-hidden="true"></div>' +
+        '<div class="donate-item-name">' + escapeHtml(item.name || "Товар") + '</div>' +
+        '<div class="donate-item-desc">' + escapeHtml(item.desc || "") + '</div>' +
+        '<div class="donate-item-foot"><span class="donate-item-price">' + COIN + '<span>' + (item.price | 0) + '</span></span>' + btn + '</div>' +
+      '</div>';
+    }).join("") || '<div class="donate-note">В этой категории пока нет товаров.</div>';
+  }
+
+  function updatePaidReviveButton() {
+    const btn = $("death-paid-revive");
+    if (!btn) return;
+    const st = state.account;
+    if (!st || !st.loggedIn) {
+      btn.hidden = true;
+      return;
+    }
+    btn.hidden = false;
+    const main = $("death-paid-revive-main");
+    if (st.reviveMaxed) {
+      btn.disabled = true;
+      if (main) main.textContent = "Максимум +100 массы";
+      return;
+    }
+    btn.disabled = false;
+    const cost = st.nextReviveCost | 0;
+    const gold = st.gold | 0;
+    const step = st.reviveStepMass | 0 || 10;
+    if (main) {
+      main.innerHTML = COIN + " +" + step + " массы — " + cost + " золота" + (gold >= cost ? "" : " (не хватает " + (cost - gold) + ")");
+    }
+  }
+
+  function render() {
+    const st = state.account;
+    const logged = isLoggedIn();
+    if (goldEl) goldEl.textContent = Number(st.gold | 0).toLocaleString("ru-RU");
+    if (walletEl) walletEl.hidden = !logged;
+    if (loginLabel) loginLabel.textContent = logged ? ("Аккаунт: " + st.login) : "";
+    if (authEl) authEl.hidden = logged;
+    if (contentEl) contentEl.hidden = !logged;
+    if (logged) renderItems();
+    setShopTab(state.shopTab);
+    updateGoldPreview();
+    updatePaidReviveButton();
+  }
+
+  function onAccountState(raw) {
+    if (!raw || typeof raw !== "object") return;
+    const st = raw;
+    if (st.action === "token" && st.ok === false) {
+      localStorage.removeItem("slitherAuthToken");
+      state.token = "";
+    }
+    if (st.token) {
+      state.token = String(st.token);
+      try { localStorage.setItem("slitherAuthToken", state.token); } catch (_) {}
+    }
+    state.account = normalizeAccountState(st);
+    if (st.ok === false && st.error) {
+      showMsg(st.error, true);
+      if (st.action && st.action !== "token") showToast(st.error, true);
+    } else if (st.flash) {
+      showMsg(st.flash, false);
+    } else if (st.ok !== false) {
+      showMsg("", false);
+    }
+    if (!isLoggedIn()) setAuthMode(state.authMode);
+    const adFree = !!(state.account && state.account.loggedIn && (state.account.adFree || state.account.adFreeForever || ((state.account.adFreeUntil | 0) > Date.now())));
+    applyAdFree(adFree);
+    if (!adFree) loadAds();
+    if (st.flash) showToast(st.flash, false);
+    render();
+  }
+
+  function openDonate(tab) {
+    if (modal) modal.hidden = false;
+    if (tab) state.shopTab = tab;
+    document.body.classList.add("donate-open");
+    setAuthMode(state.authMode);
+    render();
+    requestAccountState();
+  }
+
+  function closeDonate() {
+    if (modal) modal.hidden = true;
+    document.body.classList.remove("donate-open");
+    if (state.pollTimer) {
+      clearInterval(state.pollTimer);
+      state.pollTimer = null;
+    }
+  }
+
+  function startPaymentPolling() {
+    if (state.pollTimer) clearInterval(state.pollTimer);
+    state.pollUntil = Date.now() + 5 * 60 * 1000;
+    state.pollTimer = setInterval(() => {
+      if (Date.now() > state.pollUntil || !modal || modal.hidden) {
+        clearInterval(state.pollTimer);
+        state.pollTimer = null;
+        return;
+      }
+      requestAccountState();
+    }, 3000);
+  }
+
+
+  let adsLoaded = false;
+  function loadAds() {
+    if (adsLoaded) return;
+    adsLoaded = true;
+    try {
+      if (!Array.isArray(window.yaContextCb)) window.yaContextCb = [];
+      const sc = document.createElement("script");
+      sc.async = true;
+      sc.src = "https://yandex.ru/ads/system/context.js";
+      document.head.appendChild(sc);
+    } catch (_) {}
+  }
+
+  function applyAdFree(active) {
+    document.body.classList.toggle("ad-free", !!active);
+    if (!active) return;
+    try {
+      for (const id of ["menu-floor-ad", "death-side-left", "death-side-right"]) {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      }
+      document.querySelectorAll('[id^="yandex_rtb_"], [id*="R-A-19715377"], .yandex-rtb, ins.adsbygoogle, iframe[src*="yandex"]').forEach((el) => {
+        try { el.remove(); } catch (_) {}
+      });
+      document.querySelectorAll("script").forEach((sc) => {
+        const src = String(sc.src || sc.getAttribute("src") || "");
+        if (/yandex\.ru\/ads\/system\/context\.js|yandex\.ru\/games\/sdk|\/sdk\.js(?:$|\?)|mc\.yandex\.ru\/metrika/i.test(src)) {
+          try { sc.remove(); } catch (_) {}
+        }
+      });
+      window.__wantYandexSdk = false;
+      window.yaContextCb = { push: function () {}, length: 0 };
+      window.ym = function () {};
+      try { delete window.Ya; } catch (_) { window.Ya = undefined; }
+      try { delete window.YaGames; } catch (_) { window.YaGames = undefined; }
+      const yandexAuth = document.getElementById("yandex-auth");
+      if (yandexAuth) yandexAuth.remove();
+      const adRevive = document.getElementById("death-revive");
+      if (adRevive) adRevive.remove();
+      const adReviveHint = document.getElementById("death-revive-hint");
+      if (adReviveHint) adReviveHint.remove();
+    } catch (err) {
+      console.warn("[donate] adfree cleanup:", err);
+    }
+  }
+
+  if (core.net) {
+    const origOnOpen = core.net.onOpen;
+    core.net.onOpen = function (ev) {
+      const result = typeof origOnOpen === "function" ? origOnOpen.call(this, ev) : undefined;
+      sendAuthToken();
+      return result;
+    };
+    const origOnMessage = core.net.onMessage;
+    core.net.onMessage = function (ev) {
+      try {
+        const data = ev && ev.data;
+        if (data instanceof ArrayBuffer && data.byteLength > 0) {
+          const opcode = new Uint8Array(data)[0];
+          if (opcode === 125) {
+            const st = parseAccountPacket(data);
+            if (st) onAccountState(st);
+            return;
+          }
+          if (opcode === 92) showToast("Превышен лимит подключений или аккаунт уже используется.", true);
+        }
+      } catch (err) {
+        console.warn("[donate] packet hook:", err);
+      }
+      return typeof origOnMessage === "function" ? origOnMessage.call(this, ev) : undefined;
+    };
+  }
+
+  $("donate-open-btn")?.addEventListener("click", () => openDonate());
+  document.querySelectorAll("[data-donate-close]").forEach((el) => el.addEventListener("click", closeDonate));
+  document.querySelectorAll("[data-auth-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => setAuthMode(btn.getAttribute("data-auth-mode")));
+  });
+  document.querySelectorAll("[data-donate-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => setShopTab(btn.getAttribute("data-donate-tab")));
+  });
+  authForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (state.busy) return;
+    const login = (loginInput?.value || "").trim();
+    const password = passwordInput?.value || "";
+    if (!login || !password) {
+      showMsg("Введите логин и пароль.", true);
+      return;
+    }
+    state.busy = true;
+    if (authSubmit) authSubmit.disabled = true;
+    showMsg("Подключение…", false);
+    const ok = await ensureNetReady();
+    if (!ok) {
+      showMsg("Нет соединения с сервером.", true);
+      state.busy = false;
+      if (authSubmit) authSubmit.disabled = false;
+      return;
+    }
+    const sent = sendPacket(buildJsonPacket(130, { action: state.authMode, login, password }));
+    if (!sent) showMsg("Не удалось отправить данные. Попробуйте ещё раз.", true);
+    state.busy = false;
+    if (authSubmit) authSubmit.disabled = false;
+  });
+  $("donate-switch")?.addEventListener("click", () => {
+    localStorage.removeItem("slitherAuthToken");
+    state.token = "";
+    location.reload();
+  });
+  quickWrap?.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-amount]");
+    if (!btn || !amountInput) return;
+    amountInput.value = btn.getAttribute("data-amount");
+    updateGoldPreview();
+  });
+  amountInput?.addEventListener("input", updateGoldPreview);
+  payBtn?.addEventListener("click", async () => {
+    if (state.busy) return;
+    if (!isLoggedIn()) {
+      showMsg("Сначала войдите в аккаунт.", true);
+      return;
+    }
+    const amount = Math.floor(Number(amountInput?.value || 0));
+    if (!Number.isFinite(amount) || amount < 300) {
+      showMsg("Минимальная сумма пополнения — 300 ₽.", true);
+      return;
+    }
+    state.busy = true;
+    payBtn.disabled = true;
+    showMsg("Создаём платёж…", false);
+    try {
+      const res = await fetch(API_BASE + "/api/create-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: state.token || localStorage.getItem("slitherAuthToken") || "", amount })
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || "Не удалось создать платёж.");
+      if (paymentInfo) paymentInfo.textContent = "Ожидаем оплату " + data.amount + " ₽ → " + data.gold + " золота. После оплаты баланс обновится автоматически.";
+      const win = window.open(data.url, "_blank", "noopener");
+      if (!win) window.location.href = data.url;
+      startPaymentPolling();
+      showMsg("Перенаправили на оплату. После оплаты золото придёт на аккаунт.", false);
+    } catch (err) {
+      showMsg(err && err.message ? err.message : "Ошибка создания платежа.", true);
+    } finally {
+      state.busy = false;
+      payBtn.disabled = false;
+    }
+  });
+  itemsGrid?.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const buyId = btn.getAttribute("data-item-buy");
+    const equipId = btn.getAttribute("data-item-equip");
+    if (buyId != null) {
+      if (!sendPacket(new Uint8Array([132, parseInt(buyId, 10) & 255]).buffer)) showMsg("Нет соединения с сервером.", true);
+    } else if (equipId != null) {
+      if (!sendPacket(new Uint8Array([133, parseInt(equipId, 10) & 255]).buffer)) showMsg("Нет соединения с сервером.", true);
+    }
+  });
+
+  const paidReviveBtn = $("death-paid-revive");
+  paidReviveBtn?.addEventListener("click", () => {
+    const st = state.account;
+    if (!st || !st.loggedIn) {
+      openDonate();
+      showMsg("Войдите в аккаунт, чтобы возродиться за золото.", true);
+      return;
+    }
+    if (st.reviveMaxed) return;
+    const cost = st.nextReviveCost | 0;
+    if ((st.gold | 0) < cost) {
+      openDonate("gold");
+      showMsg("Не хватает золота: нужно " + cost + ". Пополните баланс.", true);
+      return;
+    }
+    if (!sendPacket(new Uint8Array([124]).buffer)) {
+      showToast("Нет соединения с сервером.", true);
+      return;
+    }
+    showToast("Возрождение…", false);
+  });
+
+  if (core.ui) {
+    const origShowDeath = core.ui.showDeathStats;
+    if (typeof origShowDeath === "function") {
+      core.ui.showDeathStats = function () {
+        const res = origShowDeath.apply(this, arguments);
+        updatePaidReviveButton();
+        requestAccountState();
+        return res;
+      };
+    }
+    const origHideDeath = core.ui.hideDeathStats;
+    if (typeof origHideDeath === "function") {
+      core.ui.hideDeathStats = function () {
+        const res = origHideDeath.apply(this, arguments);
+        updatePaidReviveButton();
+        return res;
+      };
+    }
+    const origLife = core.ui.onLifeStarted;
+    if (typeof origLife === "function") {
+      core.ui.onLifeStarted = function () {
+        const res = origLife.apply(this, arguments);
+        updatePaidReviveButton();
+        return res;
+      };
+    }
+  }
+
+  window.addEventListener("focus", () => {
+    if (!modal || modal.hidden) updatePaidReviveButton();
+    requestAccountState();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) requestAccountState();
+  });
+
+  (function initAdsAndAccount() {
+    const token = localStorage.getItem("slitherAuthToken") || "";
+    if (!token) {
+      loadAds();
+      return;
+    }
+    fetch(API_BASE + "/api/account?token=" + encodeURIComponent(token))
+      .then((r) => r.ok ? r.json() : null)
+      .then((st) => {
+        if (st) onAccountState(st);
+        else loadAds();
+      })
+      .catch(() => loadAds());
+  })();
+
+  setAuthMode("login");
+  setShopTab("gold");
+  updateGoldPreview();
+  updatePaidReviveButton();
+  render();
+  window.SlitherDonate = { open: openDonate, close: closeDonate, state };
+})();
+</script>
+
 </body>
 </html>
