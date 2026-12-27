@@ -7784,7 +7784,7 @@ class Cell {
                 gx += Math.sin(t * 0.18 + phase * 2.1) * r * 0.28;
                 gy += Math.cos(t * 0.14 + phase * 0.7) * r * 0.28;
                 glowPulse = 0.5 + 0.5 * Math.sin(t * 0.72 + phase * 3);
-            } else if (useDeathFx) {
+            } else if (deathTheme) {
                 const t = performance.now() * 0.0012;
                 const phase = (this.id % 997) * 0.01;
                 glowPulse = 0.78 + 0.22 * Math.sin(t * 1.1 + phase);
