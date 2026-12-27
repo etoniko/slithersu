@@ -3157,7 +3157,8 @@ body.menu-open .donate-backdrop {
 .boost-fx-switch.is-on > i { transform: translateX(18px); background: #ffffff; }
 .donate-item-preview.has-live::before,
 .donate-item-preview.has-live::after { display: none !important; content: none !important; }
-.donate-item-preview canvas.donate-live-preview { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
+.donate-item-preview canvas.donate-live-preview,
+.donate-item-preview img.donate-live-preview { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border-radius: 8px; object-fit: cover; user-select: none; }
 .donate-item-card.type-skin .donate-item-preview::before {
   left: 12px; right: 12px; top: 16px; height: 20px; border-radius: 999px;
   background: linear-gradient(90deg, #7a5a12, #ffd54a, #fff3b0, #ffd54a, #7a5a12);
@@ -7766,9 +7767,15 @@ class Cell {
                 this._look = SlitherLook.nearest(colorKey);
             }
             if (this.isDeathFood) {
-                // Обычная еда после смерти: без свечения, без анимации — просто статичный кружок.
-                ctx.globalAlpha = alpha;
+                // Еда после смерти: статичное белое свечение без анимации.
+                if (this._whiteLookKey !== 1) {
+                    this._whiteLookKey = 1;
+                    this._whiteLook = SlitherLook.nearest(0xffffff);
+                }
                 ctx.imageSmoothingEnabled = true;
+                ctx.globalAlpha = alpha * 0.75;
+                SlitherLook.blit(ctx, this._whiteLook.glow, this.x, this.y, r * (r < 10 ? 24 : 18));
+                ctx.globalAlpha = alpha;
                 SlitherLook.blit(ctx, this._look.edge, this.x, this.y, r);
                 ctx.restore();
                 return;
@@ -12827,9 +12834,9 @@ window.CORE = core;
             ? '<button type="button" class="donate-item-btn" data-item-equip="' + id + '">Надеть</button>'
             : '<button type="button" class="donate-item-btn is-buy" data-item-buy="' + id + '">Купить</button>';
       }
-      const live = type === "skin" && skinFx;
+      const live = type === "skin";
       const previewHtml = live
-        ? '<canvas class="donate-live-preview" data-preview-type="' + type + '" data-preview-id="' + id + '" aria-hidden="true"></canvas>'
+        ? '<img class="donate-live-preview" src="skins/shop-skin-' + id + '.png" alt="" loading="lazy" draggable="false">'
         : '';
       return '<div class="donate-item-card type-' + type + ' style-' + escapeHtml(item.style || "gold") + (on ? " is-equipped" : "") + '">' +
         '<div class="donate-item-preview' + (live ? " has-live" : "") + '" aria-hidden="true">' + previewHtml + '</div>' +
