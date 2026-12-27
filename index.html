@@ -11700,11 +11700,17 @@ window.CORE = core;
       payBtn.disabled = false;
     }
   });
-  itemsGrid?.addEventListener("click", (e) => {
+  itemsGrid?.addEventListener("click", async (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
     const buyId = btn.getAttribute("data-item-buy");
     const equipId = btn.getAttribute("data-item-equip");
+    if (buyId == null && equipId == null) return;
+    const ready = await ensureNetReady();
+    if (!ready) {
+      showMsg("Нет соединения с сервером.", true);
+      return;
+    }
     if (buyId != null) {
       if (!sendPacket(new Uint8Array([132, parseInt(buyId, 10) & 255]).buffer)) showMsg("Нет соединения с сервером.", true);
     } else if (equipId != null) {
@@ -11713,7 +11719,7 @@ window.CORE = core;
   });
 
   const paidReviveBtn = $("death-paid-revive");
-  paidReviveBtn?.addEventListener("click", () => {
+  paidReviveBtn?.addEventListener("click", async () => {
     const st = state.account;
     if (!st || !st.loggedIn) {
       openDonate();
@@ -11725,6 +11731,11 @@ window.CORE = core;
     if ((st.gold | 0) < cost) {
       openDonate("gold");
       showMsg("Не хватает золота: нужно " + cost + ". Пополните баланс.", true);
+      return;
+    }
+    const ready = await ensureNetReady();
+    if (!ready) {
+      showToast("Нет соединения с сервером.", true);
       return;
     }
     if (!sendPacket(new Uint8Array([124]).buffer)) {
