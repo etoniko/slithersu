@@ -3191,6 +3191,48 @@ body.ad-free #yandex-auth {
   body:not(.menu-open) .donate-window { display: none !important; }
   .donate-close { display: none; }
 }
+
+@keyframes dnSkinFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.donate-item-card.type-skin.style-sakura .donate-item-preview::before {
+  background: linear-gradient(90deg,#7a264d,#ff8fc7,#fff0f6,#ff8fc7,#7a264d);
+  background-size: 200% 100%;
+  animation: dnSkinFlow 2.8s linear infinite;
+  box-shadow: 0 0 18px rgba(255,143,199,.7);
+}
+.donate-item-card.type-skin.style-galaxy .donate-item-preview::before {
+  background: linear-gradient(90deg,#160a3d,#5b3bff,#33f2ff,#fff,#9d7bff,#160a3d);
+  background-size: 200% 100%;
+  animation: dnSkinFlow 3.2s linear infinite;
+  box-shadow: 0 0 18px rgba(157,123,255,.75);
+}
+.donate-item-card.type-skin.style-dragon .donate-item-preview::before {
+  background: linear-gradient(90deg,#1c3a12,#2ea876,#ff7a1a,#ffe15a,#ff4d1a,#1c3a12);
+  background-size: 200% 100%;
+  animation: dnSkinFlow 2.2s linear infinite;
+  box-shadow: 0 0 18px rgba(255,122,26,.75);
+}
+.donate-item-card.type-skin.style-storm .donate-item-preview::before {
+  background: linear-gradient(90deg,#07192e,#1d4dff,#4dd8ff,#fff,#8c6bff,#07192e);
+  background-size: 200% 100%;
+  animation: dnSkinFlow 1.9s linear infinite;
+  box-shadow: 0 0 18px rgba(77,216,255,.8);
+}
+.donate-item-card.type-skin.style-legend .donate-item-preview::before {
+  background: linear-gradient(90deg,#7a5a12,#ffd54a,#fff,#ff5bc8,#4dd8ff,#5be36b,#ffd54a,#7a5a12);
+  background-size: 200% 100%;
+  animation: dnSkinFlow 1.6s linear infinite;
+  box-shadow: 0 0 22px rgba(255,213,74,.9);
+}
+.donate-item-card.type-skin.style-sakura .donate-item-preview::after,
+.donate-item-card.type-skin.style-galaxy .donate-item-preview::after,
+.donate-item-card.type-skin.style-dragon .donate-item-preview::after,
+.donate-item-card.type-skin.style-storm .donate-item-preview::after,
+.donate-item-card.type-skin.style-legend .donate-item-preview::after {
+  box-shadow: 0 0 0 2px #0b0f13, 0 0 0 4px rgba(255,255,255,.85), 0 0 14px currentColor;
+}
 </style>
 </head>
 <body class="menu-open">
@@ -5975,14 +6017,24 @@ const DONOR_SKIN_PRESETS = {
     2: [31, 28, 31, 2, 31, 9],
     3: [7, 27, 34, 5, 32, 7],
     4: [2, 31, 9, 28, 2, 31],
-    5: [7, 5, 32, 3, 31, 8, 6, 9]
+    5: [7, 5, 32, 3, 31, 8, 6, 9],
+    6: [6, 30, 12, 9, 30, 6, 9],
+    7: [17, 14, 31, 9, 8, 16, 15, 9],
+    8: [7, 5, 34, 33, 3, 26, 7, 32],
+    9: [16, 37, 31, 9, 2, 8, 17, 15, 14],
+    10: [33, 32, 9, 31, 8, 6, 7, 5, 3, 34]
 };
 const DONOR_SKIN_COLORS = {
     1: "#ffd54a",
     2: "#33f2ff",
     3: "#ff6a1f",
     4: "#bfefff",
-    5: "#d86bff"
+    5: "#d86bff",
+    6: "#ff8fc7",
+    7: "#9d7bff",
+    8: "#ff7a1a",
+    9: "#4dd8ff",
+    10: "#ffd54a"
 };
 try {
     const savedSkin = JSON.parse(localStorage.getItem("slitherCustom") || "null");
@@ -7495,7 +7547,12 @@ class Application {
             if (n > 1) angs[0] = angs[1];
 
             let cv = head.cv | 0;
-            const donorSkin = head.donorSkin | 0;
+            const cosEntry = window.__slitherCosmetics && window.__slitherCosmetics.get(head.playerId);
+            const ownEffects = (ownerId && head.playerId === ownerId && window.__slitherOwnEffects) ? window.__slitherOwnEffects : null;
+            let donorSkin = (cosEntry && cosEntry.skin) ? (cosEntry.skin | 0) : (head.donorSkin | 0);
+            if (!donorSkin && ownEffects && ownEffects.skin) donorSkin = ownEffects.skin | 0;
+            const speedStyle = cosEntry ? (cosEntry.speed | 0) : (ownEffects ? (ownEffects.speed | 0) : 0);
+            const foodStyle = cosEntry ? (cosEntry.food | 0) : (ownEffects ? (ownEffects.food | 0) : 0);
             let rbcs = null;
             let cusk = false;
             if (donorSkin && DONOR_SKIN_PRESETS[donorSkin]) {
@@ -7559,21 +7616,81 @@ class Application {
             };
             if (donorSkin) {
                 const donorColor = DONOR_SKIN_COLORS[donorSkin] || "#ffd54a";
+                const animated = donorSkin >= 6;
                 ctx.save();
                 ctx.globalCompositeOperation = "lighter";
                 for (let j = n - 1; j >= 0; j--) {
                     const p = samples[j];
                     if (!p || !(p.r > 0)) continue;
-                    ctx.globalAlpha = 0.16 * a * gap(j);
+                    const pulse = animated ? (0.72 + 0.38 * Math.sin(now * 0.006 + j * 0.32)) : 1;
+                    ctx.globalAlpha = (animated ? 0.27 : 0.16) * a * gap(j) * pulse;
                     ctx.fillStyle = donorColor;
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r * 1.25, 0, Math.PI * 2);
+                    ctx.arc(p.x, p.y, p.r * (animated ? (1.34 + 0.14 * Math.sin(now * 0.005 + j * 0.7)) : 1.25), 0, Math.PI * 2);
                     ctx.fill();
+                }
+                if (animated) {
+                    ctx.fillStyle = donorColor;
+                    for (let j = 2; j < n; j += 6) {
+                        const p = samples[j];
+                        if (!p || !(p.r > 0)) continue;
+                        const ox = Math.cos(now * 0.005 + j * 1.7) * p.r * 0.95;
+                        const oy = Math.sin(now * 0.004 + j * 1.1) * p.r * 0.95;
+                        ctx.globalAlpha = 0.75 * a;
+                        ctx.beginPath();
+                        ctx.arc(p.x + ox, p.y + oy, Math.max(1.4, p.r * 0.11), 0, Math.PI * 2);
+                        ctx.fill();
+                    }
                 }
                 ctx.restore();
             }
+            if (foodStyle) {
+                const foodColor = ({
+                    31: "#ffc500",
+                    32: "#33f2ff",
+                    33: "#ff6a1f",
+                    34: "#d86bff"
+                })[foodStyle];
+                if (foodColor) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = "lighter";
+                    ctx.fillStyle = foodColor;
+                    for (let j = 3; j < n; j += 6) {
+                        const p = samples[j];
+                        if (!p || !(p.r > 0)) continue;
+                        const wob = Math.sin(j * 1.7 + now * 0.004);
+                        const px = p.x + wob * p.r * 0.55;
+                        const py = p.y + Math.cos(j * 1.3 + now * 0.003) * p.r * 0.55;
+                        ctx.globalAlpha = 0.55 * a;
+                        ctx.beginPath();
+                        ctx.arc(px, py, Math.max(1.5, p.r * 0.11), 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+            }
 
             if (boostM > 0) {
+                const speedColor = ({
+                    11: "#33f2ff",
+                    12: "#ff6a1f",
+                    13: "#ffc500",
+                    14: "#d86bff"
+                })[speedStyle];
+                if (speedColor) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = "lighter";
+                    for (let j = n - 1; j >= 0; j--) {
+                        const p = samples[j];
+                        if (!p || !(p.r > 0)) continue;
+                        ctx.globalAlpha = gap(j) * a * boostM * 0.3;
+                        ctx.fillStyle = speedColor;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r * (1.35 + boostM * 0.45), 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
                 ctx.save();
                 ctx.globalCompositeOperation = "lighter";
                 for (let j = n - 1; j >= 0; j--) {
@@ -11216,7 +11333,7 @@ window.CORE = core;
   if (!core) return;
   const API_BASE = location.hostname === "server.slither.su"
     ? location.origin
-    : (location.protocol === "https:" ? "https://server.slither.su" : "http://localhost:3000");
+    : "https://server.slither.su";
 
   const COIN = '<svg class="coin-ico" aria-hidden="true"><use href="#coin-svg"></use></svg>';
   const $ = (id) => document.getElementById(id);
@@ -11510,6 +11627,12 @@ window.CORE = core;
       showMsg("", false);
     }
     if (!isLoggedIn()) setAuthMode(state.authMode);
+    window.__slitherOwnEffects = {
+      skin: (state.account.equipped && state.account.equipped.skin) || 0,
+      speed: (state.account.equipped && state.account.equipped.speed) || 0,
+      death: (state.account.equipped && state.account.equipped.death) || 0,
+      food: (state.account.equipped && state.account.equipped.food) || 0
+    };
     const adFree = !!(state.account && state.account.loggedIn && (state.account.adFree || state.account.adFreeForever || ((state.account.adFreeUntil | 0) > Date.now())));
     applyAdFree(adFree);
     if (!adFree) loadAds();
@@ -11548,6 +11671,51 @@ window.CORE = core;
     }, 3000);
   }
 
+
+
+  function playDeathEffectAt(sx, sy, deathId) {
+    const colors = { 21: "#ffc500", 22: "#33f2ff", 23: "#ff6a1f", 24: "#d86bff" };
+    const color = colors[deathId | 0];
+    if (!color) return;
+    const canvas = document.createElement("canvas");
+    canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99990";
+    document.body.appendChild(canvas);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(innerWidth * dpr);
+    canvas.height = Math.floor(innerHeight * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const parts = [];
+    for (let i = 0; i < 34; i++) {
+      const ang = (Math.PI * 2 * i) / 34 + Math.random() * 0.2;
+      const sp = 1.5 + Math.random() * 4.5;
+      parts.push({ x: sx, y: sy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 2 + Math.random() * 3.5, life: 1 });
+    }
+    const start = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(40, now - start);
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      let alive = false;
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 14;
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.vx *= 0.97; p.vy *= 0.97; p.life -= 0.022;
+        if (p.life <= 0) continue;
+        alive = true;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * (0.5 + p.life * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      if (alive && dt < 1500) requestAnimationFrame(tick);
+      else try { canvas.remove(); } catch (_) {}
+    };
+    requestAnimationFrame(tick);
+  }
 
   let adsLoaded = false;
   function loadAds() {
@@ -11611,6 +11779,39 @@ window.CORE = core;
           if (opcode === 125) {
             const st = parseAccountPacket(data);
             if (st) onAccountState(st);
+            return;
+          }
+          if (opcode === 126) {
+            const dv = new DataView(data);
+            if (data.byteLength >= 3) {
+              const count = dv.getUint16(1, true);
+              const map = new Map();
+              let o = 3;
+              for (let i = 0; i < count && o + 8 <= data.byteLength; i++) {
+                const pID = dv.getUint32(o, true); o += 4;
+                const skin = dv.getUint8(o++);
+                const speed = dv.getUint8(o++);
+                const death = dv.getUint8(o++);
+                const food = dv.getUint8(o++);
+                map.set(pID, { skin, speed, death, food });
+              }
+              window.__slitherCosmetics = map;
+            }
+            return;
+          }
+          if (opcode === 127) {
+            const dv = new DataView(data);
+            if (data.byteLength >= 14) {
+              const death = dv.getUint8(5);
+              const wx = dv.getInt32(6, true);
+              const wy = dv.getInt32(10, true);
+              try {
+                const app = core.app, cam = app.camera;
+                const sx = (wx - cam.x) * cam.s + innerWidth / 2;
+                const sy = (wy - cam.y) * cam.s + innerHeight / 2;
+                playDeathEffectAt(sx, sy, death);
+              } catch (_) {}
+            }
             return;
           }
           if (opcode === 92) showToast("Превышен лимит подключений или аккаунт уже используется.", true);
@@ -11680,6 +11881,8 @@ window.CORE = core;
     state.busy = true;
     payBtn.disabled = true;
     showMsg("Создаём платёж…", false);
+    let payWin = null;
+    try { payWin = window.open("about:blank", "_blank"); } catch (_) {}
     try {
       const res = await fetch(API_BASE + "/api/create-payment", {
         method: "POST",
@@ -11689,11 +11892,17 @@ window.CORE = core;
       const data = await res.json().catch(() => null);
       if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || "Не удалось создать платёж.");
       if (paymentInfo) paymentInfo.textContent = "Ожидаем оплату " + data.amount + " ₽ → " + data.gold + " золота. После оплаты баланс обновится автоматически.";
-      const win = window.open(data.url, "_blank", "noopener");
-      if (!win) window.location.href = data.url;
+      const payPageUrl = "https://agar.su/slither/?url=" + encodeURIComponent(data.url);
+      if (payWin && !payWin.closed) {
+        try { payWin.opener = null; } catch (_) {}
+        payWin.location.href = payPageUrl;
+      } else {
+        window.location.href = payPageUrl;
+      }
       startPaymentPolling();
       showMsg("Перенаправили на оплату. После оплаты золото придёт на аккаунт.", false);
     } catch (err) {
+      try { if (payWin && !payWin.closed) payWin.close(); } catch (_) {}
       showMsg(err && err.message ? err.message : "Ошибка создания платежа.", true);
     } finally {
       state.busy = false;
