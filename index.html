@@ -6275,7 +6275,7 @@ const SPEED_BOOST_COLORS = { 11: "#33f2ff", 12: "#ff6a1f", 13: "#ffd54a", 14: "#
 
 /** Тематические следы смерти: цвет частиц и облака на месте гибели. Видно всем игрокам. */
 const DEATH_TRAIL_THEMES = {
-    21: { mode: "gold", glow: "#ffc400", colors: ["#ffd54a", "#ffc400", "#ffb300", "#ff9d1a"], particles: ["#ffd54a", "#ffb300", "#ff9d1a"] },
+    21: { mode: "gold", glow: "#ffd54a", colors: ["#ffd54a", "#ffe98a", "#ffb300", "#fff3c4"], particles: ["#fff3c4", "#ffd54a", "#ff9d1a"] },
     22: { mode: "neon", glow: "#33f2ff", colors: ["#33f2ff", "#7cf8ff", "#4d7dff", "#b06bff"], particles: ["#d9fdff", "#33f2ff", "#8c6bff"] },
     23: { mode: "fire", glow: "#ff6a1f", colors: ["#ff6a1f", "#ffd23f", "#ff3b00", "#ffe98a"], particles: ["#ffe98a", "#ffb02e", "#ff4a00"] },
     24: { mode: "rainbow", glow: "#ff8fe0", colors: ["#ff5b5b", "#ffb84d", "#ffe84d", "#5be36b", "#4dd8ff", "#8c6bff", "#ff5bc8"], particles: ["#ff5b5b", "#ffe84d", "#4dd8ff", "#b06bff"] }
@@ -7750,7 +7750,6 @@ class Cell {
 
     draw(ctx) {
         if (!this._visible && !this._fadingOut) return;
-        if (this.isFood && this._foodHidden) return;
 
         const r = this.r * (this.drawScale || 1);
         if (r <= 0) return;
@@ -7761,9 +7760,7 @@ class Cell {
         if (alpha < 1) ctx.globalAlpha = alpha;
 
         if (this.isFood) {
-            const deathTheme = (this.isDeathFood && this.deathTheme) ? DEATH_TRAIL_THEMES[this.deathTheme | 0] : null;
-            const colorKey = deathTheme ? deathTrailColor(this.deathTheme, this.id) : (this._colorNum >>> 0);
-
+            const colorKey = this._colorNum >>> 0;
             if (this._lookKey !== colorKey) {
                 this._lookKey = colorKey;
                 this._look = SlitherLook.nearest(colorKey);
@@ -7784,23 +7781,14 @@ class Cell {
                 gx += Math.sin(t * 0.18 + phase * 2.1) * r * 0.28;
                 gy += Math.cos(t * 0.14 + phase * 0.7) * r * 0.28;
                 glowPulse = 0.5 + 0.5 * Math.sin(t * 0.72 + phase * 3);
-            } else if (useDeathFx) {
-                const t = performance.now() * 0.0012;
-                const phase = (this.id % 997) * 0.01;
-                glowPulse = 0.78 + 0.22 * Math.sin(t * 1.1 + phase);
-                gx += Math.sin(t * 0.35 + phase) * r * 0.12;
-                gy += Math.cos(t * 0.29 + phase * 1.3) * r * 0.12;
             }
             const coreR = r * scale;
             ctx.imageSmoothingEnabled = true;
             ctx.globalAlpha = alpha * 0.35;
             SlitherLook.blit(ctx, SlitherLook.shadow, x + coreR * 0.15, y + coreR * 0.28, coreR * 1.35);
-            // Свечение как было всегда, но не тратим его для еды, лежащей под другой едой.
-            if (!this._foodNoGlow) {
-                const glowA = Math.max(0.4, Math.min(0.85, 1.2 - coreR * 0.03));
-                ctx.globalAlpha = alpha * glowA * (0.05 + 0.95 * glowPulse);
-                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * (coreR < 10 ? 24 : 18));
-            }
+            const glowA = Math.max(0.4, Math.min(0.85, 1.2 - coreR * 0.03));
+            ctx.globalAlpha = alpha * glowA * (0.05 + 0.95 * glowPulse);
+            SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * (coreR < 10 ? 24 : 18));
             ctx.globalAlpha = alpha;
             ctx.imageSmoothingEnabled = true;
             SlitherLook.blit(ctx, this._look.edge, x, y, coreR);
@@ -9045,60 +9033,6 @@ class Application {
         foodList.sort((a, b) => (a._segmentZ || 0) - (b._segmentZ || 0));
         snakeList.sort((a, b) => (a._segmentZ || 0) - (b._segmentZ || 0));
 
-        // Лёгкая проверка перекрытия еды через сетку: glow не считаем для еды, которая лежит под другой едой.
-        const deathFoods = this._deathFoodCull || (this._deathFoodCull = []);
-        deathFoods.length = 0;
-        let maxFoodR = 0;
-        for (let i = 0; i < foodList.length; i++) {
-            const c = foodList[i];
-            if (c && c.isDeathFood) {
-                c._foodHidden = false;
-                c._foodNoGlow = false;
-                deathFoods.push(c);
-                if ((c.r || 0) > maxFoodR) maxFoodR = c.r || 0;
-            }
-        }
-        if (deathFoods.length > 1) {
-            const gridSize = Math.max(64, maxFoodR * 2);
-            const grid = this._deathFoodGrid || (this._deathFoodGrid = new Map());
-            grid.clear();
-            for (let i = 0; i < deathFoods.length; i++) {
-                const c = deathFoods[i];
-                const gx = Math.floor(c.x / gridSize), gy = Math.floor(c.y / gridSize);
-                const key = gx * 100003 + gy;
-                let arr = grid.get(key);
-                if (!arr) { arr = []; grid.set(key, arr); }
-                arr.push(c);
-            }
-            for (let i = 0; i < deathFoods.length; i++) {
-                const c = deathFoods[i];
-                const cr = c.r || 0;
-                const gx = Math.floor(c.x / gridSize), gy = Math.floor(c.y / gridSize);
-                let hidden = false, covered = false;
-                for (let ox = -1; ox <= 1 && !hidden; ox++) {
-                    for (let oy = -1; oy <= 1 && !hidden; oy++) {
-                        const arr = grid.get((gx + ox) * 100003 + (gy + oy));
-                        if (!arr) continue;
-                        for (let k = 0; k < arr.length; k++) {
-                            const o = arr[k];
-                            if (o === c) continue;
-                            const or = o.r || 0;
-                            if (or < cr || (or === cr && o.id < c.id)) continue;
-                            const dx = c.x - o.x, dy = c.y - o.y;
-                            const d2 = dx * dx + dy * dy;
-                            const needHide = or - cr * 0.55;
-                            if (needHide > 0 && d2 <= needHide * needHide) { hidden = true; break; }
-                            if (!covered) {
-                                const needCover = or - cr * 0.20;
-                                if (needCover > 0 && d2 <= needCover * needCover) covered = true;
-                            }
-                        }
-                    }
-                }
-                if (hidden) c._foodHidden = true;
-                else if (covered) c._foodNoGlow = true;
-            }
-        }
         for (let i = 0; i < foodList.length; i++) {
             foodList[i].draw(ctx);
         }
@@ -12552,7 +12486,6 @@ window.CORE = core;
       <div class="donate-tabs">
         <button type="button" class="donate-tab is-active" data-donate-tab="gold">Золото</button>
         <button type="button" class="donate-tab" data-donate-tab="skin">Скины</button>
-        <button type="button" class="donate-tab" data-donate-tab="death">След смерти</button>
         <button type="button" class="donate-tab" data-donate-tab="noads">Без рекламы</button>
         <button type="button" class="donate-tab" data-donate-tab="revive">Возрождение</button>
       </div>
@@ -12640,7 +12573,6 @@ window.CORE = core;
 
   const ITEM_META = {
     skin: { title: "Скины", desc: "Видны всем игрокам на сервере." },
-    death: { title: "След смерти", desc: "Тематический след остаётся на месте гибели и виден всем игрокам." },
     noads: { title: "Без рекламы", desc: "Отключает всю рекламу и модуль Яндекса." },
     revive: { title: "Возрождение", desc: "Постоянные уровни. 50/50 — старт с массой 500. Уровни остаются на аккаунте навсегда." }
   };
@@ -12784,7 +12716,7 @@ window.CORE = core;
   }
 
   function setShopTab(tab) {
-    const allowed = ["gold", "skin", "death", "noads", "revive"];
+    const allowed = ["gold", "skin", "noads", "revive"];
     state.shopTab = allowed.includes(tab) ? tab : "gold";
     document.querySelectorAll("[data-donate-tab]").forEach((b) => {
       b.classList.toggle("is-active", b.getAttribute("data-donate-tab") === state.shopTab);
@@ -12889,7 +12821,7 @@ window.CORE = core;
             ? '<button type="button" class="donate-item-btn" data-item-equip="' + id + '">Надеть</button>'
             : '<button type="button" class="donate-item-btn is-buy" data-item-buy="' + id + '">Купить</button>';
       }
-      const live = (type === "skin" || type === "death") && skinFx;
+      const live = type === "skin" && skinFx;
       const previewHtml = live
         ? '<canvas class="donate-live-preview" data-preview-type="' + type + '" data-preview-id="' + id + '" aria-hidden="true"></canvas>'
         : '';
@@ -13025,8 +12957,6 @@ window.CORE = core;
     if (kind === "skin") {
       skinFx.drawDonorSnakeBody(ctx, ribbon, samples, n, id, now, 1);
       drawPreviewEyes(ctx, samples, 1);
-    } else if (kind === "death") {
-      drawDeathPreview(ctx, W, H, skinFx.DEATH_TRAIL_THEMES[id], now, id);
     }
   }
 
