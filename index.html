@@ -2736,8 +2736,8 @@ body.platform-tv .modal-settings-tile:focus-within {
   --dn-pink-dark: #b40040;
   --dn-yellow: #ffc500;
   --dn-yellow-dark: #c48f11;
-  --dn-green: #2ea876;
-  --dn-green-dark: #257f5a;
+  --dn-green: #2ee66b;
+  --dn-green-dark: #16a34a;
   --dn-blue: #2f86e8;
   --dn-blue-dark: #1f66bd;
 }
@@ -2820,70 +2820,135 @@ body.menu-open .donate-backdrop {
   position: absolute;
   right: 0;
   top: 0;
-  width: 26px;
-  height: 26px;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  color: var(--dn-soft);
-  font-size: 24px;
-  line-height: 1;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: color 0.18s ease;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
-.donate-close:hover { color: var(--dn-yellow); }
+.donate-close svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.donate-close:hover {
+  color: #fff;
+  background: rgba(255, 0, 91, 0.2);
+  border-color: rgba(255, 0, 91, 0.6);
+  transform: rotate(90deg);
+}
 
 .donate-head {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
   gap: 10px;
-  padding: 0 28px 9px 0;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--dn-line);
+  padding: 0 38px 11px 0;
+  margin-bottom: 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+.donate-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.donate-brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff005b 0%, #ff5c8a 100%);
+  box-shadow: 0 6px 16px rgba(255, 0, 91, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.donate-brand-mark svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.donate-brand-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .donate-head h2 {
   margin: 0;
-  font-size: 21px;
-  line-height: 1.05;
+  font-size: 20px;
+  line-height: 1;
   font-weight: 900;
   color: #f4f1ea;
   letter-spacing: -0.01em;
 }
+.donate-brand-sub { font-size: 8px; font-weight: 900; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.36); }
+
 .donate-wallet[hidden] { display: none !important; }
 .donate-wallet {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding-top: 1px;
+  padding: 8px 9px 8px 10px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 22px rgba(0, 0, 0, 0.16);
 }
-.donate-wallet .donate-wallet-coin {
-  font-size: 30px;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.4));
+.donate-profile { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.donate-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffd54a 0%, #ff9d00 100%);
+  color: #2a1c00;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(255, 197, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
-.donate-wallet-info { text-align: right; line-height: 1; }
+.donate-profile-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.donate-profile-label { font-size: 8px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.38); }
+.donate-profile-name { font-size: 13px; font-weight: 800; line-height: 1.15; color: #f4f1ea; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 86px; }
+.donate-logout {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-left: 1px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.donate-logout svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.donate-logout:hover {
+  color: #fff;
+  background: rgba(255, 0, 91, 0.22);
+  border-color: rgba(255, 0, 91, 0.6);
+  box-shadow: 0 0 12px rgba(255, 0, 91, 0.25);
+}
+.donate-balance { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.donate-wallet .donate-wallet-coin { font-size: 26px; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.4)); }
+.donate-wallet-info { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: right; line-height: 1; }
 .donate-wallet-value {
   display: flex;
   align-items: baseline;
   justify-content: flex-end;
-  gap: 4px;
-  font-size: 23px;
+  font-size: 21px;
   font-weight: 900;
   color: var(--dn-yellow);
   line-height: 1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.donate-wallet-value small {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--dn-soft);
-  letter-spacing: 0.04em;
-}
-.donate-login { font-size: 10px; color: var(--dn-soft); margin-top: 5px; white-space: nowrap; }
+.donate-wallet-unit { font-size: 8px; font-weight: 800; color: var(--dn-soft); letter-spacing: 0.1em; text-transform: uppercase; }
 
 .donate-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 11px; align-items: center; }
-.donate-tab, .donate-account-btn {
+.donate-tab {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -2901,9 +2966,6 @@ body.menu-open .donate-backdrop {
 }
 .donate-tab:hover { color: #fff; }
 .donate-tab.is-active { color: var(--dn-yellow); border-bottom-color: var(--dn-yellow); }
-.donate-account-btn { margin-left: auto; color: var(--dn-muted); font-weight: 600; font-size: 10px; }
-.donate-account-btn:hover { color: #fff; }
-
 .donate-auth-tabs { display: flex; gap: 14px; margin-bottom: 12px; }
 .donate-form { display: grid; gap: 9px; max-width: 100%; }
 .donate-field {
@@ -3007,7 +3069,17 @@ body.menu-open .donate-backdrop {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 10px;
+  align-content: start;
+  max-height: min(350px, 44vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(46, 230, 107, 0.55) rgba(255, 255, 255, 0.05);
 }
+.donate-items-grid::-webkit-scrollbar { width: 4px; }
+.donate-items-grid::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 999px; }
+.donate-items-grid::-webkit-scrollbar-thumb { background: rgba(46, 230, 107, 0.55); border-radius: 999px; }
 .donate-item-card {
   display: flex;
   flex-direction: column;
@@ -3027,6 +3099,65 @@ body.menu-open .donate-backdrop {
 }
 .donate-item-preview::before,
 .donate-item-preview::after { content: ""; position: absolute; }
+.donate-item-preview.has-live {
+  height: 58px;
+  border-radius: 9px;
+  margin-bottom: 4px;
+  background:
+    radial-gradient(120% 120% at 50% 45%, #1a222b 0%, #0b0f13 72%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.045);
+}
+.boost-fx-toggle {
+  grid-column: 1 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 2px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #1d252e 0%, #151b22 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.boost-fx-toggle-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.boost-fx-toggle-text b { font-size: 12px; font-weight: 800; color: #f4f1ea; }
+.boost-fx-toggle-text span { font-size: 10px; color: var(--dn-muted); line-height: 1.25; }
+.boost-fx-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.boost-fx-switch > i {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.boost-fx-switch.is-on {
+  background: linear-gradient(180deg, #3df07a 0%, #17b552 100%);
+  border-color: #a8ffc6;
+  box-shadow: 0 0 12px rgba(46, 230, 107, 0.35);
+}
+.boost-fx-switch.is-on > i { transform: translateX(18px); background: #ffffff; }
+.donate-item-preview.has-live::before,
+.donate-item-preview.has-live::after { display: none !important; content: none !important; }
+.donate-item-preview canvas.donate-live-preview { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
 .donate-item-card.type-skin .donate-item-preview::before {
   left: 12px; right: 12px; top: 16px; height: 20px; border-radius: 999px;
   background: linear-gradient(90deg, #7a5a12, #ffd54a, #fff3b0, #ffd54a, #7a5a12);
@@ -3236,20 +3367,64 @@ body.ad-free .site-footer { bottom: 14px; }
   box-shadow: 0 0 0 2px #0b0f13, 0 0 0 4px rgba(255,255,255,.85), 0 0 14px currentColor;
 }
 
-.revive-panel { display: flex; flex-direction: column; gap: 9px; }
-.revive-track { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
-.revive-step {
-  height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  background: #1a2129; border-radius: 2px; border-top: 3px solid #2b3642;
-  color: rgba(255,255,255,0.42); font-size: 8px; line-height: 1; font-variant-numeric: tabular-nums;
+.revive-panel { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+.revive-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 10px;
+  background: linear-gradient(135deg, rgba(46, 230, 107, 0.16) 0%, rgba(46, 230, 107, 0.04) 100%);
+  border: 1px solid rgba(46, 230, 107, 0.26);
 }
-.revive-step b { font-size: 8px; font-weight: 800; }
-.revive-step.is-next { border-top-color: var(--dn-yellow); color: var(--dn-yellow); }
-.revive-step.is-filled { background: linear-gradient(180deg, #ffd54a 0%, #c48f11 100%); border-top-color: #fff3b0; color: #1a1407; }
-.revive-info { font-size: 12px; color: var(--dn-soft); }
-.revive-info b { color: var(--dn-yellow); }
-.revive-buy-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.revive-buy-row .coin-ico { font-size: 20px; }
+.revive-summary-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.revive-summary-col.is-right { align-items: flex-end; text-align: right; }
+.revive-summary-label { font-size: 9px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.revive-summary-value { font-size: 20px; font-weight: 900; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.revive-summary-value em { font-style: normal; font-size: 12px; font-weight: 800; color: var(--dn-green); }
+.revive-summary-next { font-size: 13px; font-weight: 900; line-height: 1.1; color: var(--dn-green); white-space: nowrap; }
+.revive-summary-next.is-maxed { color: var(--dn-yellow); }
+.revive-progress { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.revive-progress > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #16a34a 0%, #2ee66b 55%, #a8ffc6 100%); box-shadow: 0 0 12px rgba(46, 230, 107, 0.8); transition: width 0.25s ease; }
+.revive-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.revive-step {
+  min-height: 54px; box-sizing: border-box; padding: 6px 2px 5px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: #19212a; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.45); line-height: 1; font-variant-numeric: tabular-nums;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.revive-step-mass { font-size: 14px; font-weight: 900; letter-spacing: -0.01em; }
+.revive-step-segs { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 16px; }
+.revive-step-segs i { display: block; width: 5px; height: 10px; border-radius: 2px; background: rgba(255, 255, 255, 0.13); }
+.revive-step-segs i.is-filled { height: 16px; background: linear-gradient(180deg, #a8ffc6 0%, #2ee66b 100%); box-shadow: 0 0 7px rgba(46, 230, 107, 0.8); }
+.revive-step-segs i.is-next { height: 12px; background: rgba(46, 230, 107, 0.22); box-shadow: inset 0 0 0 1px rgba(46, 230, 107, 0.85); }
+.revive-step.is-next {
+  background: rgba(46, 230, 107, 0.12); border-color: rgba(46, 230, 107, 0.65); color: var(--dn-green);
+  box-shadow: 0 0 0 1px rgba(46, 230, 107, 0.18), 0 0 14px rgba(46, 230, 107, 0.22);
+}
+.revive-step.is-filled {
+  background: linear-gradient(180deg, #55f58b 0%, #2ee66b 48%, #16ad4e 100%);
+  border-color: #a8ffc6; color: #06331a;
+  box-shadow: 0 0 14px rgba(46, 230, 107, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.revive-step.is-filled .revive-step-segs i.is-filled { background: rgba(6, 51, 26, 0.5); box-shadow: none; }
+.revive-buy-row { display: flex; align-items: center; gap: 8px; }
+.revive-buy-row .donate-item-btn.is-buy {
+  flex: 1; min-height: 44px; justify-content: space-between; gap: 10px; padding: 10px 13px;
+  border-radius: 9px; font-size: 11px; letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #43f381 0%, #2ee66b 52%, #17b552 100%);
+  color: #05301a; box-shadow: 0 6px 18px rgba(46, 230, 107, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: none;
+}
+.revive-buy-row .donate-item-btn.is-buy:hover { background: linear-gradient(180deg, #6bff9d 0%, #3aee75 52%, #1cc75c 100%); color: #05301a; }
+.revive-buy-label { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.05; }
+.revive-buy-label small { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; opacity: 0.72; text-transform: none; }
+.revive-buy-cost { display: inline-flex; align-items: center; gap: 4px; padding: 6px 8px; border-radius: 7px; background: rgba(4, 38, 19, 0.22); font-size: 12px; font-weight: 900; white-space: nowrap; }
+.revive-buy-cost .coin-ico { width: 15px; height: 15px; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35)); }
+.revive-buy-row .donate-item-btn.is-buy.is-maxed {
+  justify-content: center; cursor: default; color: #1d1a06;
+  background: linear-gradient(180deg, #ffe27a 0%, #ffc500 55%, #c48f11 100%);
+  box-shadow: 0 6px 18px rgba(255, 197, 0, 0.22);
+}
+.revive-note { font-size: 11px; line-height: 1.4; color: var(--dn-muted); }
 </style>
 </head>
 <body class="menu-open">
@@ -6094,6 +6269,954 @@ function donorSkinBodyColor(skin, j, n, now) {
         default: return "#ffd54a";
     }
 }
+
+/* ===== Новый рендер скинов и буста: цельное тело-лента, без кружков и колец ===== */
+const SPEED_BOOST_COLORS = { 11: "#33f2ff", 12: "#ff6a1f", 13: "#ffd54a", 14: "#ff8fe0", 15: "#8fe8ff", 16: "#a56bff" };
+
+/** Тематические следы смерти: цвет частиц и облака на месте гибели. Видно всем игрокам. */
+const DEATH_TRAIL_THEMES = {
+    21: { mode: "gold", glow: "#ffd54a", colors: ["#ffd54a", "#ffe98a", "#ffb300", "#fff3c4"], particles: ["#fff3c4", "#ffd54a", "#ff9d1a"] },
+    22: { mode: "neon", glow: "#33f2ff", colors: ["#33f2ff", "#7cf8ff", "#4d7dff", "#b06bff"], particles: ["#d9fdff", "#33f2ff", "#8c6bff"] },
+    23: { mode: "fire", glow: "#ff6a1f", colors: ["#ff6a1f", "#ffd23f", "#ff3b00", "#ffe98a"], particles: ["#ffe98a", "#ffb02e", "#ff4a00"] },
+    24: { mode: "rainbow", glow: "#ff8fe0", colors: ["#ff5b5b", "#ffb84d", "#ffe84d", "#5be36b", "#4dd8ff", "#8c6bff", "#ff5bc8"], particles: ["#ff5b5b", "#ffe84d", "#4dd8ff", "#b06bff"] }
+};
+
+function deathTrailColor(themeId, id) {
+    const theme = DEATH_TRAIL_THEMES[themeId | 0];
+    if (!theme) return 0xffffff;
+    return toRgbInt(theme.colors[((id >>> 1) % theme.colors.length + theme.colors.length) % theme.colors.length]);
+}
+
+function drawDeathTrailParticles(ctx, x, y, r, theme, alpha, id) {
+    const t = performance.now() * 0.001;
+    const phase = (id % 997) * 0.013 + x * 0.0007 + y * 0.0009;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (let k = 0; k < 3; k++) {
+        const p = ((t * 0.35 + k / 3 + phase) % 1 + 1) % 1;
+        const ang = k * 2.1 + phase * 3.7;
+        const dist = r * (0.9 + p * 2.1);
+        const px = x + Math.cos(ang) * dist * 0.65;
+        const py = y - p * r * 2.2 + Math.sin(ang) * r * 0.45;
+        const rad = Math.max(0.8, r * (0.15 * (1 - p) + 0.045));
+        const c = theme.particles[(k + ((id | 0) % 7)) % theme.particles.length];
+        ctx.globalAlpha = alpha * (1 - p) * 0.8;
+        ctx.fillStyle = c;
+        if (theme.mode === "gold") {
+            ctx.save();
+            ctx.translate(px, py);
+            ctx.rotate(t * 0.8 + k);
+            ctx.beginPath();
+            for (let q = 0; q < 8; q++) {
+                const an = q * Math.PI / 4;
+                const rr = q % 2 ? rad * 0.42 : rad * 1.9;
+                if (q === 0) ctx.moveTo(Math.cos(an) * rr, Math.sin(an) * rr);
+                else ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        } else {
+            ctx.beginPath();
+            ctx.arc(px, py, rad, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    ctx.restore();
+}
+
+const DONOR_SKIN_THEMES = {
+    1: {
+        glow: "#ffc83d", glowAlpha: 0.28, rim: "rgba(60, 34, 0, 0.68)", mode: "gold",
+        stops: [[0, "#ffeda8"], [0.20, "#ffd24c"], [0.50, "#e6a220"], [0.78, "#bf7d10"], [1, "#8a5508"]]
+    },
+    2: {
+        glow: "#2fe9ff", glowAlpha: 0.36, rim: "rgba(3, 40, 96, 0.7)", mode: "neon",
+        stops: [[0, "#b4f8ff"], [0.18, "#6df1ff"], [0.44, "#2bd4ff"], [0.72, "#1a84f2"], [1, "#0d3aa4"]]
+    },
+    3: {
+        glow: "#ff6a1f", glowAlpha: 0.40, rim: "rgba(66, 6, 0, 0.68)", mode: "fire",
+        stops: [[0, "#ffe99a"], [0.15, "#ffc22e"], [0.36, "#ff8008"], [0.60, "#f24600"], [0.83, "#c21c00"], [1, "#7a1000"]]
+    },
+    4: {
+        glow: "#7fdcff", glowAlpha: 0.36, rim: "rgba(8, 52, 96, 0.5)", mode: "ice",
+        stops: [[0, "#ffffff"], [0.28, "#d6f7ff"], [0.62, "#7bd0ff"], [1, "#2b6dcc"]]
+    },
+    5: {
+        glow: "#ff8fe0", glowAlpha: 0.38, rim: "rgba(55, 12, 60, 0.5)", mode: "rainbow",
+        stops: [[0, "#ff5b5b"], [0.16, "#ffb84d"], [0.32, "#ffe84d"], [0.48, "#5be36b"], [0.64, "#4dd8ff"], [0.80, "#8c6bff"], [1, "#ff5bc8"]]
+    },
+    6: {
+        glow: "#ff8fc7", glowAlpha: 0.40, rim: "rgba(82, 18, 50, 0.5)", mode: "sakura",
+        stops: [[0, "#fff4f9"], [0.28, "#ffc1df"], [0.62, "#ff7fb8"], [1, "#a52a68"]]
+    },
+    7: {
+        glow: "#8c6bff", glowAlpha: 0.38, rim: "rgba(8, 4, 38, 0.72)", mode: "galaxy",
+        stops: [[0, "#e9dcff"], [0.15, "#b79cff"], [0.36, "#7858f8"], [0.60, "#3d2fc0"], [0.82, "#251b78"], [1, "#120c42"]]
+    },
+    8: {
+        glow: "#ff7a1a", glowAlpha: 0.42, rim: "rgba(48, 16, 0, 0.58)", mode: "dragon",
+        stops: [[0, "#ffe9a8"], [0.22, "#ffb02e"], [0.52, "#e85a10"], [0.80, "#7a2608"], [1, "#250c00"]]
+    },
+    9: {
+        glow: "#4dd8ff", glowAlpha: 0.44, rim: "rgba(8, 22, 74, 0.6)", mode: "storm",
+        stops: [[0, "#ffffff"], [0.20, "#9be8ff"], [0.48, "#4d9dff"], [0.76, "#3b4bd8"], [1, "#10164f"]]
+    },
+    10: {
+        glow: "#ffd54a", glowAlpha: 0.42, rim: "rgba(22, 12, 54, 0.68)", mode: "legend",
+        stops: [[0, "#ffefb0"], [0.14, "#ffd24e"], [0.30, "#ff82ad"], [0.48, "#c185ff"], [0.66, "#58d2ff"], [0.84, "#3170e6"], [1, "#162266"]]
+    },
+    31: {
+        glow: "#22d98a", glowAlpha: 0.25, rim: "rgba(3, 32, 22, 0.62)", mode: "emerald",
+        stops: [[0, "#e3fff1"], [0.28, "#5cebab"], [0.64, "#199a68"], [1, "#084a32"]]
+    },
+    32: {
+        glow: "#37b8ff", glowAlpha: 0.28, rim: "rgba(3, 24, 54, 0.62)", mode: "ocean",
+        stops: [[0, "#e8fbff"], [0.26, "#5fdaff"], [0.60, "#1d7be0"], [1, "#0a2a6b"]]
+    },
+    33: {
+        glow: "#ff8a4d", glowAlpha: 0.28, rim: "rgba(48, 12, 28, 0.60)", mode: "sunset",
+        stops: [[0, "#fff2bd"], [0.24, "#ffb45c"], [0.50, "#ff6784"], [0.76, "#9745e0"], [1, "#351a66"]]
+    },
+    34: {
+        glow: "#b66bff", glowAlpha: 0.28, rim: "rgba(26, 8, 48, 0.62)", mode: "amethyst",
+        stops: [[0, "#f5e1ff"], [0.28, "#c985ff"], [0.64, "#7435cc"], [1, "#2b105e"]]
+    },
+    35: {
+        glow: "#9fe9ff", glowAlpha: 0.28, rim: "rgba(8, 36, 66, 0.60)", mode: "crystal",
+        stops: [[0, "#ffffff"], [0.24, "#dcf9ff"], [0.58, "#82d2ff"], [1, "#255fb5"]]
+    }
+};
+
+function donorSkinTheme(skin) {
+    return DONOR_SKIN_THEMES[skin | 0] || DONOR_SKIN_THEMES[1];
+}
+
+function polyRibbonPath(L, R) {
+    const path = new Path2D();
+    if (!L.length) return path;
+    path.moveTo(L[0].x, L[0].y);
+    for (let i = 1; i < L.length; i++) path.lineTo(L[i].x, L[i].y);
+    for (let i = R.length - 1; i >= 0; i--) path.lineTo(R[i].x, R[i].y);
+    path.closePath();
+    return path;
+}
+
+function ribbonSampleRadius(p, j, n) {
+    const base = Math.max(0.5, p.r || 0);
+    const backFromTail = n - 1 - j;
+    const taperLen = Math.min(6, Math.max(0, n - 1));
+    if (backFromTail >= taperLen) return base;
+    const u = backFromTail / taperLen;
+    const sm = u * u * (3 - 2 * u);
+    return base * (0.72 + 0.28 * sm);
+}
+
+function buildChunkPathFromRibbon(samples, n, ribbon, start, end, roundStart, roundEnd) {
+    const path = new Path2D();
+    const len = end - start + 1;
+    if (len <= 1) {
+        const p = samples[start];
+        path.arc(p.x, p.y, ribbonSampleRadius(p, start, n), 0, Math.PI * 2);
+        return path;
+    }
+    const L = [], R = [];
+    for (let j = start; j <= end; j++) {
+        const p = samples[j];
+        const r = ribbonSampleRadius(p, j, n);
+        const nx = ribbon.nx[j], ny = ribbon.ny[j];
+        L.push({ x: p.x + nx * r, y: p.y + ny * r });
+        R.push({ x: p.x - nx * r, y: p.y - ny * r });
+    }
+    const p0 = samples[start], p1 = samples[end];
+    const r0 = ribbonSampleRadius(p0, start, n), r1 = ribbonSampleRadius(p1, end, n);
+    const a0 = Math.atan2(ribbon.ty[start], ribbon.tx[start]);
+    const a1 = Math.atan2(ribbon.ty[end], ribbon.tx[end]);
+    path.moveTo(L[0].x, L[0].y);
+    if (roundStart) {
+        path.arc(p0.x, p0.y, r0, a0 + Math.PI / 2, a0 + Math.PI * 1.5, false);
+    } else {
+        // Внутренний стык кусков — прямой срез, он потом перекрывается следующим куском.
+        path.lineTo(R[0].x, R[0].y);
+    }
+    for (let k = 1; k < L.length; k++) path.lineTo(R[k].x, R[k].y);
+    if (roundEnd) {
+        path.arc(p1.x, p1.y, r1, a1 - Math.PI / 2, a1 + Math.PI / 2, false);
+    } else {
+        path.lineTo(L[L.length - 1].x, L[L.length - 1].y);
+    }
+    for (let k = L.length - 2; k >= 1; k--) path.lineTo(L[k].x, L[k].y);
+    path.closePath();
+    return path;
+}
+
+function buildSnakeRibbon(samples, n) {
+    if (!samples || n <= 0) return null;
+    const nxA = new Float64Array(n), nyA = new Float64Array(n);
+    const txA = new Float64Array(n), tyA = new Float64Array(n);
+    if (n === 1) {
+        const p = samples[0];
+        const r = Math.max(0.5, p.r || 0);
+        const path = new Path2D();
+        path.arc(p.x, p.y, r, 0, Math.PI * 2);
+        const shinePath = new Path2D();
+        shinePath.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2);
+        const corePath = new Path2D();
+        corePath.arc(p.x, p.y, r * 0.17, 0, Math.PI * 2);
+        return { path, shinePath, corePath, lightPath: null, darkPath: null, nx: nxA, ny: nyA, tx: txA, ty: tyA };
+    }
+    const L = [], R = [], sL = [], sR = [], cL = [], cR = [], ltL = [], ltR = [], dkL = [], dkR = [];
+    for (let j = 0; j < n; j++) {
+        const p = samples[j];
+        const prev = samples[Math.max(0, j - 1)];
+        const next = samples[Math.min(n - 1, j + 1)];
+        let tx = next.x - prev.x, ty = next.y - prev.y;
+        const len = Math.hypot(tx, ty) || 1;
+        tx /= len; ty /= len;
+        const nx = -ty, ny = tx;
+        txA[j] = tx; tyA[j] = ty; nxA[j] = nx; nyA[j] = ny;
+        const r = ribbonSampleRadius(p, j, n);
+        L.push({ x: p.x + nx * r, y: p.y + ny * r });
+        R.push({ x: p.x - nx * r, y: p.y - ny * r });
+        // Внутренние полосы блика/тени сужаются к голове и хвосту,
+        // чтобы на конце тела не было резкого обреза и ступеньки.
+        const endRaw = Math.min(1, j / 3, (n - 1 - j) / 3);
+        const k = Math.max(0, endRaw * endRaw * (3 - 2 * endRaw));
+        // Блик по светлой стороне тела
+        const scx = p.x + nx * r * 0.30 * k, scy = p.y + ny * r * 0.30 * k, sr = r * 0.30 * k;
+        sL.push({ x: scx + nx * sr, y: scy + ny * sr });
+        sR.push({ x: scx - nx * sr, y: scy - ny * sr });
+        // Яркое ядро (неон / энергия)
+        const cr = r * 0.15 * k;
+        cL.push({ x: p.x + nx * cr, y: p.y + ny * cr });
+        cR.push({ x: p.x - nx * cr, y: p.y - ny * cr });
+        // Объём: светлая верхняя часть и тёмная нижняя кромка
+        const lcx = p.x + nx * r * 0.38 * k, lcy = p.y + ny * r * 0.38 * k, lr = r * 0.48 * k;
+        ltL.push({ x: lcx + nx * lr, y: lcy + ny * lr });
+        ltR.push({ x: lcx - nx * lr, y: lcy - ny * lr });
+        const dcx = p.x - nx * r * 0.55 * k, dcy = p.y - ny * r * 0.55 * k, dr = r * 0.40 * k;
+        dkL.push({ x: dcx + nx * dr, y: dcy + ny * dr });
+        dkR.push({ x: dcx - nx * dr, y: dcy - ny * dr });
+    }
+    const path = new Path2D();
+    const head = samples[0], tail = samples[n - 1];
+    const hr = Math.max(0.5, head.r || 0);
+    const tr = ribbonSampleRadius(tail, n - 1, n);
+    const headAng = Math.atan2(tyA[0], txA[0]);
+    const tailAng = Math.atan2(tyA[n - 1], txA[n - 1]);
+    path.moveTo(L[0].x, L[0].y);
+    path.arc(head.x, head.y, hr, headAng + Math.PI / 2, headAng + Math.PI * 1.5, false);
+    for (let j = 1; j < n; j++) path.lineTo(R[j].x, R[j].y);
+    path.arc(tail.x, tail.y, tr, tailAng - Math.PI / 2, tailAng + Math.PI / 2, false);
+    for (let j = n - 2; j >= 1; j--) path.lineTo(L[j].x, L[j].y);
+    path.closePath();
+    const result = {
+        path,
+        shinePath: polyRibbonPath(sL, sR),
+        corePath: polyRibbonPath(cL, cR),
+        lightPath: polyRibbonPath(ltL, ltR),
+        darkPath: polyRibbonPath(dkL, dkR),
+        nx: nxA, ny: nyA, tx: txA, ty: tyA,
+        chunks: [],
+        unionPath: null
+    };
+    const CHUNK_LEN = 7, OVERLAP = 2, STEP = CHUNK_LEN - OVERLAP;
+    for (let start = 0; start < n - 1; start += STEP) {
+        const end = Math.min(n - 1, start + CHUNK_LEN - 1);
+        result.chunks.push({
+            start, end,
+            path: buildChunkPathFromRibbon(samples, n, result, start, end, true, true)
+        });
+        if (end >= n - 1) break;
+    }
+    if (!result.chunks.length) result.chunks.push({ start: 0, end: n - 1, path });
+    // Объединённый путь из кусков: все куски одной ориентации, поэтому nonzero-заливка
+    // не даёт дырок на самопересечении и подходит для общего клипа/объёма.
+    try {
+        const union = new Path2D();
+        for (let i = 0; i < result.chunks.length; i++) union.addPath(result.chunks[i].path);
+        result.unionPath = union;
+    } catch (_) {
+        result.unionPath = path;
+    }
+    return result;
+}
+
+function makeSkinGradient(ctx, head, tail, theme, headless) {
+    let x0 = head.x, y0 = head.y, x1 = tail.x, y1 = tail.y;
+    if (Math.hypot(x1 - x0, y1 - y0) < 1) {
+        const r = Math.max(1, head.r || 1);
+        x0 -= r; y0 -= r; x1 += r; y1 += r;
+    }
+    const grad = ctx.createLinearGradient(x0, y0, x1, y1);
+    const stops = theme.stops || [];
+    if (!stops.length) return grad;
+    if (headless && stops.length > 1) {
+        // У оторванного куска нет головы: не начинаем с самого светлого цвета.
+        const start = Math.min(stops.length - 1, 1);
+        grad.addColorStop(0, stops[start][1]);
+        for (let i = start + 1; i < stops.length; i++) {
+            grad.addColorStop(Math.min(1, 0.12 + stops[i][0] * 0.88), stops[i][1]);
+        }
+    } else {
+        for (let i = 0; i < stops.length; i++) grad.addColorStop(stops[i][0], stops[i][1]);
+    }
+    return grad;
+}
+
+function drawSkinParticles(ctx, samples, n, theme, now, am) {
+    const mode = theme.mode;
+    if (mode !== "gold" && mode !== "neon" && mode !== "fire" && mode !== "galaxy" && mode !== "legend") return;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (let j = 2; j < n; j += 6) {
+        const p = samples[j];
+        if (!p || !(p.r > 0)) continue;
+        const r = p.r;
+        if (mode === "fire") {
+            const t = (now * 0.0012 + j * 0.173) % 1;
+            const ox = Math.sin(j * 1.7 + now * 0.004) * r * 0.85;
+            const oy = -r * 0.35 - t * r * 1.9;
+            ctx.globalAlpha = (1 - t) * 0.8 * am;
+            ctx.fillStyle = t < 0.45 ? "#ffe37a" : "#ff7a1a";
+            ctx.beginPath();
+            ctx.arc(p.x + ox, p.y + oy, Math.max(0.8, r * 0.10 * (1 - t * 0.55)), 0, Math.PI * 2);
+            ctx.fill();
+        } else if (mode === "galaxy") {
+            const ang = now * 0.0018 + j * 1.31;
+            const rad = r * (1.06 + 0.20 * Math.sin(j + now * 0.003));
+            const tw = 0.35 + 0.65 * Math.abs(Math.sin(now * 0.004 + j * 1.7));
+            ctx.globalAlpha = tw * 0.9 * am;
+            ctx.fillStyle = j % 3 === 0 ? "#ffffff" : (j % 3 === 1 ? "#8fe8ff" : "#ff9df5");
+            ctx.beginPath();
+            ctx.arc(p.x + Math.cos(ang) * rad, p.y + Math.sin(ang) * rad, Math.max(0.7, r * 0.075), 0, Math.PI * 2);
+            ctx.fill();
+        } else if (mode === "legend") {
+            const ang = now * 0.0022 + j * 0.83;
+            const rad = r * (1.10 + 0.28 * Math.sin(j * 1.4 + now * 0.003));
+            const tw = 0.45 + 0.55 * Math.abs(Math.sin(now * 0.005 + j * 0.9));
+            ctx.globalAlpha = tw * 0.95 * am;
+            ctx.fillStyle = "hsl(" + ((j * 37 + now * 0.06) % 360).toFixed(0) + ", 100%, 72%)";
+            ctx.beginPath();
+            ctx.arc(p.x + Math.cos(ang) * rad, p.y + Math.sin(ang) * rad, Math.max(0.8, r * 0.085), 0, Math.PI * 2);
+            ctx.fill();
+        } else if (mode === "gold") {
+            const tw = Math.pow(0.5 + 0.5 * Math.sin(now * 0.004 + j * 1.3), 3);
+            if (tw < 0.08) continue;
+            const ang = j * 2.0 + now * 0.001;
+            const rad = r * (1.02 + 0.16 * Math.sin(j * 0.7));
+            ctx.globalAlpha = tw * 0.8 * am;
+            ctx.fillStyle = "#fff6c8";
+            ctx.beginPath();
+            ctx.arc(p.x + Math.cos(ang) * rad, p.y + Math.sin(ang) * rad, Math.max(0.7, r * 0.07), 0, Math.PI * 2);
+            ctx.fill();
+        } else if (mode === "neon") {
+            const tw = 0.35 + 0.65 * Math.abs(Math.sin(now * 0.005 + j * 0.7));
+            const nx = -Math.sin(j * 0.4 + now * 0.002), ny = Math.cos(j * 0.4 + now * 0.002);
+            ctx.globalAlpha = tw * 0.75 * am;
+            ctx.fillStyle = "#d9fdff";
+            ctx.beginPath();
+            ctx.arc(p.x + nx * r * 1.02, p.y + ny * r * 1.02, Math.max(0.6, r * 0.06), 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    ctx.restore();
+}
+
+/** Статичные узоры обычных скинов: двигаются вместе с телом, но не анимируются. */
+function drawCommonSkinPattern(ctx, ribbon, samples, n, theme, am) {
+    const mode = theme.mode;
+    ctx.globalCompositeOperation = "source-over";
+    if (mode === "emerald" || mode === "ocean" || mode === "sunset") {
+        const step = mode === "emerald" ? 7 : (mode === "ocean" ? 6 : 9);
+        ctx.strokeStyle = mode === "emerald" ? "rgba(205,255,226,0.85)" : (mode === "ocean" ? "rgba(200,246,255,0.85)" : "rgba(255,236,180,0.82)");
+        for (let j = 3; j < n; j += step) {
+            const p = samples[j];
+            if (!p || !(p.r > 0)) continue;
+            const nx = ribbon.nx[j], ny = ribbon.ny[j], tx = ribbon.tx[j], ty = ribbon.ty[j];
+            const half = p.r * 0.82, back = p.r * (mode === "ocean" ? 0.14 : 0.30);
+            ctx.globalAlpha = am * (mode === "ocean" ? 0.22 : 0.27);
+            ctx.lineWidth = Math.max(1, p.r * (mode === "sunset" ? 0.085 : 0.105));
+            ctx.beginPath();
+            if (mode === "ocean") {
+                ctx.moveTo(p.x - nx * half - tx * back, p.y - ny * half - ty * back);
+                ctx.quadraticCurveTo(p.x + tx * back * 0.9, p.y + ty * back * 0.9, p.x + nx * half - tx * back, p.y + ny * half - ty * back);
+            } else {
+                ctx.moveTo(p.x - nx * half - tx * back, p.y - ny * half - ty * back);
+                ctx.lineTo(p.x + tx * back, p.y + ty * back);
+                ctx.lineTo(p.x + nx * half - tx * back, p.y + ny * half - ty * back);
+            }
+            ctx.stroke();
+        }
+    } else if (mode === "amethyst" || mode === "crystal") {
+        const step = mode === "amethyst" ? 8 : 7;
+        for (let j = 4; j < n; j += step) {
+            const p = samples[j];
+            if (!p || !(p.r > 0)) continue;
+            const nx = ribbon.nx[j], ny = ribbon.ny[j], tx = ribbon.tx[j], ty = ribbon.ty[j];
+            const sr = p.r * (mode === "amethyst" ? 0.44 : 0.50);
+            ctx.globalAlpha = am * (mode === "amethyst" ? 0.26 : 0.30);
+            ctx.fillStyle = mode === "amethyst" ? "rgba(245,210,255,0.9)" : "rgba(255,255,255,0.9)";
+            ctx.beginPath();
+            ctx.moveTo(p.x - tx * sr, p.y - ty * sr);
+            ctx.lineTo(p.x + nx * sr * 0.55, p.y + ny * sr * 0.55);
+            ctx.lineTo(p.x + tx * sr, p.y + ty * sr);
+            ctx.lineTo(p.x - nx * sr * 0.55, p.y - ny * sr * 0.55);
+            ctx.closePath();
+            ctx.fill();
+        }
+    }
+}
+
+function parseSkinHex(hex) {
+    const h = String(hex || "#ffffff").replace("#", "");
+    const v = parseInt(h.length === 3 ? h[0] + h[0] + h[1] + h[1] + h[2] + h[2] : h, 16) || 0;
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+
+/** Цвет скина по длине тела (0 — голова, 1 — хвост), а не по прямой в мире. */
+function skinColorAt(theme, t) {
+    const stops = theme.stops || [];
+    if (!stops.length) return "#ffffff";
+    if (!theme._rgbStops) theme._rgbStops = stops.map(st => [st[0], parseSkinHex(st[1])]);
+    const arr = theme._rgbStops;
+    const x = Math.max(0, Math.min(1, t));
+    let a = arr[0], b = arr[arr.length - 1];
+    for (let i = 0; i < arr.length - 1; i++) {
+        if (x >= arr[i][0] && x <= arr[i + 1][0]) { a = arr[i]; b = arr[i + 1]; break; }
+    }
+    if (x <= arr[0][0]) return "rgb(" + arr[0][1][0] + "," + arr[0][1][1] + "," + arr[0][1][2] + ")";
+    if (x >= arr[arr.length - 1][0]) {
+        const c = arr[arr.length - 1][1];
+        return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")";
+    }
+    const span = b[0] - a[0] || 1;
+    const k = (x - a[0]) / span;
+    const r = Math.round(a[1][0] + (b[1][0] - a[1][0]) * k);
+    const g = Math.round(a[1][1] + (b[1][1] - a[1][1]) * k);
+    const bl = Math.round(a[1][2] + (b[1][2] - a[1][2]) * k);
+    return "rgb(" + r + "," + g + "," + bl + ")";
+}
+
+/** Красит тело поперечными полосами вдоль змейки. Цвет не зависит от изгибов и не «переливается» рывком. */
+function drawSnakeColorStrips(ctx, ribbon, samples, n, tStart, colorAt) {
+    if (n < 2) return;
+    const rLast = Math.max(0.5, samples[n - 1].r || 0);
+    const tailX = samples[n - 1].x + (ribbon.tx[n - 1] || 0) * rLast * 1.45;
+    const tailY = samples[n - 1].y + (ribbon.ty[n - 1] || 0) * rLast * 1.45;
+    for (let j = n - 1; j >= 0; j--) {
+        const p0 = samples[j];
+        const r0 = Math.max(0.5, p0.r || 0);
+        const nx0 = ribbon.nx[j], ny0 = ribbon.ny[j];
+        let p1, r1, nx1, ny1, frac;
+        if (j < n - 1) {
+            p1 = samples[j + 1];
+            r1 = Math.max(0.5, p1.r || 0);
+            nx1 = ribbon.nx[j + 1];
+            ny1 = ribbon.ny[j + 1];
+            frac = (j + 0.5) / (n - 1);
+        } else {
+            p1 = { x: tailX, y: tailY };
+            r1 = r0; nx1 = nx0; ny1 = ny0;
+            frac = 1;
+        }
+        const t = Math.min(1, Math.max(0, tStart + (1 - tStart) * frac));
+        const c = colorAt(t);
+        ctx.fillStyle = c;
+        ctx.strokeStyle = c;
+        ctx.lineWidth = 1.25;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(p0.x + nx0 * r0, p0.y + ny0 * r0);
+        ctx.lineTo(p1.x + nx1 * r1, p1.y + ny1 * r1);
+        ctx.lineTo(p1.x - nx1 * r1, p1.y - ny1 * r1);
+        ctx.lineTo(p0.x - nx0 * r0, p0.y - ny0 * r0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+    }
+}
+
+/** Полосы цвета внутри одного куска: цвет идёт по длине тела, без разрывов на стыках кусков. */
+function drawSnakeChunkStrips(ctx, ribbon, samples, n, start, end, isTrueTail, tStart, colorAt) {
+    const tailP = samples[n - 1];
+    const rLast = ribbonSampleRadius(tailP, n - 1, n);
+    const tailX = tailP.x + (ribbon.tx[n - 1] || 0) * rLast * 1.45;
+    const tailY = tailP.y + (ribbon.ty[n - 1] || 0) * rLast * 1.45;
+    for (let j = end; j >= start; j--) {
+        const p0 = samples[j];
+        const r0 = ribbonSampleRadius(p0, j, n);
+        const nx0 = ribbon.nx[j], ny0 = ribbon.ny[j];
+        let p1, r1, nx1, ny1, frac;
+        if (j < end) {
+            p1 = samples[j + 1];
+            r1 = ribbonSampleRadius(p1, j + 1, n);
+            nx1 = ribbon.nx[j + 1];
+            ny1 = ribbon.ny[j + 1];
+            frac = (j + 0.5) / (n - 1);
+        } else if (isTrueTail) {
+            p1 = { x: tailX, y: tailY };
+            r1 = r0; nx1 = nx0; ny1 = ny0;
+            frac = 1;
+        } else {
+            continue;
+        }
+        const t = Math.min(1, Math.max(0, tStart + (1 - tStart) * frac));
+        const c = colorAt(t);
+        ctx.fillStyle = c;
+        ctx.strokeStyle = c;
+        ctx.lineWidth = 1.25;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(p0.x + nx0 * r0, p0.y + ny0 * r0);
+        ctx.lineTo(p1.x + nx1 * r1, p1.y + ny1 * r1);
+        ctx.lineTo(p1.x - nx1 * r1, p1.y - ny1 * r1);
+        ctx.lineTo(p0.x - nx0 * r0, p0.y - ny0 * r0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+    }
+}
+
+function drawDonorSnakeBody(ctx, ribbon, samples, n, skin, now, am, hasHead) {
+    const isHeadRun = hasHead !== false;
+    const theme = donorSkinTheme(skin);
+    const head = samples[0], tail = samples[n - 1];
+    const mode = theme.mode;
+
+    // Мягкое внешнее свечение
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha = am * (theme.glowAlpha || 0.34);
+    ctx.fillStyle = theme.glow;
+    ctx.shadowColor = theme.glow;
+    ctx.shadowBlur = 26;
+    ctx.fill(ribbon.path);
+    ctx.restore();
+
+    const startT = isHeadRun ? 0 : Math.min(0.34, 1 / Math.max(2, n));
+    const chunks = ribbon.chunks && ribbon.chunks.length ? ribbon.chunks : [{ start: 0, end: n - 1, path: ribbon.path }];
+    const clipPath = ribbon.unionPath || ribbon.path;
+    // 1) Тело перекрывающимися кусками от хвоста к голове:
+    //    голова рисуется последней и лежит поверх хвоста, а перекрытия дают чешуйчатый вид.
+    ctx.save();
+    ctx.globalAlpha = am;
+    for (let c = chunks.length - 1; c >= 0; c--) {
+        const ch = chunks[c];
+        const p0 = samples[ch.start], p1 = samples[ch.end];
+        const t0 = startT + (1 - startT) * (ch.start / Math.max(1, n - 1));
+        const t1 = startT + (1 - startT) * (ch.end / Math.max(1, n - 1));
+        const c0 = skinColorAt(theme, t0), c1 = skinColorAt(theme, t1);
+        let fill;
+        if (Math.hypot(p1.x - p0.x, p1.y - p0.y) < 1) {
+            fill = c0;
+        } else {
+            const grad = ctx.createLinearGradient(p0.x, p0.y, p1.x, p1.y);
+            grad.addColorStop(0, c0);
+            grad.addColorStop(1, c1);
+            fill = grad;
+        }
+        ctx.fillStyle = fill;
+        ctx.fill(ch.path);
+        // Объём каждого куска: тёмная нижняя и светлая верхняя кромки.
+        const vr = Math.max(2, p0.r || 2);
+        ctx.save();
+        ctx.clip(ch.path);
+        ctx.save();
+        ctx.translate(vr * 0.25, vr * 0.30);
+        ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+        ctx.fill(ch.path);
+        ctx.restore();
+        ctx.save();
+        ctx.translate(-vr * 0.22, -vr * 0.26);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.fill(ch.path);
+        ctx.restore();
+        ctx.restore();
+    }
+    ctx.restore();
+
+    // 3) Общий объём и детали поверх всех кусков, обрезанные по силуэту.
+    //    Объём рисуется один раз на всё тело, поэтому на стыках кусков нет полос и «чешуи».
+    ctx.save();
+    ctx.globalAlpha = am;
+    ctx.clip(clipPath);
+    if (mode === "neon") {
+        ctx.globalCompositeOperation = "lighter";
+        // Мягкие импульсы только по телу, не у самых концов
+        for (let j = 9; j < n - 7; j += 9) {
+            const p = samples[j];
+            if (!p || !(p.r > 0)) continue;
+            const pulse = Math.pow(0.5 + 0.5 * Math.sin(now * 0.006 - j * 0.5), 4);
+            if (pulse < 0.08) continue;
+            ctx.globalAlpha = am * pulse * 0.30;
+            ctx.fillStyle = "#d6fbff";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    } else if (mode === "fire") {
+        ctx.globalCompositeOperation = "lighter";
+        for (let j = 0; j < n; j += 7) {
+            const p = samples[j];
+            if (!p || !(p.r > 0)) continue;
+            const pulse = 0.5 + 0.5 * Math.sin(now * 0.006 - j * 0.36);
+            ctx.globalAlpha = am * (0.20 + pulse * 0.32);
+            ctx.fillStyle = pulse > 0.55 ? "#fff2a0" : "#ff9d1a";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * (0.18 + pulse * 0.28), 0, Math.PI * 2);
+            ctx.fill();
+        }
+    } else if (mode === "galaxy") {
+        ctx.globalCompositeOperation = "lighter";
+        for (let j = 1; j < n; j += 3) {
+            const p = samples[j];
+            if (!p || !(p.r > 0)) continue;
+            const nx = ribbon.nx[j], ny = ribbon.ny[j];
+            const off = Math.sin(j * 2.1 + now * 0.0015) * 0.62;
+            const tw = 0.35 + 0.65 * Math.abs(Math.sin(now * 0.004 + j * 1.7));
+            ctx.globalAlpha = am * tw * 0.9;
+            ctx.fillStyle = j % 3 === 0 ? "#ffffff" : (j % 3 === 1 ? "#8fe8ff" : "#ff9df5");
+            const rad = Math.max(0.65, p.r * (0.055 + 0.04 * ((j * 7) % 3) / 2));
+            ctx.beginPath();
+            ctx.arc(p.x + nx * p.r * off, p.y + ny * p.r * off, rad, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    } else if (mode === "legend") {
+        ctx.globalCompositeOperation = "lighter";
+        // Мягкая световая волна бежит по телу; без полупрозрачных полос и без мирового градиента
+        for (let j = 3; j < n - 3; j += 5) {
+            const p = samples[j];
+            if (!p || !(p.r > 0)) continue;
+            const wave = Math.pow(0.5 + 0.5 * Math.sin(now * 0.007 - j * 0.42), 5);
+            if (wave < 0.06) continue;
+            const gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 0.95);
+            gr.addColorStop(0, "rgba(255,255,255,0.9)");
+            gr.addColorStop(0.45, "rgba(255,236,170,0.45)");
+            gr.addColorStop(1, "rgba(255,255,255,0)");
+            ctx.globalAlpha = am * wave * 0.42;
+            ctx.fillStyle = gr;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 0.95, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    } else if (mode === "gold") {
+        ctx.globalCompositeOperation = "lighter";
+        for (let j = 0; j < n; j += 6) {
+            const p = samples[j];
+            if (!p || !(p.r > 0)) continue;
+            const tw = Math.pow(0.5 + 0.5 * Math.sin(now * 0.004 + j * 1.2), 4);
+            if (tw < 0.1) continue;
+            ctx.globalAlpha = am * tw * 0.7;
+            ctx.fillStyle = "#fff8d6";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y - p.r * 0.18, Math.max(0.7, p.r * 0.11), 0, Math.PI * 2);
+            ctx.fill();
+        }
+    } else if (mode === "emerald" || mode === "ocean" || mode === "sunset" || mode === "amethyst" || mode === "crystal") {
+        drawCommonSkinPattern(ctx, ribbon, samples, n, theme, am);
+    }
+    ctx.restore();
+
+    // Частицы вокруг тела (премиальные скины)
+    drawSkinParticles(ctx, samples, n, theme, now, am);
+}
+
+function boostSparkColor(style, color, k, now) {
+    const st = style | 0;
+    if (st === 14) return "hsl(" + ((now * 0.12 + k * 53) % 360).toFixed(0) + ", 100%, 66%)";
+    if (st === 15) return k % 3 === 0 ? "#ffffff" : (k % 3 === 1 ? "#aef3ff" : "#5fc8ff");
+    if (st === 16) return k % 3 === 0 ? "#ffffff" : (k % 3 === 1 ? "#d6b3ff" : "#8b5cff");
+    if (st === 13) return k % 3 === 0 ? "#fff7c2" : (k % 3 === 1 ? "#ffd54a" : "#ff9d1a");
+    if (st === 12) return k % 3 === 0 ? "#fff2a0" : (k % 3 === 1 ? "#ffb02e" : "#ff4a00");
+    return k % 3 === 0 ? "#ffffff" : color;
+}
+
+/** Аура буста под телом. style: 11 неон, 12 огонь, 13 золото, 14 радуга, 15 лёд, 16 гроза. */
+function drawBoostAura(ctx, ribbon, samples, n, boostM, color, a, style) {
+    if (!ribbon || !color) return;
+    const st = style | 0;
+    let fill = color;
+    if (st === 14 && n > 1) {
+        const h = samples[0], t = samples[n - 1];
+        const g = ctx.createLinearGradient(h.x, h.y, t.x, t.y);
+        g.addColorStop(0, "#ff5b5b");
+        g.addColorStop(0.2, "#ffb84d");
+        g.addColorStop(0.4, "#ffe84d");
+        g.addColorStop(0.6, "#5be36b");
+        g.addColorStop(0.8, "#4dd8ff");
+        g.addColorStop(1, "#b06bff");
+        fill = g;
+    }
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = fill;
+    ctx.shadowColor = st === 14 ? "#ff8fe0" : (st === 16 ? "#8b5cff" : color);
+    ctx.shadowBlur = st === 16 ? 38 : 34;
+    ctx.globalAlpha = a * boostM * (st === 14 ? 0.72 : 0.68);
+    ctx.fill(ribbon.path);
+    ctx.globalAlpha = a * boostM * (st === 16 ? 0.36 : 0.30);
+    ctx.fill(ribbon.path);
+    ctx.restore();
+}
+
+/** Шлейф и частицы буста. У каждого из 6 бустов своя форма частиц и шлейфа. */
+function drawFlameTongue(ctx, x, y, tx, ty, nx, ny, len, width, phase, alpha) {
+    if (len <= 1 || alpha <= 0.01) return;
+    const wig = Math.sin(phase) * width * 0.9;
+    const tipX = x + tx * len + nx * wig;
+    const tipY = y + ty * len + ny * wig;
+    const midX = x + tx * len * 0.5 + nx * wig * 0.35;
+    const midY = y + ty * len * 0.5 + ny * wig * 0.35;
+    const al = Math.max(0, Math.min(1, alpha)).toFixed(3);
+    const grad = ctx.createLinearGradient(x, y, tipX, tipY);
+    grad.addColorStop(0, "rgba(255,250,205," + al + ")");
+    grad.addColorStop(0.20, "rgba(255,205,60," + al + ")");
+    grad.addColorStop(0.52, "rgba(255,100,0," + (alpha * 0.92).toFixed(3) + ")");
+    grad.addColorStop(0.82, "rgba(220,35,0," + (alpha * 0.60).toFixed(3) + ")");
+    grad.addColorStop(1, "rgba(150,10,0,0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(x + nx * width, y + ny * width);
+    ctx.quadraticCurveTo(midX + nx * width * 0.95, midY + ny * width * 0.95, tipX, tipY);
+    ctx.quadraticCurveTo(midX - nx * width * 0.95, midY - ny * width * 0.95, x - nx * width, y - ny * width);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
+    if (!color || boostM <= 0 || n < 2) return;
+    const st = style | 0;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    const tail = samples[n - 1];
+    let tailTx = 0, tailTy = 0, tailNx = 0, tailNy = 0;
+    if (tail && tail.r > 0) {
+        const prev = samples[n - 2] || tail;
+        tailTx = tail.x - prev.x; tailTy = tail.y - prev.y;
+        const l = Math.hypot(tailTx, tailTy) || 1;
+        tailTx /= l; tailTy /= l;
+        tailNx = -tailTy; tailNy = tailTx;
+    }
+
+    // 1) Скоростные штрихи вдоль тела (кроме огня: у огня вместо них языки пламени)
+    if (st !== 12) {
+        const step = st === 16 ? 6 : 4;
+        for (let j = 1; j < n; j += step) {
+            const p = samples[j];
+            if (!p || !(p.r > 0)) continue;
+            const prev = samples[j - 1], next = samples[j + 1] || p;
+            let tx = next.x - prev.x, ty = next.y - prev.y;
+            const len = Math.hypot(tx, ty) || 1;
+            tx /= len; ty /= len;
+            const flick = 0.65 + 0.35 * Math.sin(j * 0.7 + now * 0.012);
+            const streak = p.r * (st === 16 ? 2.2 + 3.4 * boostM : 1.8 + 3.0 * boostM) * flick;
+            const c = st === 14 ? "hsl(" + ((now * 0.12 + j * 31) % 360).toFixed(0) + ", 100%, 66%)" : color;
+            ctx.globalAlpha = a * boostM * (st === 16 ? 0.44 : 0.34) * (j < n * 0.82 ? 1 : 0.55);
+            ctx.strokeStyle = c;
+            ctx.lineWidth = Math.max(1, p.r * (st === 16 ? 0.14 : 0.18));
+            ctx.beginPath();
+            if (st === 16) {
+                const sx = p.x + tx * p.r * 0.45, sy = p.y + ty * p.r * 0.45;
+                const ex = p.x + tx * (p.r + streak), ey = p.y + ty * (p.r + streak);
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(p.x + tx * (p.r + streak * 0.5) - ty * p.r * 0.34, p.y + ty * (p.r + streak * 0.5) + tx * p.r * 0.34);
+                ctx.lineTo(ex, ey);
+            } else {
+                ctx.moveTo(p.x + tx * p.r * 0.45, p.y + ty * p.r * 0.45);
+                ctx.lineTo(p.x + tx * (p.r + streak), p.y + ty * (p.r + streak));
+            }
+            ctx.stroke();
+        }
+    }
+
+    // 2) Огненный буст: языки пламени по бокам тела и большой хвост из огня
+    if (st === 12) {
+        for (let j = 5; j < n - 4; j += 5) {
+            const p = samples[j];
+            if (!p || !(p.r > 0)) continue;
+            const prev = samples[j - 1], next = samples[j + 1] || p;
+            let tx = next.x - prev.x, ty = next.y - prev.y;
+            const l = Math.hypot(tx, ty) || 1;
+            tx /= l; ty /= l;
+            const nx = -ty, ny = tx;
+            for (const side of [-1, 1]) {
+                const bx = p.x + nx * side * p.r * 0.72;
+                const by = p.y + ny * side * p.r * 0.72;
+                let dx = tx + nx * side * 0.42, dy = ty + ny * side * 0.42;
+                const dl = Math.hypot(dx, dy) || 1;
+                dx /= dl; dy /= dl;
+                const fx = -dy, fy = dx;
+                const phase = now * 0.012 + j * 0.55 + side * 1.3;
+                const wave = 0.72 + 0.5 * Math.sin(phase);
+                const len = p.r * (1.05 + 0.75 * boostM) * wave;
+                const width = p.r * 0.30;
+                drawFlameTongue(ctx, bx, by, dx, dy, fx, fy, len, width, phase * 0.8, a * boostM * 0.68);
+                drawFlameTongue(ctx, bx, by, dx, dy, fx, fy, len * 0.62, width * 0.52, phase * 1.15 + 1.4, a * boostM * 0.55);
+            }
+        }
+        if (tail && tail.r > 0) {
+            const tongues = 9;
+            for (let k = 0; k < tongues; k++) {
+                const phase = ((now * 0.004 + k * 0.163) % 1 + 1) % 1;
+                const off = (k - (tongues - 1) / 2) * tail.r * 0.19;
+                const bx = tail.x + tailNx * off, by = tail.y + tailNy * off;
+                let dx = tailTx + tailNx * (off / (tail.r || 1)) * 0.3;
+                let dy = tailTy + tailNy * (off / (tail.r || 1)) * 0.3;
+                const dl = Math.hypot(dx, dy) || 1;
+                dx /= dl; dy /= dl;
+                const fx = -dy, fy = dx;
+                const len = tail.r * (3.2 + 5.4 * boostM) * (0.62 + phase * 0.55) * (0.85 + 0.15 * Math.sin(k * 1.9 + now * 0.006));
+                const width = tail.r * (0.30 - 0.012 * Math.abs(k - 4));
+                const fl = now * 0.008 + k * 1.4;
+                drawFlameTongue(ctx, bx, by, dx, dy, fx, fy, len, width, fl, a * boostM * (1 - phase * 0.45));
+                drawFlameTongue(ctx, bx, by, dx, dy, fx, fy, len * 0.58, width * 0.5, fl * 1.2 + 1.1, a * boostM * 0.65 * (1 - phase * 0.4));
+            }
+        }
+    }
+
+    // 3) Шлейф из хвоста для остальных бустов
+    if (st !== 12 && tail && tail.r > 0) {
+        const plumes = st === 14 ? 6 : (st === 16 ? 4 : 5);
+        for (let k = 0; k < plumes; k++) {
+            const phase = ((now * 0.004 + k * 0.19) % 1);
+            const off = (k - (plumes - 1) / 2) * tail.r * 0.30;
+            const sx = tail.x + tailNx * off, sy = tail.y + tailNy * off;
+            const plume = tail.r * (2.4 + 3.8 * boostM) * (0.65 + 0.55 * phase);
+            const c = st === 14 ? "hsl(" + ((now * 0.12 + k * 60) % 360).toFixed(0) + ", 100%, 62%)"
+                : (st === 15 ? (k % 2 ? "#bff5ff" : "#7fdcff")
+                : (st === 16 ? (k % 2 ? "#ffffff" : "#a56bff") : color));
+            ctx.globalAlpha = a * boostM * 0.50 * (1 - phase * 0.72);
+            ctx.strokeStyle = c;
+            ctx.lineWidth = Math.max(1, tail.r * (st === 15 ? 0.16 : (0.28 - 0.04 * k)));
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.lineTo(sx + tailTx * plume, sy + tailTy * plume);
+            ctx.stroke();
+        }
+    }
+
+    // 4) Частицы/искры из хвоста
+    if (tail && tail.r > 0) {
+        const count = st === 12 ? 34 : (st === 14 ? 28 : (st === 15 ? 20 : (st === 13 ? 22 : 20)));
+        for (let k = 0; k < count; k++) {
+            const phase = ((now * 0.0032 + k * 0.137) % 1);
+            const off = Math.sin(k * 2.1 + now * 0.002) * tail.r * (st === 15 ? 0.9 : 0.75);
+            const dist = tail.r * 0.5 + phase * tail.r * ((st === 12 ? 6.4 : (st === 14 ? 5.8 : (st === 15 ? 5.2 : (st === 13 ? 5.5 : (st === 16 ? 5.4 : 5.2))))) + 4.6 * boostM);
+            const px = tail.x + tailNx * off + tailTx * dist;
+            const py = tail.y + tailNy * off + tailTy * dist;
+            const pc = boostSparkColor(st, color, k, now);
+            ctx.globalAlpha = a * boostM * Math.pow(1 - phase, st === 15 ? 1.2 : 1.5);
+            ctx.fillStyle = pc;
+            if (st === 12) {
+                // Угольки и капли огня: яркие, с тёплым ореолом
+                const size = Math.max(1.0, tail.r * (0.06 + 0.16 * (1 - phase)));
+                ctx.shadowColor = "#ff6a1f";
+                ctx.shadowBlur = 9;
+                ctx.beginPath();
+                ctx.arc(px, py, size, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (st === 15) {
+                const size = Math.max(1.2, tail.r * (0.10 + 0.14 * (1 - phase)));
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.rotate(k * 1.7 + now * 0.002);
+                ctx.beginPath();
+                ctx.moveTo(0, -size * 1.9);
+                ctx.lineTo(size * 0.65, 0);
+                ctx.lineTo(0, size * 1.9);
+                ctx.lineTo(-size * 0.65, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            } else if (st === 13) {
+                const size = Math.max(1.2, tail.r * (0.055 + 0.11 * (1 - phase)));
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.rotate(k + now * 0.002);
+                ctx.beginPath();
+                for (let q = 0; q < 8; q++) {
+                    const an = q * Math.PI / 4;
+                    const rr = q % 2 ? size * 0.42 : size * 1.9;
+                    if (q === 0) ctx.moveTo(Math.cos(an) * rr, Math.sin(an) * rr);
+                    else ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            } else {
+                const size = Math.max(0.9, tail.r * (0.05 + 0.14 * (1 - phase)));
+                ctx.beginPath();
+                ctx.arc(px, py, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        ctx.shadowBlur = 0;
+    }
+
+    // 5) Молнии грозового буста: по телу и из хвоста
+    if (st === 16) {
+        for (let j = 8; j < n - 5; j += 12) {
+            const p = samples[j];
+            if (!p || !(p.r > 0)) continue;
+            const prev = samples[j - 1], next = samples[j + 1] || p;
+            let tx = next.x - prev.x, ty = next.y - prev.y;
+            const l = Math.hypot(tx, ty) || 1;
+            tx /= l; ty /= l;
+            const nx = -ty, ny = tx;
+            const side = (j / 12) % 2 ? 1 : -1;
+            const phase = ((now * 0.006 + j * 0.13) % 1);
+            const len = p.r * (1.7 + 1.3 * boostM) * (0.65 + 0.5 * phase);
+            const sx = p.x + nx * side * p.r * 0.65, sy = p.y + ny * side * p.r * 0.65;
+            ctx.globalAlpha = a * boostM * (0.45 + 0.45 * Math.sin(now * 0.02 + j));
+            ctx.strokeStyle = "#e8d9ff";
+            ctx.shadowColor = "#8b5cff";
+            ctx.shadowBlur = 9;
+            ctx.lineWidth = Math.max(1, p.r * 0.07);
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.lineTo(sx + tx * len * 0.4 + nx * side * p.r * 0.35, sy + ty * len * 0.4 + ny * side * p.r * 0.35);
+            ctx.lineTo(sx + tx * len * 0.7 - nx * side * p.r * 0.12, sy + ty * len * 0.7 - ny * side * p.r * 0.12);
+            ctx.lineTo(sx + tx * len + nx * side * p.r * 0.25, sy + ty * len + ny * side * p.r * 0.25);
+            ctx.stroke();
+        }
+        if (tail && tail.r > 0) {
+            for (let k = 0; k < 4; k++) {
+                const phase = ((now * 0.006 + k * 0.27) % 1);
+                const baseOff = (k - 1.5) * tail.r * 0.55;
+                const sx = tail.x + tailNx * baseOff, sy = tail.y + tailNy * baseOff;
+                const total = tail.r * (3.2 + 3.8 * boostM) * (0.6 + phase * 0.8);
+                ctx.globalAlpha = a * boostM * (1 - phase) * 0.9;
+                ctx.strokeStyle = k % 2 ? "#ffffff" : "#c7a6ff";
+                ctx.shadowColor = "#8b5cff";
+                ctx.shadowBlur = 12;
+                ctx.lineWidth = Math.max(1, tail.r * 0.10);
+                ctx.beginPath();
+                ctx.moveTo(sx, sy);
+                for (let q = 1; q <= 4; q++) {
+                    const f = q / 4;
+                    const side = (q % 2 ? 1 : -1) * (q === 4 ? 0 : tail.r * 0.28);
+                    ctx.lineTo(sx + tailTx * total * f + tailNx * side, sy + tailTy * total * f + tailNy * side);
+                }
+                ctx.stroke();
+            }
+        }
+        ctx.shadowBlur = 0;
+    }
+    ctx.restore();
+}
+
+window.__slitherSkinRender = {
+    buildSnakeRibbon,
+    drawDonorSnakeBody,
+    drawBoostAura,
+    drawBoostTrail,
+    SPEED_BOOST_COLORS,
+    DEATH_TRAIL_THEMES
+};
 try {
     const savedSkin = JSON.parse(localStorage.getItem("slitherCustom") || "null");
     if (Array.isArray(savedSkin) && savedSkin.length) window.__slitherCustom = savedSkin;
@@ -6264,6 +7387,7 @@ class Cell {
         this._segmentZ = id;
         this.isFood = false;
         this.isDeathFood = false;
+        this.deathTheme = 0;
         this._foodSimple = true;
         this.boostEnergy = 0;
         this.boostEnergyTarget = 0;
@@ -6310,7 +7434,8 @@ class Cell {
         this._updateFoodLod(true);
     }
 
-    setAsDeathFood() {
+    setAsDeathFood(theme) {
+        if (theme != null) this.deathTheme = theme | 0;
         this.isFood = true;
         this.isDeathFood = true;
         this.playerId = 0;
@@ -6644,7 +7769,8 @@ class Cell {
         if (alpha < 1) ctx.globalAlpha = alpha;
 
         if (this.isFood) {
-            const colorKey = this._colorNum >>> 0;
+            const deathTheme = (this.isDeathFood && this.deathTheme) ? DEATH_TRAIL_THEMES[this.deathTheme | 0] : null;
+            const colorKey = deathTheme ? deathTrailColor(this.deathTheme, this.id) : (this._colorNum >>> 0);
             if (this._lookKey !== colorKey) {
                 this._lookKey = colorKey;
                 this._look = SlitherLook.nearest(colorKey);
@@ -6665,17 +7791,35 @@ class Cell {
                 gx += Math.sin(t * 0.18 + phase * 2.1) * r * 0.28;
                 gy += Math.cos(t * 0.14 + phase * 0.7) * r * 0.28;
                 glowPulse = 0.5 + 0.5 * Math.sin(t * 0.72 + phase * 3);
+            } else if (deathTheme) {
+                const t = performance.now() * 0.0012;
+                const phase = (this.id % 997) * 0.01;
+                glowPulse = 0.78 + 0.22 * Math.sin(t * 1.1 + phase);
+                gx += Math.sin(t * 0.35 + phase) * r * 0.14;
+                gy += Math.cos(t * 0.29 + phase * 1.3) * r * 0.14;
             }
             const coreR = r * scale;
             ctx.imageSmoothingEnabled = true;
             ctx.globalAlpha = alpha * 0.35;
             SlitherLook.blit(ctx, SlitherLook.shadow, x + coreR * 0.15, y + coreR * 0.28, coreR * 1.35);
+            if (deathTheme) {
+                // Тематическое облако следа: видно всем игрокам
+                const t = performance.now() * 0.0012;
+                const phase = (this.id % 997) * 0.01;
+                ctx.globalCompositeOperation = "lighter";
+                ctx.globalAlpha = alpha * (0.24 + 0.10 * Math.sin(t * 1.4 + phase));
+                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * 30);
+                ctx.globalAlpha = alpha * (0.38 + 0.12 * Math.sin(t * 1.1 + phase));
+                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * 18);
+                ctx.globalCompositeOperation = "source-over";
+            }
             const glowA = Math.max(0.4, Math.min(0.85, 1.2 - coreR * 0.03));
             ctx.globalAlpha = alpha * glowA * (0.05 + 0.95 * glowPulse);
             SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * (coreR < 10 ? 24 : 18));
             ctx.globalAlpha = alpha;
             ctx.imageSmoothingEnabled = true;
             SlitherLook.blit(ctx, this._look.edge, x, y, coreR);
+            if (deathTheme) drawDeathTrailParticles(ctx, x, y, coreR, deathTheme, alpha, this.id);
             ctx.restore();
             return;
         }
@@ -7593,6 +8737,37 @@ class Application {
             }
             const samples = pool;
             const n = count;
+            const cosEntryEarly = window.__slitherCosmetics && window.__slitherCosmetics.get(head.playerId);
+            const ownEffectsEarly = (ownerId && head.playerId === ownerId && window.__slitherOwnEffects) ? window.__slitherOwnEffects : null;
+            let donorSkin = (cosEntryEarly && cosEntryEarly.skin) ? (cosEntryEarly.skin | 0) : (head.donorSkin | 0);
+            if (!donorSkin && ownEffectsEarly && ownEffectsEarly.skin) donorSkin = ownEffectsEarly.skin | 0;
+            // Плавный кончик хвоста только для донатных скинов (лента).
+            // Обычные змейки рисуются кружками и должны использовать точные точки, иначе хвост отрывается.
+            if (n > 1 && donorSkin) {
+                const tailP = samples[n - 1];
+                const nowMs = now;
+                let st = head._ribbonTail;
+                if (!st) {
+                    st = head._ribbonTail = { x: tailP.x, y: tailP.y, r: tailP.r, t: nowMs };
+                } else {
+                    const dt = Math.min(0.06, Math.max(0, (nowMs - (st.t || nowMs)) / 1000));
+                    st.t = nowMs;
+                    if (dt > 0) {
+                        if (Math.hypot(tailP.x - st.x, tailP.y - st.y) > 240) {
+                            st.x = tailP.x; st.y = tailP.y; st.r = tailP.r;
+                        } else {
+                            const kp = 1 - Math.exp(-dt / 0.075);
+                            const kr = 1 - Math.exp(-dt / 0.14);
+                            st.x += (tailP.x - st.x) * kp;
+                            st.y += (tailP.y - st.y) * kp;
+                            st.r += (tailP.r - st.r) * kr;
+                        }
+                    }
+                }
+                tailP.x = st.x;
+                tailP.y = st.y;
+                tailP.r = Math.max(0.5, st.r);
+            }
             let angs = this._snakeAng;
             if (!angs || angs.length < n) this._snakeAng = angs = new Float64Array(Math.max(512, n * 2));
             angs[0] = 0;
@@ -7605,10 +8780,8 @@ class Application {
             if (n > 1) angs[0] = angs[1];
 
             let cv = head.cv | 0;
-            const cosEntry = window.__slitherCosmetics && window.__slitherCosmetics.get(head.playerId);
-            const ownEffects = (ownerId && head.playerId === ownerId && window.__slitherOwnEffects) ? window.__slitherOwnEffects : null;
-            let donorSkin = (cosEntry && cosEntry.skin) ? (cosEntry.skin | 0) : (head.donorSkin | 0);
-            if (!donorSkin && ownEffects && ownEffects.skin) donorSkin = ownEffects.skin | 0;
+            const cosEntry = cosEntryEarly;
+            const ownEffects = ownEffectsEarly;
             const speedStyle = cosEntry ? (cosEntry.speed | 0) : (ownEffects ? (ownEffects.speed | 0) : 0);
             let rbcs = null;
             let cusk = false;
@@ -7640,7 +8813,9 @@ class Application {
                 om = boostM * 0.37;
                 mr = Math.sqrt(boostM);
             }
-            const bodyMul = 1 - boostM;
+            const ownSnakeForFx = !!(ownerId && head.playerId === ownerId);
+            const boostFxVisible = window.__slitherBoostFx !== false;
+            const bodyMul = 1 - boostM * ((!ownSnakeForFx || boostFxVisible) ? 0.45 : 0);
             const alive = Math.max(0, Math.min(1, head.alpha));
             const a = alive * alive;
 
@@ -7671,75 +8846,10 @@ class Application {
                 let d2 = (Math.abs(p.x - prev.x) + Math.abs(p.y - prev.y)) / 6;
                 return d2 > 1 ? 1 : d2;
             };
-            if (donorSkin) {
-                const donorColor = DONOR_SKIN_COLORS[donorSkin] || "#ffd54a";
-                const animated = donorSkin >= 6;
-                ctx.save();
-                ctx.globalCompositeOperation = "lighter";
-                for (let j = n - 1; j >= 0; j--) {
-                    const p = samples[j];
-                    if (!p || !(p.r > 0)) continue;
-                    const pulse = animated ? (0.72 + 0.38 * Math.sin(now * 0.006 + j * 0.32)) : 1;
-                    ctx.globalAlpha = (animated ? 0.27 : 0.16) * a * gap(j) * pulse;
-                    ctx.fillStyle = donorColor;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r * (animated ? (1.34 + 0.14 * Math.sin(now * 0.005 + j * 0.7)) : 1.25), 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                if (animated) {
-                    ctx.fillStyle = donorColor;
-                    for (let j = 2; j < n; j += 6) {
-                        const p = samples[j];
-                        if (!p || !(p.r > 0)) continue;
-                        const ox = Math.cos(now * 0.005 + j * 1.7) * p.r * 0.95;
-                        const oy = Math.sin(now * 0.004 + j * 1.1) * p.r * 0.95;
-                        ctx.globalAlpha = 0.75 * a;
-                        ctx.beginPath();
-                        ctx.arc(p.x + ox, p.y + oy, Math.max(1.4, p.r * 0.11), 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                }
-                ctx.restore();
-            }
-            if (boostM > 0) {
-                const speedColor = ({
-                    11: "#33f2ff",
-                    12: "#ff6a1f",
-                    13: "#ffc500",
-                    14: "#d86bff"
-                })[speedStyle];
-                if (speedColor) {
-                    ctx.save();
-                    ctx.globalCompositeOperation = "lighter";
-                    for (let j = n - 1; j >= 0; j--) {
-                        const p = samples[j];
-                        if (!p || !(p.r > 0)) continue;
-                        ctx.globalAlpha = gap(j) * a * boostM * 0.3;
-                        ctx.fillStyle = speedColor;
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.r * (1.35 + boostM * 0.45), 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                    ctx.restore();
-                }
-                ctx.save();
-                ctx.globalCompositeOperation = "lighter";
-                for (let j = n - 1; j >= 0; j--) {
-                    const p = samples[j];
-                    if (!p || !(p.r > 0)) continue;
-                    const half = 1.5 * p.r * (1 + (62 / 32 - 1) * mr);
-                    ctx.globalAlpha = gap(j) * a * mr * 0.38 * (0.6 + 0.4 * Math.cos(j / 4 - 1.15 * (head._sfr || 0)));
-                    if (donorSkin) {
-                        ctx.fillStyle = DONOR_SKIN_COLORS[donorSkin] || "#ffd54a";
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, half, 0, Math.PI * 2);
-                        ctx.fill();
-                    } else {
-                        ctx.drawImage(colorAt(j).kfmc, p.x - half, p.y - half, half * 2, half * 2);
-                    }
-                }
-                ctx.restore();
-            }
+            const ownBoostDisabled = ownSnakeForFx && !boostFxVisible;
+            const boostColor = (!ownBoostDisabled && boostM > 0 && speedStyle) ? (SPEED_BOOST_COLORS[speedStyle] || "#33f2ff") : null;
+            const ribbon = (donorSkin || boostColor) ? buildSnakeRibbon(samples, n) : null;
+            if (boostColor && ribbon) drawBoostAura(ctx, ribbon, samples, n, boostM, boostColor, a, speedStyle);
 
             const am = a * bodyMul;
             for (let j = n - 1; j >= 0; j--) {
@@ -7756,24 +8866,8 @@ class Application {
             const camS = (this.camera.s || 1) * dpr;
             const originX = cssW * 0.5 * dpr - this.camera.x * camS;
             const originY = cssH * 0.5 * dpr - this.camera.y * camS;
-            if (donorSkin) {
-                for (let j = n - 1; j >= 0; j--) {
-                    const p = samples[j];
-                    if (!p || !(p.r > 0)) continue;
-                    const half = p.r;
-                    ctx.globalAlpha = am * (p.alpha == null ? 1 : p.alpha);
-                    ctx.fillStyle = donorSkinBodyColor(donorSkin, j, n, now);
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, half, 0, Math.PI * 2);
-                    ctx.fill();
-                    if (half > 4) {
-                        ctx.globalAlpha = am * 0.18;
-                        ctx.fillStyle = "#ffffff";
-                        ctx.beginPath();
-                        ctx.arc(p.x - half * 0.25, p.y - half * 0.25, half * 0.34, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                }
+            if (donorSkin && ribbon) {
+                drawDonorSnakeBody(ctx, ribbon, samples, n, donorSkin, now, am, hasHead);
             } else {
                 for (let j = n - 1; j >= 0; j--) {
                     const p = samples[j];
@@ -7793,26 +8887,7 @@ class Application {
                 }
             }
             this._applyCameraTransform(ctx);
-
-            if (boostM > 0) {
-                ctx.save();
-                ctx.globalCompositeOperation = "lighter";
-                for (let j = n - 1; j >= 0; j--) {
-                    const p = samples[j];
-                    if (!p || !(p.r > 0)) continue;
-                    const half = p.r * 2;
-                    ctx.globalAlpha = gap(j) * a * om * (0.5 + 0.5 * Math.cos(j / 4 - (head._sfr || 0)));
-                    if (donorSkin) {
-                        ctx.fillStyle = DONOR_SKIN_COLORS[donorSkin] || "#ffd54a";
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, half, 0, Math.PI * 2);
-                        ctx.fill();
-                    } else {
-                        ctx.drawImage(colorAt(j).kfmc, p.x - half, p.y - half, half * 2, half * 2);
-                    }
-                }
-                ctx.restore();
-            }
+            if (boostColor) drawBoostTrail(ctx, samples, n, boostM, boostColor, a, now, speedStyle);
 
             if (!hasHead) {
                 ctx.globalAlpha = 1;
@@ -8450,14 +9525,14 @@ class Network {
         this.core.ui.setPanelState(true);
     }
 
-    addCell(id, x, y, r, name, color, playerId = 0, cellType = 0) {
+    addCell(id, x, y, r, name, color, playerId = 0, cellType = 0, deathTheme = 0) {
         let cellsByID = this.core.app.cellsByID
         let cells = this.core.app.cells
 
         const cell = new Cell(this.core, id, x, y, r, name, color);
         if (playerId) cell.setPlayerId(playerId);
         if (cellType === 1) cell.setAsFood();
-        else if (cellType === 3) cell.setAsDeathFood();
+        else if (cellType === 3) cell.setAsDeathFood(deathTheme);
         if (this.core.app.isSpectating) {
             cell.setLabelAlpha(0.5);
         }
@@ -8884,6 +9959,7 @@ class Network {
                 const name = reader.utf8();
 
                 const donorSkin = type === 0 && skinMark >= 241 && skinMark <= 250 ? skinMark - 240 : 0;
+                const deathTheme = type === 3 && skinMark >= 200 && skinMark <= 240 ? skinMark - 200 : 0;
                 const cv = type === 0 && skinMark >= 1 && skinMark <= 66 ? skinMark - 1 : -1;
                 let skinPattern = null;
                 if (skinMark === 254 && reader.canRead) {
@@ -8908,7 +9984,7 @@ class Network {
                     if (cell.destroyed || cell._fadingOut) {
                         try { cell._finishDestroy?.(); } catch (_) {}
                         cellsByID.delete(id);
-                        this.addCell(id, posX, posY, size, name, color, playerId, type);
+                        this.addCell(id, posX, posY, size, name, color, playerId, type, deathTheme);
                         const fresh = cellsByID.get(id);
                         if (fresh) {
                             fresh.cv = cv;
@@ -8934,7 +10010,7 @@ class Network {
                             cell.syncLabelVisibility();
                         }
                     }
-                    if (type === 3 && !cell.isDeathFood) cell.setAsDeathFood();
+                    if (type === 3) { if (!cell.isDeathFood) cell.setAsDeathFood(deathTheme); else if (deathTheme) cell.deathTheme = deathTheme; }
                     else if (type === 1 && !cell.isFood) cell.setAsFood();
 
                     const instant = isOwned && (
@@ -8959,7 +10035,7 @@ class Network {
                         app.refreshHeadCellId();
                     }
                 } else {
-                    this.addCell(id, posX, posY, size, name, color, playerId, type);
+                    this.addCell(id, posX, posY, size, name, color, playerId, type, deathTheme);
                     const cell = cellsByID.get(id);
                     if (!cell) continue;
 
@@ -8975,7 +10051,7 @@ class Network {
                     cell.color = color;
                     cell.name = name;
                     if (type === 1) cell.setAsFood();
-                    else if (type === 3) cell.setAsDeathFood();
+                    else if (type === 3) cell.setAsDeathFood(deathTheme);
                     if (isOwned) {
                         app.exitSpectateMode();
                         if (!app.ownedCells.includes(id)) {
@@ -10166,49 +11242,76 @@ class UserInterface {
             ctx.clearRect(0, 0, w, h);
             const seq = this._skinSequence();
             const custom = !!(window.__skinBuild && window.__skinBuild.length);
-            const n = 28;
+            const ownFx = window.__slitherOwnEffects || null;
+            const donorSkin = Number(ownFx && ownFx.skin) || 0;
+            const useDonor = donorSkin > 0 && typeof DONOR_SKIN_THEMES !== "undefined" && !!DONOR_SKIN_THEMES[donorSkin];
+            const n = useDonor ? 36 : 28;
             const r = 18;
             const amp = 26;
             const yPad = r + 16;
             phase += 0.032;
-            const pts = [];
             const inset = w * 0.12;
+            const pts = [];
             for (let i = 0; i < n; i++) {
                 const t = i / (n - 1);
-                let y = h * 0.5 + Math.sin(t * Math.PI * 1.5 + phase) * amp;
-                if (y < yPad) y = yPad;
-                if (y > h - yPad) y = h - yPad;
-                pts.push({
-                    x: inset + t * (w - inset * 2),
-                    y
-                });
-            }
-            const step = r * (7 / 14.5);
-            for (let i = 0; i < n; i++) {
-                const p = pts[i];
-                const prev = pts[Math.max(0, i - 1)];
-                const next = pts[Math.min(n - 1, i + 1)];
-                const ang = Math.atan2(next.y - prev.y, next.x - prev.x);
-                const fromHead = n - 1 - i;
-                const phaseJ = Math.round(fromHead * step / r * (14.5 / 7));
-                const id = seq[((phaseJ % seq.length) + seq.length) % seq.length] % gfx.colors.length;
-                const col = gfx.colors[id] || gfx.colors[0];
-                let frame = col.kmcs[0];
-                if (!custom && col.kl > 1) {
-                    const kl = col.kl;
-                    const kl2 = kl * 2;
-                    let k = col.klp ? (phaseJ % kl2) : (phaseJ % kl);
-                    if (col.klp && k >= kl) k = kl2 - (k + 1);
-                    frame = col.kmcs[k];
+                if (useDonor) {
+                    // Голова справа (samples[0]), хвост слева — как в игровом рендере.
+                    const u = 1 - t;
+                    let y = h * 0.5 + Math.sin(u * Math.PI * 1.5 + phase) * amp;
+                    if (y < yPad) y = yPad;
+                    if (y > h - yPad) y = h - yPad;
+                    pts.push({ x: inset + u * (w - inset * 2), y, r: r * (1 - t * 0.16) });
+                } else {
+                    let y = h * 0.5 + Math.sin(t * Math.PI * 1.5 + phase) * amp;
+                    if (y < yPad) y = yPad;
+                    if (y > h - yPad) y = h - yPad;
+                    pts.push({ x: inset + t * (w - inset * 2), y });
                 }
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate(ang);
-                ctx.drawImage(frame, -r, -r, r * 2, r * 2);
-                ctx.restore();
             }
-            const head = pts[n - 1];
-            const neck = pts[n - 2];
+            let head, neck;
+            if (useDonor) {
+                const samples = pts.map((p, i) => ({ x: p.x, y: p.y, r: p.r, alpha: 1, seg: i }));
+                const ribbon = buildSnakeRibbon(samples, n);
+                if (ribbon) {
+                    // Мягкая тень под змейкой
+                    ctx.save();
+                    ctx.translate(0, 7);
+                    ctx.globalAlpha = 0.30;
+                    ctx.fillStyle = "#000";
+                    ctx.fill(ribbon.path);
+                    ctx.restore();
+                    drawDonorSnakeBody(ctx, ribbon, samples, n, donorSkin, performance.now(), 1, true);
+                }
+                head = pts[0];
+                neck = pts[1];
+            } else {
+                const step = r * (7 / 14.5);
+                for (let i = 0; i < n; i++) {
+                    const p = pts[i];
+                    const prev = pts[Math.max(0, i - 1)];
+                    const next = pts[Math.min(n - 1, i + 1)];
+                    const ang = Math.atan2(next.y - prev.y, next.x - prev.x);
+                    const fromHead = n - 1 - i;
+                    const phaseJ = Math.round(fromHead * step / r * (14.5 / 7));
+                    const id = seq[((phaseJ % seq.length) + seq.length) % seq.length] % gfx.colors.length;
+                    const col = gfx.colors[id] || gfx.colors[0];
+                    let frame = col.kmcs[0];
+                    if (!custom && col.kl > 1) {
+                        const kl = col.kl;
+                        const kl2 = kl * 2;
+                        let k = col.klp ? (phaseJ % kl2) : (phaseJ % kl);
+                        if (col.klp && k >= kl) k = kl2 - (k + 1);
+                        frame = col.kmcs[k];
+                    }
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(ang);
+                    ctx.drawImage(frame, -r, -r, r * 2, r * 2);
+                    ctx.restore();
+                }
+                head = pts[n - 1];
+                neck = pts[n - 2];
+            }
             const fang = Math.atan2(head.y - neck.y, head.x - neck.x);
             const esc = r / 14.5;
             const eye = esc * 0.81;
@@ -11314,16 +12417,37 @@ window.CORE = core;
 <div id="donate-modal" class="donate-modal" hidden>
   <div class="donate-backdrop" data-donate-close></div>
   <div class="donate-window" role="dialog" aria-modal="true" aria-labelledby="donate-title">
-    <button type="button" class="donate-close" data-donate-close aria-label="Закрыть">×</button>
+    <button type="button" class="donate-close" data-donate-close aria-label="Закрыть магазин">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <div class="donate-head">
-      <div>
-        <h2 id="donate-title">Магазин</h2>
+      <div class="donate-brand">
+        <div class="donate-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.4 11h-11.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        </div>
+        <div class="donate-brand-text">
+          <h2 id="donate-title">Магазин</h2>
+          <span class="donate-brand-sub">SLITHER.SU</span>
+        </div>
       </div>
-      <div class="donate-wallet" id="donate-wallet" hidden>
+    </div>
+
+    <div class="donate-wallet" id="donate-wallet" hidden>
+      <div class="donate-profile">
+        <div class="donate-avatar" id="donate-avatar">?</div>
+        <div class="donate-profile-info">
+          <span class="donate-profile-label">Аккаунт</span>
+          <span class="donate-profile-name" id="donate-login-label"></span>
+        </div>
+        <button type="button" class="donate-logout" id="donate-switch" title="Выйти из аккаунта" aria-label="Выйти из аккаунта">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/></svg>
+        </button>
+      </div>
+      <div class="donate-balance">
         <svg class="coin-ico donate-wallet-coin" aria-hidden="true"><use href="#coin-svg"></use></svg>
         <div class="donate-wallet-info">
-          <div class="donate-wallet-value"><span id="donate-gold">0</span><small>золота</small></div>
-          <div class="donate-login" id="donate-login-label"></div>
+          <div class="donate-wallet-value"><span id="donate-gold">0</span></div>
+          <div class="donate-wallet-unit">золота</div>
         </div>
       </div>
     </div>
@@ -11346,10 +12470,9 @@ window.CORE = core;
         <button type="button" class="donate-tab is-active" data-donate-tab="gold">Золото</button>
         <button type="button" class="donate-tab" data-donate-tab="skin">Скины</button>
         <button type="button" class="donate-tab" data-donate-tab="speed">Скорость</button>
-        <button type="button" class="donate-tab" data-donate-tab="death">После смерти</button>
+        <button type="button" class="donate-tab" data-donate-tab="death">След смерти</button>
         <button type="button" class="donate-tab" data-donate-tab="noads">Без рекламы</button>
         <button type="button" class="donate-tab" data-donate-tab="revive">Возрождение</button>
-        <button type="button" class="donate-account-btn" id="donate-switch">Сменить аккаунт</button>
       </div>
 
       <div id="donate-tab-gold" class="donate-pane">
@@ -11409,6 +12532,7 @@ window.CORE = core;
   const goldEl = $("donate-gold");
   const walletEl = $("donate-wallet");
   const loginLabel = $("donate-login-label");
+  const avatarEl = $("donate-avatar");
   const authForm = $("donate-auth-form");
   const loginInput = $("donate-login");
   const passwordInput = $("donate-password");
@@ -11424,12 +12548,20 @@ window.CORE = core;
   const itemsDesc = $("donate-items-desc");
   const quickWrap = $("donate-quick");
 
+  const HIDDEN_FROM_SALE = { skin: [4, 5, 6, 8, 9], speed: [] };
+  const skinFx = window.__slitherSkinRender || null;
+  try {
+    window.__slitherBoostFx = localStorage.getItem("slitherBoostFx") !== "0";
+  } catch (_) {
+    window.__slitherBoostFx = true;
+  }
+
   const ITEM_META = {
     skin: { title: "Скины", desc: "Видны всем игрокам на сервере." },
     speed: { title: "Скорость", desc: "Эффект при ускорении." },
-    death: { title: "После смерти", desc: "Эффект при смерти змейки." },
+    death: { title: "След смерти", desc: "Тематический след остаётся на месте гибели и виден всем игрокам." },
     noads: { title: "Без рекламы", desc: "Отключает всю рекламу и модуль Яндекса." },
-    revive: { title: "Возрождение", desc: "Уровни бонусной массы. Следующая смерть автоматически возродит змейку." }
+    revive: { title: "Возрождение", desc: "Постоянные уровни бонусной массы. При каждой смерти змейка автоматически возрождается." }
   };
 
   const state = {
@@ -11581,7 +12713,7 @@ window.CORE = core;
     const isGold = state.shopTab === "gold";
     if (goldPane) goldPane.hidden = !isGold;
     if (itemsPane) itemsPane.hidden = isGold;
-    if (!isGold) renderItems();
+    if (!isGold) { renderItems(); startLivePreviews(); }
   }
 
   function updateGoldPreview() {
@@ -11602,31 +12734,63 @@ window.CORE = core;
     if (itemsTitle) itemsTitle.textContent = meta.title;
     if (itemsDesc) itemsDesc.textContent = meta.desc;
     if (type === "revive") {
-      const count = Math.max(0, Math.min(10, state.account.reviveCount | 0));
-      const maxed = count >= 10;
+      const count = Math.max(0, Math.min(50, state.account.reviveCount | 0));
+      const maxed = count >= 50;
       const nextCost = maxed ? 0 : 30 * (count + 1);
+      const nextMass = maxed ? 0 : (count + 1) * 10;
       let steps = "";
-      for (let i = 1; i <= 10; i++) {
-        const cls = i <= count ? " is-filled" : (i === count + 1 && !maxed ? " is-next" : "");
-        steps += '<div class="revive-step' + cls + '" title="+' + (i * 10) + ' массы · ' + (i * 30) + ' золота"><b>+' + (i * 10) + '</b><span>' + (i * 30) + '</span></div>';
+      for (let milestone = 1; milestone <= 10; milestone++) {
+        const firstLevel = (milestone - 1) * 5 + 1;
+        const lastLevel = milestone * 5;
+        const full = count >= lastLevel;
+        const next = !maxed && count >= firstLevel - 1 && count < lastLevel;
+        let segs = "";
+        for (let k = 1; k <= 5; k++) {
+          const level = (milestone - 1) * 5 + k;
+          const segClass = level <= count ? " is-filled" : (level === count + 1 && !maxed ? " is-next" : "");
+          segs += '<i class="' + segClass.trim() + '"></i>';
+        }
+        const cls = full ? " is-filled" : (next ? " is-next" : "");
+        steps += '<div class="revive-step' + cls + '" title="Уровни ' + firstLevel + '–' + lastLevel + ': +' + (firstLevel * 10) + '…+' + (lastLevel * 10) + ' массы">' +
+          '<b class="revive-step-mass">+' + (milestone * 50) + '</b>' +
+          '<span class="revive-step-segs">' + segs + '</span>' +
+        '</div>';
       }
       const btn = maxed
-        ? '<button type="button" class="donate-item-btn is-equipped" disabled>Максимум +100 массы</button>'
-        : '<button type="button" class="donate-item-btn is-buy" data-revive-buy="1">Купить уровень — ' + nextCost + ' золота</button>';
+        ? '<button type="button" class="donate-item-btn is-buy is-maxed" disabled>Максимум +500 массы</button>'
+        : '<button type="button" class="donate-item-btn is-buy" data-revive-buy="1">' +
+            '<span class="revive-buy-label">Купить уровень +' + nextMass + ' массы<small>Бонус всего +' + (nextMass) + ' массы</small></span>' +
+            '<span class="revive-buy-cost">' + COIN + nextCost + '</span>' +
+          '</button>';
       itemsGrid.innerHTML = '<div class="revive-panel">' +
+        '<div class="revive-summary">' +
+          '<div class="revive-summary-col"><span class="revive-summary-label">Куплено уровней</span><span class="revive-summary-value">' + count + ' <em>/ 50</em></span></div>' +
+          '<div class="revive-summary-col is-right"><span class="revive-summary-label">Бонус к возрождению</span><span class="revive-summary-next' + (maxed ? " is-maxed" : "") + '">+' + (count * 10) + ' массы</span></div>' +
+        '</div>' +
+        '<div class="revive-progress"><i style="width:' + (count * 2) + '%"></i></div>' +
         '<div class="revive-track">' + steps + '</div>' +
-        '<div class="revive-info">Куплено уровней: <b>' + count + ' / 10</b>' + (maxed ? '' : ' · следующий: <b>+' + ((count + 1) * 10) + ' массы</b>') + '</div>' +
-        '<div class="revive-buy-row">' + COIN + btn + '</div>' +
-        '<div class="donate-note">Уровни покупаются заранее. При смерти один уровень тратится, и змейка автоматически возрождается с бонусной массой.</div>' +
+        '<div class="revive-buy-row">' + btn + '</div>' +
+        '<div class="revive-note">1 деление = +10 массы. Уровни закрепляются за аккаунтом навсегда и не тратятся. При каждой смерти змейка автоматически возрождается с накопленной бонусной массой до +500.</div>' +
       '</div>';
       return;
     }
     const all = Array.isArray(state.account.items) ? state.account.items : [];
-    const list = all.filter((item) => item && item.type === type);
     const owned = (state.account.owned && state.account.owned[type]) || [];
+    const hiddenIds = HIDDEN_FROM_SALE[type] || [];
+    const list = all.filter((item) => item && item.type === type && (
+      (!item.hidden && !hiddenIds.includes(item.id | 0)) || owned.includes(item.id | 0)
+    ));
     const equipped = (state.account.equipped && state.account.equipped[type]) | 0;
     const adActive = !!(state.account.adFree || state.account.adFreeForever || ((state.account.adFreeUntil | 0) > Date.now()));
-    itemsGrid.innerHTML = list.map((item) => {
+    const keepListScroll = renderItems._tab === type ? itemsGrid.scrollTop : 0;
+    const boostFxOn = window.__slitherBoostFx !== false;
+    const boostToggle = type === "speed"
+      ? '<div class="boost-fx-toggle">' +
+          '<div class="boost-fx-toggle-text"><b>Мой эффект буста</b><span>Показывать ауру и шлейф при ускорении. Скорость сохраняется.</span></div>' +
+          '<button type="button" id="boost-fx-toggle" class="boost-fx-switch' + (boostFxOn ? " is-on" : "") + '" aria-pressed="' + (boostFxOn ? "true" : "false") + '" aria-label="Переключить эффект буста"><i></i></button>' +
+        '</div>'
+      : '';
+    itemsGrid.innerHTML = boostToggle + (list.map((item) => {
       const id = item.id | 0;
       const has = owned.includes(id);
       const on = equipped === id;
@@ -11644,13 +12808,187 @@ window.CORE = core;
             ? '<button type="button" class="donate-item-btn" data-item-equip="' + id + '">Надеть</button>'
             : '<button type="button" class="donate-item-btn is-buy" data-item-buy="' + id + '">Купить</button>';
       }
+      const live = (type === "skin" || type === "speed" || type === "death") && skinFx;
+      const previewHtml = live
+        ? '<canvas class="donate-live-preview" data-preview-type="' + type + '" data-preview-id="' + id + '" aria-hidden="true"></canvas>'
+        : '';
       return '<div class="donate-item-card type-' + type + ' style-' + escapeHtml(item.style || "gold") + (on ? " is-equipped" : "") + '">' +
-        '<div class="donate-item-preview" aria-hidden="true"></div>' +
+        '<div class="donate-item-preview' + (live ? " has-live" : "") + '" aria-hidden="true">' + previewHtml + '</div>' +
         '<div class="donate-item-name">' + escapeHtml(item.name || "Товар") + '</div>' +
         '<div class="donate-item-desc">' + escapeHtml(item.desc || "") + '</div>' +
         '<div class="donate-item-foot"><span class="donate-item-price">' + COIN + '<span>' + (item.price | 0) + '</span></span>' + btn + '</div>' +
       '</div>';
-    }).join("") || '<div class="donate-note">В этой категории пока нет товаров.</div>';
+    }).join("") || (boostToggle ? '' : '<div class="donate-note">В этой категории пока нет товаров.</div>'));
+    itemsGrid.scrollTop = keepListScroll;
+    renderItems._tab = type;
+    startLivePreviews();
+  }
+
+  let previewRaf = 0;
+  const previewTime0 = performance.now();
+
+  function drawPreviewEyes(ctx, samples, scale) {
+    const head = samples[0], neck = samples[1];
+    if (!head || !neck) return;
+    let fx = head.x - neck.x, fy = head.y - neck.y;
+    const fl = Math.hypot(fx, fy) || 1;
+    fx /= fl; fy /= fl;
+    const nx = -fy, ny = fx;
+    const r = head.r;
+    for (const side of [-1, 1]) {
+      const ex = head.x + fx * r * 0.48 + nx * side * r * 0.36;
+      const ey = head.y + fy * r * 0.48 + ny * side * r * 0.36;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(ex, ey, r * 0.30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#0a0a0a";
+      ctx.beginPath();
+      ctx.arc(ex + fx * r * 0.05, ey + fy * r * 0.05, r * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function makePreviewSamples(W, H, n) {
+    const samples = [];
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1);
+      const x = W - 23 - t * (W - 46);
+      const y = H * 0.5 + Math.sin(t * 3.8 + 0.35) * (H * 0.085) - t * H * 0.04;
+      const r = (H * 0.225) * (1 - t * 0.55) + 1.2;
+      samples.push({ x, y, r, alpha: 1, seg: i });
+    }
+    return samples;
+  }
+
+  function drawNeutralPreviewBody(ctx, ribbon, samples, n, am) {
+    const head = samples[0], tail = samples[n - 1];
+    ctx.save();
+    ctx.globalAlpha = am;
+    let g;
+    if (Math.hypot(tail.x - head.x, tail.y - head.y) < 1) g = ctx.createLinearGradient(head.x - 8, head.y - 8, head.x + 8, head.y + 8);
+    else g = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
+    g.addColorStop(0, "#9aa6b3");
+    g.addColorStop(0.45, "#65717e");
+    g.addColorStop(1, "#2f3740");
+    ctx.fillStyle = g;
+    ctx.fill(ribbon.path);
+    ctx.strokeStyle = "rgba(5, 9, 13, 0.65)";
+    ctx.lineWidth = 1;
+    ctx.lineJoin = "round";
+    ctx.stroke(ribbon.path);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.13)";
+    ctx.fill(ribbon.shinePath);
+    ctx.restore();
+  }
+
+  function drawItemPreviewCanvas(canvas, now) {
+    if (!skinFx || !canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const W = rect.width, H = rect.height;
+    if (W < 8 || H < 8 || !canvas.isConnected) return;
+    const dpr = Math.max(2, Math.min(window.devicePixelRatio || 1, 3));
+    const pw = Math.max(1, Math.round(W * dpr)), ph = Math.max(1, Math.round(H * dpr));
+    if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+
+    const kind = canvas.getAttribute("data-preview-type");
+    const id = parseInt(canvas.getAttribute("data-preview-id"), 10) || 1;
+    const n = 44;
+    const samples = makePreviewSamples(W, H, n);
+    const ribbon = skinFx.buildSnakeRibbon(samples, n);
+    if (!ribbon) return;
+    if (kind === "skin") {
+      skinFx.drawDonorSnakeBody(ctx, ribbon, samples, n, id, now, 1);
+      drawPreviewEyes(ctx, samples, 1);
+    } else if (kind === "speed") {
+      const color = skinFx.SPEED_BOOST_COLORS[id] || "#33f2ff";
+      skinFx.drawBoostAura(ctx, ribbon, samples, n, 1, color, 1, id);
+      drawNeutralPreviewBody(ctx, ribbon, samples, n, 1);
+      drawPreviewEyes(ctx, samples, 1);
+      skinFx.drawBoostTrail(ctx, samples, n, 1, color, 1, now, id);
+    } else if (kind === "death") {
+      drawDeathPreview(ctx, W, H, skinFx.DEATH_TRAIL_THEMES[id], now, id);
+    }
+  }
+
+  function drawDeathPreview(ctx, W, H, theme, now, id) {
+    if (!theme) return;
+    const t = now * 0.001;
+    const cx = W * 0.5, cy = H * 0.5;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    // Тематическое облако
+    for (let i = 0; i < 10; i++) {
+      const ang = i * 2.37 + id;
+      const rad = Math.min(W, H) * (0.08 + 0.15 * ((i * 7) % 5) / 4);
+      const x = cx + Math.cos(ang) * rad * 1.9;
+      const y = cy + Math.sin(ang) * rad * 0.62;
+      const c = theme.colors[i % theme.colors.length];
+      const gr = ctx.createRadialGradient(x, y, 0, x, y, 30);
+      gr.addColorStop(0, c);
+      gr.addColorStop(0.35, c + "88");
+      gr.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.globalAlpha = 0.14 + 0.07 * Math.sin(t * 1.3 + i);
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.arc(x, y, 30, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Частицы-пилюли
+    for (let i = 0; i < 13; i++) {
+      const x = cx + Math.cos(i * 2.4 + id * 0.7) * W * 0.25 * (0.35 + ((i * 13) % 7) / 7 * 0.65);
+      const y = cy + Math.sin(i * 1.9 + id) * H * 0.22 * (0.35 + ((i * 5) % 5) / 5 * 0.65);
+      const rr = 2.2 + ((i * 7) % 5) * 0.85;
+      const c = theme.colors[i % theme.colors.length];
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.arc(x, y, rr * 2.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 0.96;
+      ctx.beginPath();
+      ctx.arc(x, y, rr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Искры, поднимающиеся вверх
+    for (let i = 0; i < 12; i++) {
+      const p = ((t * 0.28 + i * 0.137) % 1 + 1) % 1;
+      const x = cx + Math.cos(i * 2.1) * W * 0.27;
+      const y = cy + H * 0.16 - p * H * 0.48;
+      const rr = Math.max(0.8, 2.2 * (1 - p));
+      ctx.globalAlpha = (1 - p) * 0.85;
+      ctx.fillStyle = theme.particles[i % theme.particles.length];
+      ctx.beginPath();
+      ctx.arc(x, y, rr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function paintLivePreviews(now) {
+    const list = itemsGrid ? itemsGrid.querySelectorAll("canvas.donate-live-preview") : [];
+    if (!list.length) { previewRaf = 0; return; }
+    let visible = false;
+    for (let i = 0; i < list.length; i++) {
+      const r = list[i].getBoundingClientRect();
+      if (r.width > 8 && r.height > 8) {
+        visible = true;
+        drawItemPreviewCanvas(list[i], now);
+      }
+    }
+    previewRaf = visible ? requestAnimationFrame(paintLivePreviews) : 0;
+  }
+
+  function startLivePreviews() {
+    if (!skinFx) return;
+    if (!previewRaf) previewRaf = requestAnimationFrame((t) => paintLivePreviews(t || performance.now()));
   }
 
   function updatePaidReviveButton() {
@@ -11665,7 +13003,7 @@ window.CORE = core;
     const main = $("death-paid-revive-main");
     if (st.reviveMaxed) {
       btn.disabled = true;
-      if (main) main.textContent = "Максимум +100 массы";
+      if (main) main.textContent = "Максимум +500 массы";
       return;
     }
     btn.disabled = false;
@@ -11682,7 +13020,8 @@ window.CORE = core;
     const logged = isLoggedIn();
     if (goldEl) goldEl.textContent = Number(st.gold | 0).toLocaleString("ru-RU");
     if (walletEl) walletEl.hidden = !logged;
-    if (loginLabel) loginLabel.textContent = logged ? ("Аккаунт: " + st.login) : "";
+    if (loginLabel) loginLabel.textContent = logged ? String(st.login || "") : "";
+    if (avatarEl) avatarEl.textContent = logged && st.login ? String(st.login).charAt(0).toUpperCase() : "?";
     if (authEl) authEl.hidden = logged;
     if (contentEl) contentEl.hidden = !logged;
     if (logged) renderItems();
@@ -11756,205 +13095,6 @@ window.CORE = core;
   }
 
 
-
-  function playDeathEffectAt(sx, sy, deathId, skinId) {
-    const themes = {
-      21: { colors: ["#ffd54a", "#fff3b0", "#ff9d00"], ring: "#ffd54a", shape: "spark" },
-      22: { colors: ["#33f2ff", "#b8fbff", "#2f86e8"], ring: "#33f2ff", shape: "spark" },
-      23: { colors: ["#ff4d1a", "#ff9d00", "#ffe15a"], ring: "#ff6a1f", shape: "spark" },
-      24: { colors: ["#ff4d4d", "#ffb84d", "#ffe84d", "#5be36b", "#4dd8ff", "#8c6bff", "#ff5bc8"], ring: "#d86bff", shape: "spark" }
-    };
-    const dId = deathId | 0;
-    const sId = skinId | 0;
-    const base = themes[dId] || themes[23];
-    const premium = sId >= 6;
-    const legendary = sId === 10;
-    const premiumThemes = {
-      6: { colors: ["#ff8fc7", "#fff0f6", "#ff5b9f"], ring: "#ff8fc7", shape: "petal" },
-      7: { colors: ["#9d7bff", "#33f2ff", "#ffffff", "#5b3bff"], ring: "#9d7bff", shape: "star" },
-      8: { colors: ["#ff6a1f", "#ffe15a", "#ff2a1a", "#7ad64a"], ring: "#ff6a1f", shape: "spark" },
-      9: { colors: ["#4dd8ff", "#ffffff", "#2f5bff", "#8c6bff"], ring: "#4dd8ff", shape: "bolt" },
-      10: { colors: ["#ffd54a", "#fff3b0", "#ff5bc8", "#4dd8ff", "#5be36b", "#ffffff"], ring: "#ffd54a", shape: "star" }
-    };
-    const theme = (premium && premiumThemes[sId]) ? premiumThemes[sId] : base;
-    const colors = theme.colors;
-    const canvas = document.createElement("canvas");
-    canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99990";
-    document.body.appendChild(canvas);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(innerWidth * dpr);
-    canvas.height = Math.floor(innerHeight * dpr);
-    const ctx = canvas.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const scale = Math.max(0.75, Math.min(1.5, Math.min(innerWidth, innerHeight) / 700));
-    const count = legendary ? 110 : premium ? 72 : 42;
-    const duration = legendary ? 2400 : premium ? 1850 : 1350;
-    const rings = legendary ? 4 : premium ? 3 : 1;
-    const parts = [];
-    for (let i = 0; i < count; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const speed = (1.4 + Math.random() * 7.5) * scale * (premium ? 1.25 : 1);
-      const color = colors[i % colors.length];
-      parts.push({
-        x: sx + Math.cos(ang) * 6 * scale,
-        y: sy + Math.sin(ang) * 6 * scale,
-        vx: Math.cos(ang) * speed,
-        vy: Math.sin(ang) * speed,
-        size: (1.4 + Math.random() * (premium ? 5.2 : 3.6)) * scale,
-        color,
-        life: 0.75 + Math.random() * 0.35,
-        decay: (0.008 + Math.random() * 0.012) * (1350 / duration),
-        spin: (Math.random() - 0.5) * 0.22,
-        rot: Math.random() * Math.PI * 2,
-        shape: theme.shape === "petal" ? "petal" : (theme.shape === "star" || (theme.shape === "spark" && Math.random() < 0.28) ? "star" : (theme.shape === "bolt" && Math.random() < 0.35 ? "bolt" : "spark"))
-      });
-    }
-    const start = performance.now();
-    let stopped = false;
-    const tick = (now) => {
-      const t = now - start;
-      const dt = Math.min(42, Math.max(1, now - (tick._last || start)));
-      tick._last = now;
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-
-      // central flash
-      const flashT = Math.max(0, 1 - t / (premium ? 520 : 360));
-      if (flashT > 0) {
-        const fr = (legendary ? 260 : premium ? 190 : 130) * scale * (0.6 + (1 - flashT) * 1.4);
-        const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, fr);
-        grad.addColorStop(0, "rgba(255,255,255," + (0.95 * flashT).toFixed(3) + ")");
-        grad.addColorStop(0.25, colors[0]);
-        grad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.save();
-        ctx.globalCompositeOperation = "lighter";
-        ctx.globalAlpha = flashT;
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(sx, sy, fr, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // shockwave rings
-      for (let r = 0; r < rings; r++) {
-        const delay = r * (premium ? 110 : 160);
-        const rt = t - delay;
-        if (rt <= 0) continue;
-        const maxT = duration * (premium ? 0.72 : 0.62);
-        const k = Math.min(1, rt / maxT);
-        const radius = (18 + 240 * k * (1 - k * 0.28)) * scale * (1 + r * 0.32);
-        const alpha = (1 - k) * (1 - k) * (premium ? 0.9 : 0.7);
-        ctx.save();
-        ctx.globalCompositeOperation = "lighter";
-        ctx.globalAlpha = alpha;
-        ctx.strokeStyle = theme.ring;
-        ctx.lineWidth = Math.max(1, (premium ? 5 : 3.5) * (1 - k) * scale);
-        ctx.shadowColor = theme.ring;
-        ctx.shadowBlur = 18;
-        ctx.beginPath();
-        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // premium star rays
-      if (premium) {
-        const rayT = Math.min(1, t / (legendary ? 900 : 620));
-        const rayAlpha = (1 - rayT) * (legendary ? 0.85 : 0.55);
-        if (rayAlpha > 0) {
-          ctx.save();
-          ctx.translate(sx, sy);
-          ctx.rotate(t * 0.0009);
-          ctx.globalCompositeOperation = "lighter";
-          ctx.globalAlpha = rayAlpha;
-          const rays = legendary ? 16 : 10;
-          for (let i = 0; i < rays; i++) {
-            const ang = (Math.PI * 2 * i) / rays;
-            const len = (legendary ? 260 : 170) * scale * (0.45 + 0.55 * rayT);
-            const grad = ctx.createLinearGradient(0, 0, Math.cos(ang) * len, Math.sin(ang) * len);
-            grad.addColorStop(0, colors[0]);
-            grad.addColorStop(1, "rgba(0,0,0,0)");
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = (legendary ? 3 : 2) * scale;
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(Math.cos(ang) * len, Math.sin(ang) * len);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-      }
-
-      // particles
-      let alive = false;
-      for (let i = 0; i < parts.length; i++) {
-        const p = parts[i];
-        if (p.life <= 0) continue;
-        alive = true;
-        p.x += p.vx * (dt / 16.67);
-        p.y += p.vy * (dt / 16.67);
-        p.vx *= 0.975;
-        p.vy *= 0.975;
-        p.vy += 0.035 * scale * (dt / 16.67);
-        p.rot += p.spin * (dt / 16.67);
-        p.life -= p.decay * (dt / 16.67);
-        if (p.life <= 0) continue;
-        const alpha = Math.max(0, Math.min(1, p.life));
-        const size = p.size * (0.45 + p.life * 0.75);
-        ctx.save();
-        ctx.globalCompositeOperation = "lighter";
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = p.color;
-        ctx.strokeStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = legendary ? 20 : premium ? 15 : 10;
-        if (p.shape === "petal") {
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.beginPath();
-          ctx.ellipse(0, 0, size * 1.55, size * 0.78, 0, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (p.shape === "star") {
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.beginPath();
-          for (let k = 0; k < 8; k++) {
-            const ra = (Math.PI * 2 * k) / 8;
-            const rr = k % 2 ? size * 0.42 : size * 1.55;
-            if (k === 0) ctx.moveTo(Math.cos(ra) * rr, Math.sin(ra) * rr);
-            else ctx.lineTo(Math.cos(ra) * rr, Math.sin(ra) * rr);
-          }
-          ctx.closePath();
-          ctx.fill();
-        } else if (p.shape === "bolt") {
-          ctx.lineWidth = Math.max(1, size * 0.32);
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p.x - p.vx * 2.2 + (Math.random() - 0.5) * 5, p.y - p.vy * 2.2 + (Math.random() - 0.5) * 5);
-          ctx.lineTo(p.x - p.vx * 4.5, p.y - p.vy * 4.5);
-          ctx.stroke();
-        } else {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.globalAlpha = alpha * 0.55;
-          ctx.lineWidth = Math.max(1, size * 0.55);
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p.x - p.vx * 2.8, p.y - p.vy * 2.8);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-      if (!stopped && alive && t < duration) requestAnimationFrame(tick);
-      else {
-        stopped = true;
-        try { canvas.remove(); } catch (_) {}
-      }
-    };
-    requestAnimationFrame(tick);
-  }
 
   let adsLoaded = false;
   function loadAds() {
@@ -12035,22 +13175,6 @@ window.CORE = core;
                 map.set(pID, { skin, speed, death, food });
               }
               window.__slitherCosmetics = map;
-            }
-            return;
-          }
-          if (opcode === 127) {
-            const dv = new DataView(data);
-            if (data.byteLength >= 14) {
-              const death = dv.getUint8(5);
-              const wx = dv.getInt32(6, true);
-              const wy = dv.getInt32(10, true);
-              const skinId = data.byteLength >= 15 ? dv.getUint8(14) : 0;
-              try {
-                const app = core.app, cam = app.camera;
-                const sx = (wx - cam.x) * cam.s + innerWidth / 2;
-                const sy = (wy - cam.y) * cam.s + innerHeight / 2;
-                playDeathEffectAt(sx, sy, death, skinId);
-              } catch (_) {}
             }
             return;
           }
@@ -12152,6 +13276,15 @@ window.CORE = core;
   itemsGrid?.addEventListener("click", async (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
+    if (btn.id === "boost-fx-toggle") {
+      const next = !(window.__slitherBoostFx !== false);
+      window.__slitherBoostFx = next;
+      try { localStorage.setItem("slitherBoostFx", next ? "1" : "0"); } catch (_) {}
+      btn.classList.toggle("is-on", next);
+      btn.setAttribute("aria-pressed", next ? "true" : "false");
+      showMsg(next ? "Эффект буста включён." : "Эффект буста отключён. Скорость осталась.", false);
+      return;
+    }
     const buyId = btn.getAttribute("data-item-buy");
     const equipId = btn.getAttribute("data-item-equip");
     const reviveBuy = btn.getAttribute("data-revive-buy");
