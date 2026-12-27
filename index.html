@@ -6275,7 +6275,7 @@ const SPEED_BOOST_COLORS = { 11: "#33f2ff", 12: "#ff6a1f", 13: "#ffd54a", 14: "#
 
 /** Тематические следы смерти: цвет частиц и облака на месте гибели. Видно всем игрокам. */
 const DEATH_TRAIL_THEMES = {
-    21: { mode: "gold", glow: "#ffd54a", colors: ["#ffd54a", "#ffe98a", "#ffb300", "#fff3c4"], particles: ["#fff3c4", "#ffd54a", "#ff9d1a"] },
+    21: { mode: "gold", glow: "#ffc400", colors: ["#ffd54a", "#ffc400", "#ffb300", "#ff9d1a"], particles: ["#ffd54a", "#ffb300", "#ff9d1a"] },
     22: { mode: "neon", glow: "#33f2ff", colors: ["#33f2ff", "#7cf8ff", "#4d7dff", "#b06bff"], particles: ["#d9fdff", "#33f2ff", "#8c6bff"] },
     23: { mode: "fire", glow: "#ff6a1f", colors: ["#ff6a1f", "#ffd23f", "#ff3b00", "#ffe98a"], particles: ["#ffe98a", "#ffb02e", "#ff4a00"] },
     24: { mode: "rainbow", glow: "#ff8fe0", colors: ["#ff5b5b", "#ffb84d", "#ffe84d", "#5be36b", "#4dd8ff", "#8c6bff", "#ff5bc8"], particles: ["#ff5b5b", "#ffe84d", "#4dd8ff", "#b06bff"] }
@@ -7763,8 +7763,7 @@ class Cell {
         if (this.isFood) {
             const deathTheme = (this.isDeathFood && this.deathTheme) ? DEATH_TRAIL_THEMES[this.deathTheme | 0] : null;
             const colorKey = deathTheme ? deathTrailColor(this.deathTheme, this.id) : (this._colorNum >>> 0);
-            const useDeathFx = !!deathTheme;
-            const noGlow = !!this._foodNoGlow;
+
             if (this._lookKey !== colorKey) {
                 this._lookKey = colorKey;
                 this._look = SlitherLook.nearest(colorKey);
@@ -7796,19 +7795,15 @@ class Cell {
             ctx.imageSmoothingEnabled = true;
             ctx.globalAlpha = alpha * 0.35;
             SlitherLook.blit(ctx, SlitherLook.shadow, x + coreR * 0.15, y + coreR * 0.28, coreR * 1.35);
-            // Свечение у каждой видимой еды; у сильно перекрытой еды glow не тратим
-            if (!noGlow) {
+            // Свечение как было всегда, но не тратим его для еды, лежащей под другой едой.
+            if (!this._foodNoGlow) {
                 const glowA = Math.max(0.4, Math.min(0.85, 1.2 - coreR * 0.03));
                 ctx.globalAlpha = alpha * glowA * (0.05 + 0.95 * glowPulse);
-                // Тематический glow делаем компактнее, чтобы сотни кусков не перегружали canvas/GPU
-                const glowK = deathTheme ? (coreR < 10 ? 10 : 8) : (coreR < 10 ? 24 : 18);
-                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * glowK);
+                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * (coreR < 10 ? 24 : 18));
             }
             ctx.globalAlpha = alpha;
             ctx.imageSmoothingEnabled = true;
             SlitherLook.blit(ctx, this._look.edge, x, y, coreR);
-            // Искры/звёзды только у видимых (не перекрытых) кусков
-            if (useDeathFx && !noGlow && (this.id % 3) === 0) drawDeathTrailParticles(ctx, x, y, coreR, deathTheme, alpha, this.id);
             ctx.restore();
             return;
         }
@@ -8441,24 +8436,9 @@ class Application {
 
     initRenderer() {
         const view = this.view = document.getElementById("view");
-        const vv = window.visualViewport;
-        const w = Math.max(2, Math.floor((vv && vv.width >= 2) ? vv.width : (innerWidth || 2)));
-        const h = Math.max(2, Math.floor((vv && vv.height >= 2) ? vv.height : (innerHeight || 2)));
+        const w = Math.max(1, Math.floor(window.visualViewport?.width || innerWidth));
+        const h = Math.max(1, Math.floor(window.visualViewport?.height || innerHeight));
         this.ctx = view.getContext("2d", { alpha: false });
-        this._ctxLost = false;
-        view.addEventListener("contextlost", (e) => {
-            try { e.preventDefault(); } catch (_) {}
-            this._ctxLost = true;
-            console.warn("[Game] canvas context lost — waiting for restore");
-        });
-        view.addEventListener("contextrestored", () => {
-            this._ctxLost = false;
-            this.ctx = view.getContext("2d", { alpha: false });
-            console.warn("[Game] canvas context restored");
-            try { this.resizeCanvas(Math.max(2, this._viewCssW || innerWidth), Math.max(2, this._viewCssH || innerHeight)); } catch (_) {}
-            this._bgPattern = null;
-            try { this.initBackground && this.initBackground(); } catch (_) {}
-        });
         this.resizeCanvas(w, h);
     }
 
@@ -9065,46 +9045,58 @@ class Application {
         foodList.sort((a, b) => (a._segmentZ || 0) - (b._segmentZ || 0));
         snakeList.sort((a, b) => (a._segmentZ || 0) - (b._segmentZ || 0));
 
-        // Скрываем еду, которая полностью лежит внутри другой еды: её всё равно не видно,
-        // а glow и отрисовка зря тратят FPS.
+        // Лёгкая проверка перекрытия еды через сетку: glow не считаем для еды, которая лежит под другой едой.
         const deathFoods = this._deathFoodCull || (this._deathFoodCull = []);
         deathFoods.length = 0;
+        let maxFoodR = 0;
         for (let i = 0; i < foodList.length; i++) {
             const c = foodList[i];
             if (c && c.isDeathFood) {
                 c._foodHidden = false;
                 c._foodNoGlow = false;
                 deathFoods.push(c);
+                if ((c.r || 0) > maxFoodR) maxFoodR = c.r || 0;
             }
         }
         if (deathFoods.length > 1) {
-            deathFoods.sort((a, b) => (b.r || 0) - (a.r || 0));
-            const accepted = this._deathFoodAccepted || (this._deathFoodAccepted = []);
-            accepted.length = 0;
+            const gridSize = Math.max(64, maxFoodR * 2);
+            const grid = this._deathFoodGrid || (this._deathFoodGrid = new Map());
+            grid.clear();
+            for (let i = 0; i < deathFoods.length; i++) {
+                const c = deathFoods[i];
+                const gx = Math.floor(c.x / gridSize), gy = Math.floor(c.y / gridSize);
+                const key = gx * 100003 + gy;
+                let arr = grid.get(key);
+                if (!arr) { arr = []; grid.set(key, arr); }
+                arr.push(c);
+            }
             for (let i = 0; i < deathFoods.length; i++) {
                 const c = deathFoods[i];
                 const cr = c.r || 0;
+                const gx = Math.floor(c.x / gridSize), gy = Math.floor(c.y / gridSize);
                 let hidden = false, covered = false;
-                for (let k = 0; k < accepted.length; k++) {
-                    const o = accepted[k];
-                    const or = o.r || 0;
-                    const dx = c.x - o.x, dy = c.y - o.y;
-                    const d2 = dx * dx + dy * dy;
-                    // Полностью внутри другой еды — не рисуем вообще
-                    const needHide = or - cr * 0.55;
-                    if (needHide > 0 && d2 <= needHide * needHide) { hidden = true; break; }
-                    // Сильно перекрыта другой едой — еду рисуем, но тяжёлое свечение/искры не тратим
-                    if (!covered) {
-                        const needCover = or - cr * 0.20;
-                        if (needCover > 0 && d2 <= needCover * needCover) covered = true;
+                for (let ox = -1; ox <= 1 && !hidden; ox++) {
+                    for (let oy = -1; oy <= 1 && !hidden; oy++) {
+                        const arr = grid.get((gx + ox) * 100003 + (gy + oy));
+                        if (!arr) continue;
+                        for (let k = 0; k < arr.length; k++) {
+                            const o = arr[k];
+                            if (o === c) continue;
+                            const or = o.r || 0;
+                            if (or < cr || (or === cr && o.id < c.id)) continue;
+                            const dx = c.x - o.x, dy = c.y - o.y;
+                            const d2 = dx * dx + dy * dy;
+                            const needHide = or - cr * 0.55;
+                            if (needHide > 0 && d2 <= needHide * needHide) { hidden = true; break; }
+                            if (!covered) {
+                                const needCover = or - cr * 0.20;
+                                if (needCover > 0 && d2 <= needCover * needCover) covered = true;
+                            }
+                        }
                     }
                 }
-                if (hidden) {
-                    c._foodHidden = true;
-                } else {
-                    if (covered) c._foodNoGlow = true;
-                    accepted.push(c);
-                }
+                if (hidden) c._foodHidden = true;
+                else if (covered) c._foodNoGlow = true;
             }
         }
         for (let i = 0; i < foodList.length; i++) {
@@ -9122,19 +9114,6 @@ class Application {
         // Один clock с сетевым apply — иначе lerp дёргается из‑за рассинхрона Date/performance
         this.now = now;
 
-        // Самовосстановление canvas: если размер стал 1x1/0 или разошёлся с окном — вернуть нормальный.
-        if (this.view) {
-            const vv = window.visualViewport;
-            const cw = Math.floor((vv && vv.width >= 2) ? vv.width : (innerWidth || 0));
-            const ch = Math.floor((vv && vv.height >= 2) ? vv.height : (innerHeight || 0));
-            if (cw >= 2 && ch >= 2 && (
-                !(this._viewCssW >= 2) || !(this._viewCssH >= 2) ||
-                Math.abs(this._viewCssW - cw) > 2 || Math.abs(this._viewCssH - ch) > 2
-            )) {
-                this.resizeCanvas(cw, ch);
-            }
-        }
-
         const ownedSet = this._syncOwnedSet();
         if ((++this._layersFrame % 6) === 0) {
             this.applySegmentLayers();
@@ -9150,7 +9129,7 @@ class Application {
             }
         }
 
-        try { this.updateCamera(); } catch (err) { console.error("[Game] updateCamera error:", err); }
+        this.updateCamera();
 
         const cam = this.camera;
         const cssW = this._viewCssW || this.view.clientWidth || innerWidth;
@@ -9190,23 +9169,7 @@ class Application {
             }
         }
 
-        if (this._ctxLost) {
-            requestAnimationFrame(this.loop);
-            return;
-        }
-        try {
-            this.drawWorld();
-        } catch (err) {
-            console.error("[Game] drawWorld error:", err);
-            try {
-                const c2 = this.ctx;
-                if (c2) {
-                    c2.setTransform(1, 0, 0, 1, 0, 0);
-                    c2.globalAlpha = 1;
-                    c2.globalCompositeOperation = "source-over";
-                }
-            } catch (_) {}
-        }
+        this.drawWorld();
 
         if ((++this._minimapFrame & 1) === 0) {
             this.updateMinimap();
@@ -9281,18 +9244,6 @@ class Application {
             this.viewZoom = (9 * this.viewZoom + targetZoom) / 10;
         }
 
-        // Защита от «пустого экрана» после смерти/наблюдения: камера не должна уйти в NaN или zoom=0.
-        if (!Number.isFinite(this.posSize) || this.posSize <= 0.0001) this.posSize = 1;
-        if (!Number.isFinite(this.posX)) this.posX = 0;
-        if (!Number.isFinite(this.posY)) this.posY = 0;
-        if (!Number.isFinite(this.camera.x) || !Number.isFinite(this.camera.y)) {
-            this.camera.x = this.posX;
-            this.camera.y = this.posY;
-        }
-        if (!Number.isFinite(this.viewZoom) || this.viewZoom <= 0.0001) {
-            this.viewZoom = this.posSize * this.viewRange();
-            if (!Number.isFinite(this.viewZoom) || this.viewZoom <= 0.0001) this.viewZoom = 1;
-        }
         this.camera.s = this.viewZoom;
         this.camera.mass = mass;
     }
@@ -12381,10 +12332,8 @@ class UserInterface {
 
     onResize() {
         const vv = window.visualViewport;
-        let w = Math.floor((vv && vv.width >= 2) ? vv.width : (innerWidth || 0));
-        let h = Math.floor((vv && vv.height >= 2) ? vv.height : (innerHeight || 0));
-        // Не даём свернуть canvas в 1x1 при скрытой вкладке/рекламе/открытии DevTools
-        if (!(w >= 2) || !(h >= 2)) return;
+        const w = Math.max(1, Math.floor(vv?.width ?? innerWidth));
+        const h = Math.max(1, Math.floor(vv?.height ?? innerHeight));
         const app = this.core.app;
         if (!app?.view || !app.resizeCanvas) return;
         app.resizeCanvas(w, h);
