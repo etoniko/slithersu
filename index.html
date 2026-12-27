@@ -6274,8 +6274,6 @@ function donorSkinBodyColor(skin, j, n, now) {
 const SPEED_BOOST_COLORS = { 11: "#33f2ff", 12: "#ff6a1f", 13: "#ffd54a", 14: "#ff8fe0", 15: "#8fe8ff", 16: "#a56bff" };
 
 /** Тематические следы смерти: цвет частиц и облака на месте гибели. Видно всем игрокам. */
-let deathFxBudget = 12; // максимум 12 тематических облаков/частиц за кадр
-let deathFoodGlowBudget = 48; // максимум 48 больших glow-спрайтов еды после смерти за кадр
 const DEATH_TRAIL_THEMES = {
     21: { mode: "gold", glow: "#ffd54a", colors: ["#ffd54a", "#ffe98a", "#ffb300", "#fff3c4"], particles: ["#fff3c4", "#ffd54a", "#ff9d1a"] },
     22: { mode: "neon", glow: "#33f2ff", colors: ["#33f2ff", "#7cf8ff", "#4d7dff", "#b06bff"], particles: ["#d9fdff", "#33f2ff", "#8c6bff"] },
@@ -7764,10 +7762,7 @@ class Cell {
         if (this.isFood) {
             const deathTheme = (this.isDeathFood && this.deathTheme) ? DEATH_TRAIL_THEMES[this.deathTheme | 0] : null;
             const colorKey = deathTheme ? deathTrailColor(this.deathTheme, this.id) : (this._colorNum >>> 0);
-            const useDeathFx = !!(deathTheme && deathFxBudget > 0);
-            if (useDeathFx) deathFxBudget--;
-            const useDeathGlow = !!(this.isDeathFood && deathFoodGlowBudget > 0);
-            if (useDeathGlow) deathFoodGlowBudget--;
+            const useDeathFx = !!deathTheme;
             if (this._lookKey !== colorKey) {
                 this._lookKey = colorKey;
                 this._look = SlitherLook.nearest(colorKey);
@@ -7799,22 +7794,15 @@ class Cell {
             ctx.imageSmoothingEnabled = true;
             ctx.globalAlpha = alpha * 0.35;
             SlitherLook.blit(ctx, SlitherLook.shadow, x + coreR * 0.15, y + coreR * 0.28, coreR * 1.35);
-            if (useDeathFx) {
-                // Компактное облако: бюджет ≤ 12 на кадр, радиус меньше — канвас не умирает от горы еды
-                ctx.globalCompositeOperation = "lighter";
-                ctx.globalAlpha = alpha * (0.11 + 0.05 * Math.sin(performance.now() * 0.0012 + (this.id % 997) * 0.01));
-                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * 15);
-                ctx.globalCompositeOperation = "source-over";
-            }
-            if (useDeathGlow) {
-                const glowA = Math.max(0.4, Math.min(0.85, 1.2 - coreR * 0.03));
-                ctx.globalAlpha = alpha * glowA * (0.05 + 0.95 * glowPulse);
-                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * (coreR < 10 ? 24 : 18));
-            }
+            // Тематическое свечение — обычный glow-спрайт с цветом темы (дёшево, без бюджета)
+            const glowA = Math.max(0.4, Math.min(0.85, 1.2 - coreR * 0.03));
+            ctx.globalAlpha = alpha * glowA * (0.05 + 0.95 * glowPulse);
+            SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * (coreR < 10 ? 24 : 18));
             ctx.globalAlpha = alpha;
             ctx.imageSmoothingEnabled = true;
             SlitherLook.blit(ctx, this._look.edge, x, y, coreR);
-            if (useDeathFx) drawDeathTrailParticles(ctx, x, y, coreR, deathTheme, alpha, this.id);
+            // Искры/звёзды рисуем у каждого 3-го куска еды, без глобального лимита кадров
+            if (useDeathFx && (this.id % 3) === 0) drawDeathTrailParticles(ctx, x, y, coreR, deathTheme, alpha, this.id);
             ctx.restore();
             return;
         }
@@ -9019,8 +9007,6 @@ class Application {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.fillStyle = OUTSIDE_CSS;
         ctx.fillRect(0, 0, cssW * dpr, cssH * dpr);
-        deathFxBudget = 12;
-        deathFoodGlowBudget = 48;
 
         this._applyCameraTransform(ctx);
 
