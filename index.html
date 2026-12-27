@@ -6274,6 +6274,7 @@ function donorSkinBodyColor(skin, j, n, now) {
 const SPEED_BOOST_COLORS = { 11: "#33f2ff", 12: "#ff6a1f", 13: "#ffd54a", 14: "#ff8fe0", 15: "#8fe8ff", 16: "#a56bff" };
 
 /** Тематические следы смерти: цвет частиц и облака на месте гибели. Видно всем игрокам. */
+let deathFxBudget = 20; // максимум 20 тематических облаков/частиц за кадр
 const DEATH_TRAIL_THEMES = {
     21: { mode: "gold", glow: "#ffd54a", colors: ["#ffd54a", "#ffe98a", "#ffb300", "#fff3c4"], particles: ["#fff3c4", "#ffd54a", "#ff9d1a"] },
     22: { mode: "neon", glow: "#33f2ff", colors: ["#33f2ff", "#7cf8ff", "#4d7dff", "#b06bff"], particles: ["#d9fdff", "#33f2ff", "#8c6bff"] },
@@ -6784,14 +6785,19 @@ function drawDonorSnakeBody(ctx, ribbon, samples, n, skin, now, am, hasHead) {
     const head = samples[0], tail = samples[n - 1];
     const mode = theme.mode;
 
-    // Мягкое внешнее свечение
+    // Мягкое внешнее свечение без canvas shadowBlur (он очень дорогой при 60 fps)
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha = am * (theme.glowAlpha || 0.34);
-    ctx.fillStyle = theme.glow;
-    ctx.shadowColor = theme.glow;
-    ctx.shadowBlur = 26;
-    ctx.fill(ribbon.path);
+    ctx.strokeStyle = theme.glow;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    const gr0 = Math.max(2, head.r || 2);
+    ctx.globalAlpha = am * (theme.glowAlpha || 0.34) * 0.55;
+    ctx.lineWidth = gr0 * 0.85;
+    ctx.stroke(ribbon.path);
+    ctx.globalAlpha = am * (theme.glowAlpha || 0.34) * 0.85;
+    ctx.lineWidth = gr0 * 0.42;
+    ctx.stroke(ribbon.path);
     ctx.restore();
 
     const startT = isHeadRun ? 0 : Math.min(0.34, 1 / Math.max(2, n));
@@ -6933,6 +6939,7 @@ function boostSparkColor(style, color, k, now) {
 }
 
 /** Аура буста под телом. style: 11 неон, 12 огонь, 13 золото, 14 радуга, 15 лёд, 16 гроза. */
+/** Аура буста под телом. Без shadowBlur — только слоистые обводки, быстро для 60 fps. */
 function drawBoostAura(ctx, ribbon, samples, n, boostM, color, a, style) {
     if (!ribbon || !color) return;
     const st = style | 0;
@@ -6948,40 +6955,70 @@ function drawBoostAura(ctx, ribbon, samples, n, boostM, color, a, style) {
         g.addColorStop(1, "#b06bff");
         fill = g;
     }
+    const r = Math.max(2, (samples[0] && samples[0].r) || 2);
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.strokeStyle = fill;
+    ctx.globalAlpha = a * boostM * (st === 16 ? 0.26 : 0.22);
+    ctx.lineWidth = r * 1.55;
+    ctx.stroke(ribbon.path);
+    ctx.globalAlpha = a * boostM * (st === 16 ? 0.34 : 0.28);
+    ctx.lineWidth = r * 0.85;
+    ctx.stroke(ribbon.path);
+    ctx.globalAlpha = a * boostM * 0.22;
     ctx.fillStyle = fill;
-    ctx.shadowColor = st === 14 ? "#ff8fe0" : (st === 16 ? "#8b5cff" : color);
-    ctx.shadowBlur = st === 16 ? 38 : 34;
-    ctx.globalAlpha = a * boostM * (st === 14 ? 0.72 : 0.68);
-    ctx.fill(ribbon.path);
-    ctx.globalAlpha = a * boostM * (st === 16 ? 0.36 : 0.30);
     ctx.fill(ribbon.path);
     ctx.restore();
 }
 
 /** Шлейф и частицы буста. У каждого из 6 бустов своя форма частиц и шлейфа. */
+let _boostFlameSprite = null;
+function getBoostFlameSprite() {
+    if (_boostFlameSprite) return _boostFlameSprite;
+    const cv = document.createElement("canvas");
+    cv.width = 96; cv.height = 192;
+    const g = cv.getContext("2d");
+    const grad = g.createLinearGradient(0, 190, 0, 6);
+    grad.addColorStop(0, "rgba(255,250,205,1)");
+    grad.addColorStop(0.20, "rgba(255,205,60,1)");
+    grad.addColorStop(0.52, "rgba(255,100,0,0.92)");
+    grad.addColorStop(0.82, "rgba(220,35,0,0.60)");
+    grad.addColorStop(1, "rgba(150,10,0,0)");
+    g.fillStyle = grad;
+    g.beginPath();
+    g.moveTo(48 - 28, 180);
+    g.quadraticCurveTo(20, 125, 48, 6);
+    g.quadraticCurveTo(76, 125, 48 + 28, 180);
+    g.closePath();
+    g.fill();
+    const core = g.createLinearGradient(0, 188, 0, 55);
+    core.addColorStop(0, "rgba(255,255,235,0.95)");
+    core.addColorStop(0.55, "rgba(255,225,120,0.65)");
+    core.addColorStop(1, "rgba(255,160,20,0)");
+    g.fillStyle = core;
+    g.beginPath();
+    g.moveTo(48 - 13, 184);
+    g.quadraticCurveTo(32, 140, 48, 55);
+    g.quadraticCurveTo(64, 140, 48 + 13, 184);
+    g.closePath();
+    g.fill();
+    _boostFlameSprite = cv;
+    return cv;
+}
+
+/** Язык пламени из готового спрайта: быстро, без создания градиентов каждый кадр. */
 function drawFlameTongue(ctx, x, y, tx, ty, nx, ny, len, width, phase, alpha) {
     if (len <= 1 || alpha <= 0.01) return;
-    const wig = Math.sin(phase) * width * 0.9;
-    const tipX = x + tx * len + nx * wig;
-    const tipY = y + ty * len + ny * wig;
-    const midX = x + tx * len * 0.5 + nx * wig * 0.35;
-    const midY = y + ty * len * 0.5 + ny * wig * 0.35;
-    const al = Math.max(0, Math.min(1, alpha)).toFixed(3);
-    const grad = ctx.createLinearGradient(x, y, tipX, tipY);
-    grad.addColorStop(0, "rgba(255,250,205," + al + ")");
-    grad.addColorStop(0.20, "rgba(255,205,60," + al + ")");
-    grad.addColorStop(0.52, "rgba(255,100,0," + (alpha * 0.92).toFixed(3) + ")");
-    grad.addColorStop(0.82, "rgba(220,35,0," + (alpha * 0.60).toFixed(3) + ")");
-    grad.addColorStop(1, "rgba(150,10,0,0)");
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(x + nx * width, y + ny * width);
-    ctx.quadraticCurveTo(midX + nx * width * 0.95, midY + ny * width * 0.95, tipX, tipY);
-    ctx.quadraticCurveTo(midX - nx * width * 0.95, midY - ny * width * 0.95, x - nx * width, y - ny * width);
-    ctx.closePath();
-    ctx.fill();
+    const sprite = getBoostFlameSprite();
+    const ang = Math.atan2(tx, -ty) + Math.sin(phase) * 0.10;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(ang);
+    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+    ctx.drawImage(sprite, -width, -len, width * 2, len);
+    ctx.restore();
 }
 
 function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
@@ -7004,7 +7041,7 @@ function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
 
     // 1) Скоростные штрихи вдоль тела (кроме огня: у огня вместо них языки пламени)
     if (st !== 12) {
-        const step = st === 16 ? 6 : 4;
+        const step = st === 16 ? 9 : 6;
         for (let j = 1; j < n; j += step) {
             const p = samples[j];
             if (!p || !(p.r > 0)) continue;
@@ -7035,7 +7072,8 @@ function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
 
     // 2) Огненный буст: языки пламени по бокам тела и большой хвост из огня
     if (st === 12) {
-        for (let j = 5; j < n - 4; j += 5) {
+        let sideFlip = 1;
+        for (let j = 6; j < n - 4; j += 9) {
             const p = samples[j];
             if (!p || !(p.r > 0)) continue;
             const prev = samples[j - 1], next = samples[j + 1] || p;
@@ -7043,23 +7081,21 @@ function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
             const l = Math.hypot(tx, ty) || 1;
             tx /= l; ty /= l;
             const nx = -ty, ny = tx;
-            for (const side of [-1, 1]) {
-                const bx = p.x + nx * side * p.r * 0.72;
-                const by = p.y + ny * side * p.r * 0.72;
-                let dx = tx + nx * side * 0.42, dy = ty + ny * side * 0.42;
-                const dl = Math.hypot(dx, dy) || 1;
-                dx /= dl; dy /= dl;
-                const fx = -dy, fy = dx;
-                const phase = now * 0.012 + j * 0.55 + side * 1.3;
-                const wave = 0.72 + 0.5 * Math.sin(phase);
-                const len = p.r * (1.05 + 0.75 * boostM) * wave;
-                const width = p.r * 0.30;
-                drawFlameTongue(ctx, bx, by, dx, dy, fx, fy, len, width, phase * 0.8, a * boostM * 0.68);
-                drawFlameTongue(ctx, bx, by, dx, dy, fx, fy, len * 0.62, width * 0.52, phase * 1.15 + 1.4, a * boostM * 0.55);
-            }
+            const side = sideFlip; sideFlip = -sideFlip;
+            const bx = p.x + nx * side * p.r * 0.72;
+            const by = p.y + ny * side * p.r * 0.72;
+            let dx = tx + nx * side * 0.42, dy = ty + ny * side * 0.42;
+            const dl = Math.hypot(dx, dy) || 1;
+            dx /= dl; dy /= dl;
+            const fx = -dy, fy = dx;
+            const phase = now * 0.012 + j * 0.55 + side * 1.3;
+            const wave = 0.72 + 0.5 * Math.sin(phase);
+            const len = p.r * (1.05 + 0.75 * boostM) * wave;
+            const width = p.r * 0.32;
+            drawFlameTongue(ctx, bx, by, dx, dy, fx, fy, len, width, phase * 0.8, a * boostM * 0.72);
         }
         if (tail && tail.r > 0) {
-            const tongues = 9;
+            const tongues = 6;
             for (let k = 0; k < tongues; k++) {
                 const phase = ((now * 0.004 + k * 0.163) % 1 + 1) % 1;
                 const off = (k - (tongues - 1) / 2) * tail.r * 0.19;
@@ -7073,7 +7109,6 @@ function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
                 const width = tail.r * (0.30 - 0.012 * Math.abs(k - 4));
                 const fl = now * 0.008 + k * 1.4;
                 drawFlameTongue(ctx, bx, by, dx, dy, fx, fy, len, width, fl, a * boostM * (1 - phase * 0.45));
-                drawFlameTongue(ctx, bx, by, dx, dy, fx, fy, len * 0.58, width * 0.5, fl * 1.2 + 1.1, a * boostM * 0.65 * (1 - phase * 0.4));
             }
         }
     }
@@ -7101,7 +7136,7 @@ function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
 
     // 4) Частицы/искры из хвоста
     if (tail && tail.r > 0) {
-        const count = st === 12 ? 34 : (st === 14 ? 28 : (st === 15 ? 20 : (st === 13 ? 22 : 20)));
+        const count = st === 12 ? 14 : (st === 14 ? 14 : (st === 15 ? 10 : (st === 13 ? 12 : 10)));
         for (let k = 0; k < count; k++) {
             const phase = ((now * 0.0032 + k * 0.137) % 1);
             const off = Math.sin(k * 2.1 + now * 0.002) * tail.r * (st === 15 ? 0.9 : 0.75);
@@ -7114,8 +7149,6 @@ function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
             if (st === 12) {
                 // Угольки и капли огня: яркие, с тёплым ореолом
                 const size = Math.max(1.0, tail.r * (0.06 + 0.16 * (1 - phase)));
-                ctx.shadowColor = "#ff6a1f";
-                ctx.shadowBlur = 9;
                 ctx.beginPath();
                 ctx.arc(px, py, size, 0, Math.PI * 2);
                 ctx.fill();
@@ -7154,12 +7187,11 @@ function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
                 ctx.fill();
             }
         }
-        ctx.shadowBlur = 0;
     }
 
     // 5) Молнии грозового буста: по телу и из хвоста
     if (st === 16) {
-        for (let j = 8; j < n - 5; j += 12) {
+        for (let j = 8; j < n - 5; j += 18) {
             const p = samples[j];
             if (!p || !(p.r > 0)) continue;
             const prev = samples[j - 1], next = samples[j + 1] || p;
@@ -7173,8 +7205,6 @@ function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
             const sx = p.x + nx * side * p.r * 0.65, sy = p.y + ny * side * p.r * 0.65;
             ctx.globalAlpha = a * boostM * (0.45 + 0.45 * Math.sin(now * 0.02 + j));
             ctx.strokeStyle = "#e8d9ff";
-            ctx.shadowColor = "#8b5cff";
-            ctx.shadowBlur = 9;
             ctx.lineWidth = Math.max(1, p.r * 0.07);
             ctx.beginPath();
             ctx.moveTo(sx, sy);
@@ -7184,15 +7214,13 @@ function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
             ctx.stroke();
         }
         if (tail && tail.r > 0) {
-            for (let k = 0; k < 4; k++) {
+            for (let k = 0; k < 3; k++) {
                 const phase = ((now * 0.006 + k * 0.27) % 1);
                 const baseOff = (k - 1.5) * tail.r * 0.55;
                 const sx = tail.x + tailNx * baseOff, sy = tail.y + tailNy * baseOff;
                 const total = tail.r * (3.2 + 3.8 * boostM) * (0.6 + phase * 0.8);
                 ctx.globalAlpha = a * boostM * (1 - phase) * 0.9;
                 ctx.strokeStyle = k % 2 ? "#ffffff" : "#c7a6ff";
-                ctx.shadowColor = "#8b5cff";
-                ctx.shadowBlur = 12;
                 ctx.lineWidth = Math.max(1, tail.r * 0.10);
                 ctx.beginPath();
                 ctx.moveTo(sx, sy);
@@ -7204,7 +7232,6 @@ function drawBoostTrail(ctx, samples, n, boostM, color, a, now, style) {
                 ctx.stroke();
             }
         }
-        ctx.shadowBlur = 0;
     }
     ctx.restore();
 }
@@ -7771,6 +7798,8 @@ class Cell {
         if (this.isFood) {
             const deathTheme = (this.isDeathFood && this.deathTheme) ? DEATH_TRAIL_THEMES[this.deathTheme | 0] : null;
             const colorKey = deathTheme ? deathTrailColor(this.deathTheme, this.id) : (this._colorNum >>> 0);
+            const useDeathFx = !!(deathTheme && deathFxBudget > 0);
+            if (useDeathFx) deathFxBudget--;
             if (this._lookKey !== colorKey) {
                 this._lookKey = colorKey;
                 this._look = SlitherLook.nearest(colorKey);
@@ -7791,26 +7820,22 @@ class Cell {
                 gx += Math.sin(t * 0.18 + phase * 2.1) * r * 0.28;
                 gy += Math.cos(t * 0.14 + phase * 0.7) * r * 0.28;
                 glowPulse = 0.5 + 0.5 * Math.sin(t * 0.72 + phase * 3);
-            } else if (deathTheme) {
+            } else if (useDeathFx) {
                 const t = performance.now() * 0.0012;
                 const phase = (this.id % 997) * 0.01;
                 glowPulse = 0.78 + 0.22 * Math.sin(t * 1.1 + phase);
-                gx += Math.sin(t * 0.35 + phase) * r * 0.14;
-                gy += Math.cos(t * 0.29 + phase * 1.3) * r * 0.14;
+                gx += Math.sin(t * 0.35 + phase) * r * 0.12;
+                gy += Math.cos(t * 0.29 + phase * 1.3) * r * 0.12;
             }
             const coreR = r * scale;
             ctx.imageSmoothingEnabled = true;
             ctx.globalAlpha = alpha * 0.35;
             SlitherLook.blit(ctx, SlitherLook.shadow, x + coreR * 0.15, y + coreR * 0.28, coreR * 1.35);
-            if (deathTheme) {
-                // Тематическое облако следа: видно всем игрокам
-                const t = performance.now() * 0.0012;
-                const phase = (this.id % 997) * 0.01;
+            if (useDeathFx) {
+                // Умеренное облако без огромного радиуса: бюджет ≤ 20 частиц на кадр
                 ctx.globalCompositeOperation = "lighter";
-                ctx.globalAlpha = alpha * (0.24 + 0.10 * Math.sin(t * 1.4 + phase));
-                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * 30);
-                ctx.globalAlpha = alpha * (0.38 + 0.12 * Math.sin(t * 1.1 + phase));
-                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * 18);
+                ctx.globalAlpha = alpha * (0.20 + 0.08 * Math.sin(performance.now() * 0.0012 + (this.id % 997) * 0.01));
+                SlitherLook.blit(ctx, this._look.glow, gx, gy, coreR * 22);
                 ctx.globalCompositeOperation = "source-over";
             }
             const glowA = Math.max(0.4, Math.min(0.85, 1.2 - coreR * 0.03));
@@ -7819,7 +7844,7 @@ class Cell {
             ctx.globalAlpha = alpha;
             ctx.imageSmoothingEnabled = true;
             SlitherLook.blit(ctx, this._look.edge, x, y, coreR);
-            if (deathTheme) drawDeathTrailParticles(ctx, x, y, coreR, deathTheme, alpha, this.id);
+            if (useDeathFx) drawDeathTrailParticles(ctx, x, y, coreR, deathTheme, alpha, this.id);
             ctx.restore();
             return;
         }
@@ -8979,6 +9004,7 @@ class Application {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.fillStyle = OUTSIDE_CSS;
         ctx.fillRect(0, 0, cssW * dpr, cssH * dpr);
+        deathFxBudget = 20;
 
         this._applyCameraTransform(ctx);
 
@@ -13372,7 +13398,11 @@ window.CORE = core;
       loadAds();
       return;
     }
-    fetch(API_BASE + "/api/account?token=" + encodeURIComponent(token))
+    fetch(API_BASE + "/api/account", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token })
+    })
       .then((r) => r.ok ? r.json() : null)
       .then((st) => {
         if (st) onAccountState(st);
